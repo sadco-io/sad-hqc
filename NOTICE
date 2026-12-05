@@ -1,0 +1,32 @@
+sad-hqc
+Copyright 2026 Sadco Security Team
+
+Licensed under either of the MIT license (LICENSE-MIT) or the Apache License, Version 2.0
+(LICENSE-APACHE), at your option.
+
+This crate was written from the HQC specification, version 5.1 of 2026-11-09
+(https://pqc-hqc.org/doc/hqc_specifications_v5.1.pdf, SHA-256
+45be0bc16b6a44836a5f6d9f7bafbaf39e368d0bceac6aa1fea64d1320471b2f). The document carries no
+licence or copyright statement; only facts were taken from it: algorithms, parameters and
+constants. No HQC implementation's code was used or read.
+
+Known-answer vectors
+====================
+The files vectors/PQCkemKAT_32.rsp.digests and vectors/intermediates_values.digests are
+digests made by tools/extract-digests.py from the HQC team's files
+kats/ref/hqc-5/PQCkemKAT_32.rsp (SHA-256
+e5066df4ec3dbe012d60a4a66ce5e0c2f1996d11af8a8eb66333f15b51095edb) and
+kats/ref/hqc-5/intermediates_values (SHA-256
+9b1f4baae29a7f6661481e694d805789e40066ddf9b0cb186cc26d4491bb2dd8), at tag v5.1.0
+(commit 06567ccbad10580d78dd7863b15d23f41076d57f) of https://gitlab.com/pqc-hqc/hqc.
+
+That repository's LICENSE is copied unchanged to vectors/LICENSE (SHA-256
+b13ac4224f66fac9f0bd9f1bbee6e102c1d28e86d3ba27ac2e5c5de7036658e0). It says: "This software
+is released into the public domain. You are free to use, modify, and distribute this
+software for any purpose, with or without fee, and without any warranty."
+
+Test-only material
+==================
+src/tests/drbg.rs implements NIST's known-answer AES-256 CTR_DRBG from FIPS 197 and
+SP 800-90A, and checks it with the AES-256 vector of FIPS 197 appendix C.3, a US government
+publication. It is used by the tests only.

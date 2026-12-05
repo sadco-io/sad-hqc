@@ -1,0 +1,10 @@
+== 2026-12-05T04:41:26Z hqc-rc-queue (rerun: sad-hqc:30000:step-mul-zero-vs-random-sym sad-hqc:30000:step-mul-clustered-vs-spread-sym)
+kem-x86-rc.tar.gz: 5ed087bd0fcb204a831c7d8ecba7e4b12aa4301c8ba5ff4ce320a8ea32e92983
+disk at the start: 7.5 GB free
+== 2026-12-05T04:54:11Z end: exit 0
+kem-validate 386f9dd92bcd06fd2e7912cfc8190a29f28aed871dabd56c0ce4e2ae611be8a9
+package 3f56b4ca3e4ca26172e98e83ada0004a42c2c6f5072bb73e002c3d5508f9925d  sad-hqc-0.0.1.crate
+summary 2ec9297526fb99f8f5b4d0de4fa0a938a1a6f1ab2ee3bf68c0636b42a7644973  results-hqc-x86-summary.tar.gz
+disk before the full tarball: 7.2 GB free; results 38 MB, builds 0.2 GB
+full bdc200705279642fd483a274287a946f35d733835e24324a395eaabae2cd8c66  results-hqc-x86-full.tar.gz
+== 2026-12-05T04:54:11Z hqc-rc-queue done

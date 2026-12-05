@@ -1,0 +1,323 @@
+== 2026-12-05T03:28:54Z hqc-queue: groups build vectors asm package timing merge pack
+kem-x86-rc.tar.gz: OK
+archive: matches kem-x86-rc.tar.gz.sha256
+date: 2026-12-05T03:28:54Z
+archive: 5ed087bd0fcb204a831c7d8ecba7e4b12aa4301c8ba5ff4ce320a8ea32e92983  kem-x86-rc.tar.gz
+content digest (packed): 479d9a880068ab2395d2eb3460c975dfa97c8345cf137ace8bce56fa7c5cc0dd
+image: rust:1.100.0-bookworm sha256:75d26c23c24cc6ea1cdabf0714a6bff8fd7bf3248716043fd7ae86dac7f41b94 amd64
+docker: 29.1.3
+host: Linux 7.0.0-1018-aws x86_64
+cpu: AMD EPYC 9R45 96-Core Processor
+cpus: 96
+governor: performance
+boost at the start: 0
+DOITM: not applicable: AuthenticAMD has no DOITM (an Intel mode)
+settings: CORES=2-93 ROUNDS=3 DIFF_SCALE=full PLATFORM= DOCKER_ARGS= NICE=
+== 2026-12-05T03:28:54Z start build: run-remote.sh info build crate cratedev
+results in /work/results-hqc-x86 (file system: ext2/ext3)
+Sat Dec  5 03:28:55 UTC 2026
+Linux 9b81741a2f26 7.0.0-1018-aws #19-Ubuntu SMP PREEMPT Tue Nov 10 20:30:58 UTC 2026 x86_64 GNU/Linux
+96
+Architecture:                            x86_64
+CPU op-mode(s):                          32-bit, 64-bit
+Address sizes:                           46 bits physical, 57 bits virtual
+Byte Order:                              Little Endian
+CPU(s):                                  96
+On-line CPU(s) list:                     0-95
+Vendor ID:                               AuthenticAMD
+Model name:                              AMD EPYC 9R45 96-Core Processor
+CPU family:                              26
+Model:                                   2
+Thread(s) per core:                      1
+Core(s) per socket:                      96
+Socket(s):                               1
+Stepping:                                1
+Frequency boost:                         disabled
+CPU(s) scaling MHz:                      81%
+CPU max MHz:                             2600.0000
+CPU min MHz:                             1220.4091
+BogoMIPS:                                5199.79
+Flags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good amd_lbr_v2 nopl xtopology nonstop_tsc cpuid extd_apicid aperfmperf rapl pni pclmulqdq monitor ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand lahf_lm cmp_legacy svm extapic cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw ibs skinit wdt tce topoext perfctr_core perfctr_nb bpext perfctr_llc mwaitx cpuid_fault cpb cat_l3 cdp_l3 hw_pstate ssbd mba perfmon_v2 ibrs ibpb stibp vmmcall fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid cqm rdt_a avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves cqm_llc cqm_occup_llc cqm_mbm_total cqm_mbm_local user_shstk avx_vnni avx512_bf16 clzero irperf xsaveerptr rdpru wbnoinvd amd_ppin cppc arat npt lbrv svm_lock nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefilter pfthreshold avic v_vmsave_vmload vgif x2avic v_spec_ctrl vnmi avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq la57 rdpid bus_lock_detect movdiri movdir64b overflow_recov succor smca fsrm avx512_vp2intersect flush_l1d sev sev_es sev_snp debug_swap amd_lbr_pmc_freeze
+Virtualization:                          AMD-V
+L1d cache:                               4.5 MiB (96 instances)
+L1i cache:                               3 MiB (96 instances)
+L2 cache:                                96 MiB (96 instances)
+L3 cache:                                384 MiB (12 instances)
+NUMA node(s):                            1
+NUMA node0 CPU(s):                       0-95
+Vulnerability Gather data sampling:      Not affected
+Vulnerability Ghostwrite:                Not affected
+Vulnerability Indirect target selection: Not affected
+Vulnerability Itlb multihit:             Not affected
+Vulnerability L1tf:                      Not affected
+Vulnerability Mds:                       Not affected
+Vulnerability Meltdown:                  Not affected
+Vulnerability Mmio stale data:           Not affected
+Vulnerability Old microcode:             Not affected
+Vulnerability Reg file data sampling:    Not affected
+Vulnerability Retbleed:                  Not affected
+Vulnerability Spec rstack overflow:      Mitigation; Reduced Speculation
+Vulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl
+Vulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization
+Vulnerability Spectre v2:                Mitigation; Retpolines; IBPB conditional; IBRS_FW; STIBP disabled; RSB filling; PBRSB-eIBRS Not affected; BHI Not affected
+Vulnerability Srbds:                     Not affected
+Vulnerability Tsa:                       Not affected
+Vulnerability Tsx async abort:           Not affected
+Vulnerability Vmscape:                   Mitigation; IBPB before exit to userspace
+flags: rdtscp constant_tsc nonstop_tsc 
+performance
+boost: 0
+BOOT_IMAGE=/vmlinuz-7.0.0-1018-aws root=PARTUUID=ebe8bee2-4f27-4e4e-a93e-8d74430439c6 ro console=tty1 console=ttyS0 nvme_core.io_timeout=4294967295 panic=-1
+cargo 1.100.0 (3acc79c0c 2026-11-05)
+rustc 1.100.0 (0ef1bc386 2026-11-09)
+binary: rustc
+commit-hash: 0ef1bc386059596dada8fb65b50425aab2ea637a
+commit-date: 2026-11-09
+host: x86_64-unknown-linux-gnu
+release: 1.100.0
+LLVM version: 23.1.5
+GNU objdump (GNU Binutils for Debian) 2.40
+ok   (113 s): build
+test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 9.74s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 25.21s
+test result: ok. 4 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 12.66s
+test result: ok. 4 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 1.25s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.25s
+test result: ok. 4 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.94s
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 22.96s
+test result: ok. 2 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 9.86s
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.73s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+ok   (10 s): crate/sad-hqc-tests
+test result: ok. 34 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.41s
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.18s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+test result: ok. 34 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.40s
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.35s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+full known-answer file: /work/kem-validation/crates/sad-kem-validate/vectors/hqc-v5.1.0/hqc-5/PQCkemKAT_32.rsp
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 33 filtered out; finished in 0.92s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.36s
+ok   (10 s): crate/sad-hqc-tests-dev
+test result: ok. 34 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.41s
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.23s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+test result: ok. 34 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.41s
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.39s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.40s
+: 3 unit runs, 0 failed, 133 s in total
+== 2026-12-05T03:31:08Z end build: exit 0, 134 s
+group=build
+command=run-remote.sh info build crate cratedev
+exit=0
+start=2026-12-05T03:28:54Z
+end=2026-12-05T03:31:08Z
+seconds=134
+units=3
+units_failed=0
+units_failed_names=
+== 2026-12-05T03:31:08Z start vectors: run-remote.sh vectors
+results in /work/results-hqc-x86 (file system: ext2/ext3)
+ok   (5 s): vectors/hqc-5-v5.1
+reference                    hqc-v5.1.0/hqc-5/PQCkemKAT_32.rsp                                  keygen, encaps, decaps (own sk, official sk); the DRBG-driven entry points records 100 checks 1000 failures 0 (1.6 s)
+sad-hqc                      hqc-v5.1.0/hqc-5/PQCkemKAT_32.rsp                                  keygen, encaps, decaps (own sk, official sk); the DRBG-driven entry points records 100 checks 1000 failures 0 (1.8 s)
+sad-hqc (expanded key)       hqc-v5.1.0/hqc-5/PQCkemKAT_32.rsp                                  keygen, encaps, decaps (own sk, official sk); the DRBG-driven entry points records 100 checks  600 failures 0 (1.4 s)
+: 4 unit runs, 0 failed, 138 s in total
+== 2026-12-05T03:31:14Z end vectors: exit 0, 6 s
+group=vectors
+command=run-remote.sh vectors
+exit=0
+start=2026-12-05T03:31:08Z
+end=2026-12-05T03:31:14Z
+seconds=6
+units=1
+units_failed=0
+units_failed_names=
+== 2026-12-05T03:31:14Z start asm: run-remote.sh asmcheck
+results in /work/results-hqc-x86 (file system: ext2/ext3)
+ok   (1 s): asmcheck/self-test
+ok   J-7d: AArch64 conditional set/increment/invert/negate are selects: ['select', 'select', 'select', 'select', 'select', 'select']
+ok   J-1: the dev level sets sad-hqc, sha3 and keccak at opt-level 3, nothing else: ['profile.dev.package.sad-hqc.opt-level=3', 'profile.dev.package.sha3.opt-level=3', 'profile.dev.package.keccak.opt-level=3']
+ok   the x86_64 cross build passes a stub path with spaces as one argument: ['-C', 'relocation-model=static', '-C', 'linker-flavor=ld.lld', '-L', '/a dir with spaces/target/asm-check/stubs']
+ok   (25 s): asmcheck/x86_64-linux
+asm-check.py --archs x86_64-linux --levels all: exit 0
+: 6 unit runs, 0 failed, 164 s in total
+== 2026-12-05T03:31:42Z end asm: exit 0, 28 s
+group=asm
+command=run-remote.sh asmcheck
+exit=0
+start=2026-12-05T03:31:14Z
+end=2026-12-05T03:31:42Z
+seconds=28
+units=2
+units_failed=0
+units_failed_names=
+== 2026-12-05T03:31:42Z start package: run-remote.sh package
+results in /work/results-hqc-x86 (file system: ext2/ext3)
+ok   (43 s): package/sad-hqc
+release: exit 0
+release-internals: exit 0
+release-stack: exit 0
+dev3: exit 0
+dev3-stack: exit 0
+guard: refused as expected
+asm-self-test: exit 0
+asm-check x86_64-linux all: exit 0
+: 7 unit runs, 0 failed, 207 s in total
+== 2026-12-05T03:32:26Z end package: exit 0, 44 s
+group=package
+command=run-remote.sh package
+exit=0
+start=2026-12-05T03:31:42Z
+end=2026-12-05T03:32:26Z
+seconds=44
+units=1
+units_failed=0
+units_failed_names=
+== 2026-12-05T03:32:26Z start timing: run-remote.sh timing
+results in /work/results-hqc-x86 (file system: ext2/ext3)
+timing finished (any failure: 0); per-core logs in /work/results-hqc-x86/logs/timing-core*.log
+timing: 22356 unit runs, 0 failed, 377546 s in total
+: 22363 unit runs, 0 failed, 377753 s in total
+== 2026-12-05T04:41:16Z end timing: exit 0, 4130 s
+group=timing
+command=run-remote.sh timing
+exit=0
+start=2026-12-05T03:32:26Z
+end=2026-12-05T04:41:16Z
+seconds=4130
+units=22356
+units_failed=0
+units_failed_names=
+== 2026-12-05T04:41:16Z start merge: run-remote.sh merge
+results in /work/results-hqc-x86 (file system: ext2/ext3)
+== timing
+kem-validate timing-merge (seed 0x8e0fc8c09aaa4c81; results to /work/results-hqc-x86/merged-timing/timing-merge.jsonl; kem_tree 201aa90d26731184)
+22356 result lines from 22356 files under /work/results-hqc-x86/timing
+control | early-exit-compare | Variant { nonzero_fixed: false, same_data: false, dit: false, no_barrier: false, pattern: Standard } | key 0 | reps 4: 276 processes, 276000000 measurements; pooled max|t| 45953.01, max|Z| 74.76 (LEAK); processes with own max|t| >= 4.5: 276 (largest 2799.20); |t|=4.5 a
+control | null-arx | Variant { nonzero_fixed: false, same_data: false, dit: false, no_barrier: false, pattern: Standard } | key 0 | reps 4: 276 processes, 276000000 measurements; pooled max|t| 1.29, max|Z| 1.22 (pass); processes with own max|t| >= 4.5: 0 (largest 3.14); |t|=4.5 at 1.9630 ns uncroppe
+control | null-arx | Variant { nonzero_fixed: false, same_data: true, dit: false, no_barrier: false, pattern: Standard } | key 0 | reps 4: 276 processes, 276000000 measurements; pooled max|t| 0.68, max|Z| 1.00 (pass); processes with own max|t| >= 4.5: 0 (largest 3.41); |t|=4.5 at 0.9915 ns uncropped
+control | small-branch | Variant { nonzero_fixed: false, same_data: false, dit: false, no_barrier: false, pattern: Standard } | key 0 | reps 4: 276 processes, 276000000 measurements; pooled max|t| 6297.80, max|Z| 74.76 (LEAK); processes with own max|t| >= 4.5: 276 (largest 401.88); |t|=4.5 at 0.1078
+control | table-lookup-64MiB | Variant { nonzero_fixed: false, same_data: false, dit: false, no_barrier: false, pattern: Standard } | key 0 | reps 4: 276 processes, 276000000 measurements; pooled max|t| 35697.38, max|Z| 74.76 (LEAK); processes with own max|t| >= 4.5: 276 (largest 3686.70); |t|=4.5 a
+sad-hqc (expanded key) | hqc-5-v5.1/decaps-errors-0-vs-1 | Variant { nonzero_fixed: false, same_data: false, dit: false, no_barrier: false, pattern: Standard } | key 0 | reps 1: 276 processes, 552000 measurements; pooled max|t| 0.74, max|Z| 1.06 (pass); processes with own max|t| >= 4.5: 0 (largest 3
+sad-hqc (expanded key) | hqc-5-v5.1/decaps-errors-0-vs-1 | Variant { nonzero_fixed: false, same_data: true, dit: false, no_barrier: false, pattern: Standard } | key 0 | reps 1: 276 processes, 552000 measurements; pooled max|t| 1.15, max|Z| 1.34 (pass); processes with own max|t| >= 4.5: 0 (largest 3.
+sad-hqc (expanded key) | hqc-5-v5.1/decaps-errors-0-vs-29 | Variant { nonzero_fixed: false, same_data: false, dit: false, no_barrier: false, pattern: Standard } | key 0 | reps 1: 276 processes, 552000 measurements; pooled max|t| 2.01, max|Z| 2.09 (pass); processes with own max|t| >= 4.5: 0 (largest 
+sad-hqc (expanded key) | hqc-5-v5.1/decaps-errors-0-vs-29 | Variant { nonzero_fixed: false, same_data: true, dit: false, no_barrier: false, pattern: Standard } | key 0 | reps 1: 276 processes, 552000 measurements; pooled max|t| 0.73, max|Z| 0.70 (pass); processes with own max|t| >= 4.5: 0 (largest 3
+sad-hqc (expanded key) | hqc-5-v5.1/decaps-errors-0-vs-90 | Variant { nonzero_fixed: false, same_data: false, dit: false, no_barrier: false, pattern: Standard } | key 0 | reps 1: 276 processes, 552000 measurements; pooled max|t| 1.41, max|Z| 1.75 (pass); processes with own max|t| >= 4.5: 1 (largest 
+sad-hqc (expanded key) | hqc-5-v5.1/decaps-errors-0-vs-90 | Variant { nonzero_fixed: false, same_data: true, dit: false, no_barrier: false, pattern: Standard } | key 0 | reps 1: 276 processes, 552000 measurements; pooled max|t| 1.12, max|Z| 1.93 (pass); processes with own max|t| >= 4.5: 0 (largest 3
+sad-hqc (expanded key) | hqc-5-v5.1/decaps-fixed-vs-fixed2-ct | Variant { nonzero_fixed: false, same_data: false, dit: false, no_barrier: false, pattern: Standard } | key 0 | reps 1: 276 processes, 4416000 measurements; pooled max|t| 2.92, max|Z| 7.64 (LEAK); processes with own max|t| >= 4.5: 0 (lar
+sad-hqc (expanded key) | hqc-5-v5.1/decaps-fixed-vs-fixed2-ct | Variant { nonzero_fixed: false, same_data: true, dit: false, no_barrier: false, pattern: Standard } | key 0 | reps 1: 276 processes, 4416000 measurements; pooled max|t| 1.27, max|Z| 1.21 (pass); processes with own max|t| >= 4.5: 0 (larg
+sad-hqc (expanded key) | hqc-5-v5.1/decaps-fixed-vs-fixed2-ct-samepage | Variant { nonzero_fixed: false, same_data: false, dit: false, no_barrier: false, pattern: Standard } | key 0 | reps 1: 276 processes, 4416000 measurements; pooled max|t| 0.47, max|Z| 1.58 (pass); processes with own max|t| >= 4.
+sad-hqc (expanded key) | hqc-5-v5.1/decaps-fixed-vs-fixed2-ct-samepage | Variant { nonzero_fixed: false, same_data: true, dit: false, no_barrier: false, pattern: Standard } | key 0 | reps 1: 276 processes, 4416000 measurements; pooled max|t| 1.15, max|Z| 1.57 (pass); processes with own max|t| >= 4.5
+sad-hqc (expanded key) | hqc-5-v5.1/decaps-fixed-vs-random-ct-drawn | Variant { nonzero_fixed: false, same_data: false, dit: false, no_barrier: false, pattern: Standard } | key 0 | reps 1: 276 processes, 4416000 measurements; pooled max|t| 1.02, max|Z| 1.62 (pass); processes with own max|t| >= 4.5: 
+sad-hqc (expanded key) | hqc-5-v5.1/decaps-fixed-vs-random-ct-drawn | Variant { nonzero_fixed: false, same_data: true, dit: false, no_barrier: false, pattern: Standard } | key 0 | reps 1: 276 processes, 4416000 measurements; pooled max|t| 1.14, max|Z| 1.66 (pass); processes with own max|t| >= 4.5: 0
+sad-hqc (expanded key) | hqc-5-v5.1/decaps-fixed-vs-random-key-drawn | Variant { nonzero_fixed: false, same_data: false, dit: false, no_barrier: false, pattern: Standard } | key 0 | reps 1: 276 processes, 552000 measurements; pooled max|t| 1.81, max|Z| 2.76 (pass); processes with own max|t| >= 4.5: 
+sad-hqc (expanded key) | hqc-5-v5.1/decaps-fixed-vs-random-key-drawn | Variant { nonzero_fixed: false, same_data: true, dit: false, no_barrier: false, pattern: Standard } | key 0 | reps 1: 276 processes, 552000 measurements; pooled max|t| 0.84, max|Z| 1.76 (pass); processes with own max|t| >= 4.5: 0
+sad-hqc (expanded key) | hqc-5-v5.1/decaps-fixed2-vs-fixed3-ct | Variant { nonzero_fixed: false, same_data: false, dit: false, no_barrier: false, pattern: Standard } | key 0 | reps 1: 276 processes, 4416000 measurements; pooled max|t| 1.89, max|Z| 2.91 (pass); processes with own max|t| >= 4.5: 0 (la
+sad-hqc (expanded key) | hqc-5-v5.1/decaps-fixed2-vs-fixed3-ct | Variant { nonzero_fixed: false, same_data: true, dit: false, no_barrier: false, pattern: Standard } | key 0 | reps 1: 276 processes, 4416000 measurements; pooled max|t| 1.20, max|Z| 0.65 (pass); processes with own max|t| >= 4.5: 0 (lar
+sad-hqc (expanded key) | hqc-5-v5.1/decaps-rmnoise-0-vs-159 | Variant { nonzero_fixed: false, same_data: false, dit: false, no_barrier: false, pattern: Standard } | key 0 | reps 1: 276 processes, 552000 measurements; pooled max|t| 0.83, max|Z| 1.24 (pass); processes with own max|t| >= 4.5: 0 (larges
+sad-hqc (expanded key) | hqc-5-v5.1/decaps-rmnoise-0-vs-159 | Variant { nonzero_fixed: false, same_data: true, dit: false, no_barrier: false, pattern: Standard } | key 0 | reps 1: 276 processes, 552000 measurements; pooled max|t| 1.11, max|Z| 1.21 (pass); processes with own max|t| >= 4.5: 0 (largest
+sad-hqc (expanded key) | hqc-5-v5.1/decaps-valid-vs-altered | Variant { nonzero_fixed: false, same_data: false, dit: false, no_barrier: false, pattern: Standard } | key 0 | reps 1: 276 processes, 552000 measurements; pooled max|t| 0.61, max|Z| 1.24 (pass); processes with own max|t| >= 4.5: 0 (larges
+sad-hqc (expanded key) | hqc-5-v5.1/decaps-valid-vs-altered | Variant { nonzero_fixed: false, same_data: true, dit: false, no_barrier: false, pattern: Standard } | key 0 | reps 1: 276 processes, 552000 measurements; pooled max|t| 1.01, max|Z| 1.58 (pass); processes with own max|t| >= 4.5: 1 (largest
+sad-hqc (expanded key) | hqc-5-v5.1/decaps-valid-vs-random-ct | Variant { nonzero_fixed: false, same_data: false, dit: false, no_barrier: false, pattern: Standard } | key 0 | reps 1: 276 processes, 552000 measurements; pooled max|t| 2.09, max|Z| 1.63 (pass); processes with own max|t| >= 4.5: 0 (larg
+sad-hqc (expanded key) | hqc-5-v5.1/decaps-valid-vs-random-ct | Variant { nonzero_fixed: false, same_data: true, dit: false, no_barrier: false, pattern: Standard } | key 0 | reps 1: 276 processes, 552000 measurements; pooled max|t| 1.72, max|Z| 1.92 (pass); processes with own max|t| >= 4.5: 1 (large
+sad-hqc (internals) | hqc-5-v5.1/step-mul-clustered-vs-spread-sym | Variant { nonzero_fixed: false, same_data: false, dit: false, no_barrier: false, pattern: Standard } | key 0 | reps 1: 276 processes, 8280000 measurements; pooled max|t| 5.47, max|Z| 11.02 (LEAK); processes with own max|t| >= 4.5: 0
+sad-hqc (internals) | hqc-5-v5.1/step-mul-clustered-vs-spread-sym | Variant { nonzero_fixed: false, same_data: true, dit: false, no_barrier: false, pattern: Standard } | key 0 | reps 1: 276 processes, 8280000 measurements; pooled max|t| 1.89, max|Z| 2.65 (pass); processes with own max|t| >= 4.5: 0 (
+sad-hqc (internals) | hqc-5-v5.1/step-mul-clustered-vs-spread-sym-plantdep52 | Variant { nonzero_fixed: false, same_data: false, dit: false, no_barrier: false, pattern: Standard } | key 0 | reps 1: 276 processes, 8280000 measurements; pooled max|t| 3.71, max|Z| 25.93 (LEAK); processes with own max|t
+sad-hqc (internals) | hqc-5-v5.1/step-mul-zero-vs-random-sym | Variant { nonzero_fixed: false, same_data: false, dit: false, no_barrier: false, pattern: Standard } | key 0 | reps 1: 276 processes, 8280000 measurements; pooled max|t| 2.73, max|Z| 11.16 (LEAK); processes with own max|t| >= 4.5: 0 (lar
+sad-hqc (internals) | hqc-5-v5.1/step-mul-zero-vs-random-sym | Variant { nonzero_fixed: false, same_data: true, dit: false, no_barrier: false, pattern: Standard } | key 0 | reps 1: 276 processes, 8280000 measurements; pooled max|t| 1.41, max|Z| 2.35 (pass); processes with own max|t| >= 4.5: 0 (large
+sad-hqc (internals) | hqc-5-v5.1/step-mul-zero-vs-random-sym-plantdep52 | Variant { nonzero_fixed: false, same_data: false, dit: false, no_barrier: false, pattern: Standard } | key 0 | reps 1: 276 processes, 8280000 measurements; pooled max|t| 11.57, max|Z| 23.90 (LEAK); processes with own max|t| >=
+sad-hqc (internals) | hqc-5-v5.1/step-rm-exact-vs-boundary-sym | Variant { nonzero_fixed: false, same_data: false, dit: false, no_barrier: false, pattern: Standard } | key 0 | reps 1: 276 processes, 27600000 measurements; pooled max|t| 2.12, max|Z| 2.60 (pass); processes with own max|t| >= 4.5: 0 (l
+sad-hqc (internals) | hqc-5-v5.1/step-rm-exact-vs-boundary-sym | Variant { nonzero_fixed: false, same_data: true, dit: false, no_barrier: false, pattern: Standard } | key 0 | reps 1: 276 processes, 27600000 measurements; pooled max|t| 1.35, max|Z| 2.12 (pass); processes with own max|t| >= 4.5: 0 (la
+sad-hqc (internals) | hqc-5-v5.1/step-rm-exact-vs-boundary-sym-plantdep | Variant { nonzero_fixed: false, same_data: false, dit: false, no_barrier: false, pattern: Standard } | key 0 | reps 1: 276 processes, 27600000 measurements; pooled max|t| 6.80, max|Z| 31.14 (LEAK); processes with own max|t| >=
+sad-hqc (internals) | hqc-5-v5.1/step-rs-0-vs-1-sym | Variant { nonzero_fixed: false, same_data: false, dit: false, no_barrier: false, pattern: Standard } | key 0 | reps 1: 276 processes, 110400000 measurements; pooled max|t| 1.30, max|Z| 1.28 (pass); processes with own max|t| >= 4.5: 0 (largest 3.7
+sad-hqc (internals) | hqc-5-v5.1/step-rs-0-vs-1-sym | Variant { nonzero_fixed: false, same_data: true, dit: false, no_barrier: false, pattern: Standard } | key 0 | reps 1: 276 processes, 110400000 measurements; pooled max|t| 2.12, max|Z| 0.95 (pass); processes with own max|t| >= 4.5: 0 (largest 3.32
+sad-hqc (internals) | hqc-5-v5.1/step-rs-0-vs-1-sym-plantdep | Variant { nonzero_fixed: false, same_data: false, dit: false, no_barrier: false, pattern: Standard } | key 0 | reps 1: 276 processes, 110400000 measurements; pooled max|t| 137.39, max|Z| 74.76 (LEAK); processes with own max|t| >= 4.5: 27
+sad-hqc (internals) | hqc-5-v5.1/step-rs-0-vs-29-sym | Variant { nonzero_fixed: false, same_data: false, dit: false, no_barrier: false, pattern: Standard } | key 0 | reps 1: 276 processes, 110400000 measurements; pooled max|t| 1.09, max|Z| 1.08 (pass); processes with own max|t| >= 4.5: 0 (largest 3.
+sad-hqc (internals) | hqc-5-v5.1/step-rs-0-vs-29-sym | Variant { nonzero_fixed: false, same_data: true, dit: false, no_barrier: false, pattern: Standard } | key 0 | reps 1: 276 processes, 110400000 measurements; pooled max|t| 1.77, max|Z| 1.37 (pass); processes with own max|t| >= 4.5: 0 (largest 3.4
+sad-hqc (internals) | hqc-5-v5.1/step-rs-0-vs-29-sym-plantdep | Variant { nonzero_fixed: false, same_data: false, dit: false, no_barrier: false, pattern: Standard } | key 0 | reps 1: 276 processes, 110400000 measurements; pooled max|t| 141.70, max|Z| 74.67 (LEAK); processes with own max|t| >= 4.5: 2
+sad-hqc (internals) | hqc-5-v5.1/step-rs-1-vs-29-sym | Variant { nonzero_fixed: false, same_data: false, dit: false, no_barrier: false, pattern: Standard } | key 0 | reps 1: 276 processes, 110400000 measurements; pooled max|t| 2.37, max|Z| 2.64 (pass); processes with own max|t| >= 4.5: 0 (largest 3.
+sad-hqc (internals) | hqc-5-v5.1/step-rs-1-vs-29-sym | Variant { nonzero_fixed: false, same_data: true, dit: false, no_barrier: false, pattern: Standard } | key 0 | reps 1: 276 processes, 110400000 measurements; pooled max|t| 0.96, max|Z| 1.06 (pass); processes with own max|t| >= 4.5: 1 (largest 4.8
+sad-hqc (internals) | hqc-5-v5.1/step-rs-1-vs-29-sym-plantdep | Variant { nonzero_fixed: false, same_data: false, dit: false, no_barrier: false, pattern: Standard } | key 0 | reps 1: 276 processes, 110400000 measurements; pooled max|t| 153.04, max|Z| 74.71 (LEAK); processes with own max|t| >= 4.5: 2
+sad-hqc (internals) | hqc-5-v5.1/step-rs-29-vs-random-sym | Variant { nonzero_fixed: false, same_data: false, dit: false, no_barrier: false, pattern: Standard } | key 0 | reps 1: 276 processes, 110400000 measurements; pooled max|t| 1.75, max|Z| 1.84 (pass); processes with own max|t| >= 4.5: 0 (large
+sad-hqc (internals) | hqc-5-v5.1/step-rs-29-vs-random-sym | Variant { nonzero_fixed: false, same_data: true, dit: false, no_barrier: false, pattern: Standard } | key 0 | reps 1: 276 processes, 110400000 measurements; pooled max|t| 0.64, max|Z| 1.88 (pass); processes with own max|t| >= 4.5: 0 (larges
+sad-hqc (internals) | hqc-5-v5.1/step-rs-29-vs-random-sym-plantdep | Variant { nonzero_fixed: false, same_data: false, dit: false, no_barrier: false, pattern: Standard } | key 0 | reps 1: 276 processes, 110400000 measurements; pooled max|t| 144.66, max|Z| 74.76 (LEAK); processes with own max|t| >= 4
+sad-hqc (internals) | hqc-5-v5.1/step-support1-fixed-vs-random-seed | Variant { nonzero_fixed: false, same_data: false, dit: false, no_barrier: false, pattern: Standard } | key 0 | reps 1: 276 processes, 55200000 measurements; pooled max|t| 1.48, max|Z| 1.70 (pass); processes with own max|t| >= 4.5:
+sad-hqc (internals) | hqc-5-v5.1/step-support1-fixed-vs-random-seed | Variant { nonzero_fixed: false, same_data: true, dit: false, no_barrier: false, pattern: Standard } | key 0 | reps 1: 276 processes, 55200000 measurements; pooled max|t| 1.46, max|Z| 1.81 (pass); processes with own max|t| >= 4.5: 
+sad-hqc (internals) | hqc-5-v5.1/step-support2-fixed-vs-random-seed | Variant { nonzero_fixed: false, same_data: false, dit: false, no_barrier: false, pattern: Standard } | key 0 | reps 1: 276 processes, 276000000 measurements; pooled max|t| 2.14, max|Z| 2.02 (pass); processes with own max|t| >= 4.5
+sad-hqc (internals) | hqc-5-v5.1/step-support2-fixed-vs-random-seed | Variant { nonzero_fixed: false, same_data: true, dit: false, no_barrier: false, pattern: Standard } | key 0 | reps 1: 276 processes, 276000000 measurements; pooled max|t| 1.76, max|Z| 1.43 (pass); processes with own max|t| >= 4.5:
+sad-hqc (internals) | hqc-5-v5.1/step-vfs-clustered-vs-spread-sym | Variant { nonzero_fixed: false, same_data: false, dit: false, no_barrier: false, pattern: Standard } | key 0 | reps 1: 276 processes, 55200000 measurements; pooled max|t| 1.04, max|Z| 1.72 (pass); processes with own max|t| >= 4.5: 0
+sad-hqc (internals) | hqc-5-v5.1/step-vfs-clustered-vs-spread-sym | Variant { nonzero_fixed: false, same_data: true, dit: false, no_barrier: false, pattern: Standard } | key 0 | reps 1: 276 processes, 55200000 measurements; pooled max|t| 0.82, max|Z| 0.72 (pass); processes with own max|t| >= 4.5: 0 
+sad-hqc (internals) | hqc-5-v5.1/step-vfs-clustered-vs-spread-sym-plantdep | Variant { nonzero_fixed: false, same_data: false, dit: false, no_barrier: false, pattern: Standard } | key 0 | reps 1: 276 processes, 55200000 measurements; pooled max|t| 5.59, max|Z| 11.62 (LEAK); processes with own max|t|
+sad-hqc | hqc-5-v5.1/decaps-errors-0-vs-1 | Variant { nonzero_fixed: false, same_data: false, dit: false, no_barrier: false, pattern: Standard } | key 0 | reps 1: 276 processes, 552000 measurements; pooled max|t| 1.38, max|Z| 2.05 (pass); processes with own max|t| >= 4.5: 0 (largest 3.25); |t|=4.5 a
+sad-hqc | hqc-5-v5.1/decaps-errors-0-vs-1 | Variant { nonzero_fixed: false, same_data: true, dit: false, no_barrier: false, pattern: Standard } | key 0 | reps 1: 276 processes, 552000 measurements; pooled max|t| 1.80, max|Z| 1.01 (pass); processes with own max|t| >= 4.5: 0 (largest 3.49); |t|=4.5 at
+sad-hqc | hqc-5-v5.1/decaps-errors-0-vs-29 | Variant { nonzero_fixed: false, same_data: false, dit: false, no_barrier: false, pattern: Standard } | key 0 | reps 1: 276 processes, 552000 measurements; pooled max|t| 1.11, max|Z| 1.03 (pass); processes with own max|t| >= 4.5: 0 (largest 3.09); |t|=4.5 
+sad-hqc | hqc-5-v5.1/decaps-errors-0-vs-29 | Variant { nonzero_fixed: false, same_data: true, dit: false, no_barrier: false, pattern: Standard } | key 0 | reps 1: 276 processes, 552000 measurements; pooled max|t| 0.80, max|Z| 1.99 (pass); processes with own max|t| >= 4.5: 0 (largest 3.26); |t|=4.5 a
+sad-hqc | hqc-5-v5.1/decaps-errors-0-vs-90 | Variant { nonzero_fixed: false, same_data: false, dit: false, no_barrier: false, pattern: Standard } | key 0 | reps 1: 276 processes, 552000 measurements; pooled max|t| 0.86, max|Z| 1.49 (pass); processes with own max|t| >= 4.5: 0 (largest 4.06); |t|=4.5 
+sad-hqc | hqc-5-v5.1/decaps-errors-0-vs-90 | Variant { nonzero_fixed: false, same_data: true, dit: false, no_barrier: false, pattern: Standard } | key 0 | reps 1: 276 processes, 552000 measurements; pooled max|t| 1.48, max|Z| 1.15 (pass); processes with own max|t| >= 4.5: 0 (largest 3.50); |t|=4.5 a
+sad-hqc | hqc-5-v5.1/decaps-fixed-vs-random-ct-drawn | Variant { nonzero_fixed: false, same_data: false, dit: false, no_barrier: false, pattern: Standard } | key 0 | reps 1: 276 processes, 552000 measurements; pooled max|t| 1.61, max|Z| 1.53 (pass); processes with own max|t| >= 4.5: 0 (largest 4.02)
+sad-hqc | hqc-5-v5.1/decaps-fixed-vs-random-ct-drawn | Variant { nonzero_fixed: false, same_data: true, dit: false, no_barrier: false, pattern: Standard } | key 0 | reps 1: 276 processes, 552000 measurements; pooled max|t| 0.74, max|Z| 1.04 (pass); processes with own max|t| >= 4.5: 0 (largest 4.17);
+sad-hqc | hqc-5-v5.1/decaps-fixed-vs-random-key-drawn | Variant { nonzero_fixed: false, same_data: false, dit: false, no_barrier: false, pattern: Standard } | key 0 | reps 1: 276 processes, 552000 measurements; pooled max|t| 1.68, max|Z| 3.41 (pass); processes with own max|t| >= 4.5: 0 (largest 3.60
+sad-hqc | hqc-5-v5.1/decaps-fixed-vs-random-key-drawn | Variant { nonzero_fixed: false, same_data: true, dit: false, no_barrier: false, pattern: Standard } | key 0 | reps 1: 276 processes, 552000 measurements; pooled max|t| 2.04, max|Z| 2.09 (pass); processes with own max|t| >= 4.5: 0 (largest 3.43)
+sad-hqc | hqc-5-v5.1/decaps-rmnoise-0-vs-159 | Variant { nonzero_fixed: false, same_data: false, dit: false, no_barrier: false, pattern: Standard } | key 0 | reps 1: 276 processes, 552000 measurements; pooled max|t| 0.70, max|Z| 1.55 (pass); processes with own max|t| >= 4.5: 0 (largest 3.46); |t|=4.
+sad-hqc | hqc-5-v5.1/decaps-rmnoise-0-vs-159 | Variant { nonzero_fixed: false, same_data: true, dit: false, no_barrier: false, pattern: Standard } | key 0 | reps 1: 276 processes, 552000 measurements; pooled max|t| 1.22, max|Z| 0.74 (pass); processes with own max|t| >= 4.5: 0 (largest 3.33); |t|=4.5
+sad-hqc | hqc-5-v5.1/decaps-valid-vs-altered | Variant { nonzero_fixed: false, same_data: false, dit: false, no_barrier: false, pattern: Standard } | key 0 | reps 1: 276 processes, 552000 measurements; pooled max|t| 1.45, max|Z| 1.00 (pass); processes with own max|t| >= 4.5: 1 (largest 11.91); |t|=4
+sad-hqc | hqc-5-v5.1/decaps-valid-vs-altered | Variant { nonzero_fixed: false, same_data: true, dit: false, no_barrier: false, pattern: Standard } | key 0 | reps 1: 276 processes, 552000 measurements; pooled max|t| 0.66, max|Z| 1.19 (pass); processes with own max|t| >= 4.5: 0 (largest 3.36); |t|=4.5
+sad-hqc | hqc-5-v5.1/decaps-valid-vs-random-ct | Variant { nonzero_fixed: false, same_data: false, dit: false, no_barrier: false, pattern: Standard } | key 0 | reps 1: 276 processes, 552000 measurements; pooled max|t| 1.59, max|Z| 1.05 (pass); processes with own max|t| >= 4.5: 0 (largest 3.35); |t|=
+sad-hqc | hqc-5-v5.1/decaps-valid-vs-random-ct | Variant { nonzero_fixed: false, same_data: true, dit: false, no_barrier: false, pattern: Standard } | key 0 | reps 1: 276 processes, 552000 measurements; pooled max|t| 0.84, max|Z| 1.24 (pass); processes with own max|t| >= 4.5: 0 (largest 3.39); |t|=4
+sad-hqc | hqc-5-v5.1/encaps-fixed-vs-random-coins | Variant { nonzero_fixed: false, same_data: false, dit: false, no_barrier: false, pattern: Standard } | key 0 | reps 1: 276 processes, 552000 measurements; pooled max|t| 1.26, max|Z| 1.24 (pass); processes with own max|t| >= 4.5: 0 (largest 3.58); |
+sad-hqc | hqc-5-v5.1/encaps-fixed-vs-random-coins | Variant { nonzero_fixed: false, same_data: true, dit: false, no_barrier: false, pattern: Standard } | key 0 | reps 1: 276 processes, 552000 measurements; pooled max|t| 0.60, max|Z| 1.37 (pass); processes with own max|t| >= 4.5: 0 (largest 3.78); |t
+sad-hqc | hqc-5-v5.1/encaps-fixed-vs-random-key-drawn | Variant { nonzero_fixed: false, same_data: false, dit: false, no_barrier: false, pattern: Standard } | key 0 | reps 1: 276 processes, 552000 measurements; pooled max|t| 0.85, max|Z| 1.70 (pass); processes with own max|t| >= 4.5: 0 (largest 4.17
+sad-hqc | hqc-5-v5.1/encaps-fixed-vs-random-key-drawn | Variant { nonzero_fixed: false, same_data: true, dit: false, no_barrier: false, pattern: Standard } | key 0 | reps 1: 276 processes, 552000 measurements; pooled max|t| 0.92, max|Z| 1.81 (pass); processes with own max|t| >= 4.5: 0 (largest 3.47)
+sad-hqc | hqc-5-v5.1/encaps-with-fixed-vs-random-coins | Variant { nonzero_fixed: false, same_data: false, dit: false, no_barrier: false, pattern: Standard } | key 0 | reps 1: 276 processes, 552000 measurements; pooled max|t| 1.49, max|Z| 1.28 (pass); processes with own max|t| >= 4.5: 0 (largest 3.3
+sad-hqc | hqc-5-v5.1/encaps-with-fixed-vs-random-coins | Variant { nonzero_fixed: false, same_data: true, dit: false, no_barrier: false, pattern: Standard } | key 0 | reps 1: 276 processes, 552000 measurements; pooled max|t| 1.10, max|Z| 2.42 (pass); processes with own max|t| >= 4.5: 1 (largest 6.24
+sad-hqc | hqc-5-v5.1/keygen-fixed-vs-random-seed | Variant { nonzero_fixed: false, same_data: false, dit: false, no_barrier: false, pattern: Standard } | key 0 | reps 1: 276 processes, 552000 measurements; pooled max|t| 1.37, max|Z| 1.46 (pass); processes with own max|t| >= 4.5: 0 (largest 3.44); |t
+sad-hqc | hqc-5-v5.1/keygen-fixed-vs-random-seed | Variant { nonzero_fixed: false, same_data: true, dit: false, no_barrier: false, pattern: Standard } | key 0 | reps 1: 276 processes, 552000 measurements; pooled max|t| 0.87, max|Z| 1.73 (pass); processes with own max|t| >= 4.5: 0 (largest 3.30); |t|
+sad-hqc | hqc-5-v5.1/keygen-with-fixed-vs-random-seed | Variant { nonzero_fixed: false, same_data: false, dit: false, no_barrier: false, pattern: Standard } | key 0 | reps 1: 276 processes, 552000 measurements; pooled max|t| 1.26, max|Z| 1.67 (pass); processes with own max|t| >= 4.5: 0 (largest 3.34
+sad-hqc | hqc-5-v5.1/keygen-with-fixed-vs-random-seed | Variant { nonzero_fixed: false, same_data: true, dit: false, no_barrier: false, pattern: Standard } | key 0 | reps 1: 276 processes, 552000 measurements; pooled max|t| 1.50, max|Z| 1.27 (pass); processes with own max|t| >= 4.5: 0 (largest 3.29)
+done in 1.2 s
+: 22363 unit runs, 0 failed, 377753 s in total
+== 2026-12-05T04:41:18Z end merge: exit 0, 2 s
+group=merge
+command=run-remote.sh merge
+exit=0
+start=2026-12-05T04:41:16Z
+end=2026-12-05T04:41:18Z
+seconds=2
+== 2026-12-05T04:41:18Z start pack: run-remote.sh pack
+results in /work/results-hqc-x86 (file system: ext2/ext3)
+tar: Removing leading `/' from member names
+summary: /work/results-hqc-x86-summary.tar.gz (26M)
+ad23627e765e79b195eb9a1c52dd8ead6f4389e337e8f41711c32e15e9730644  results-hqc-x86-summary.tar.gz
+: 22363 unit runs, 0 failed, 377753 s in total
+== 2026-12-05T04:41:23Z end pack: exit 0, 5 s
+group=pack
+command=run-remote.sh pack
+exit=0
+start=2026-12-05T04:41:18Z
+end=2026-12-05T04:41:23Z
+seconds=5
+== 2026-12-05T04:41:23Z queue done
+2026-12-05T03:31:08Z build exit 0 (134 s) units=3 units_failed=0 units_failed_names= 
+2026-12-05T03:31:14Z vectors exit 0 (6 s) units=1 units_failed=0 units_failed_names= 
+2026-12-05T03:31:42Z asm exit 0 (28 s) units=2 units_failed=0 units_failed_names= 
+2026-12-05T03:32:26Z package exit 0 (44 s) units=1 units_failed=0 units_failed_names= 
+2026-12-05T04:41:16Z timing exit 0 (4130 s) units=22356 units_failed=0 units_failed_names= 
+2026-12-05T04:41:18Z merge exit 0 (2 s) 
+2026-12-05T04:41:23Z pack exit 0 (5 s) 
+ad23627e765e79b195eb9a1c52dd8ead6f4389e337e8f41711c32e15e9730644  results-hqc-x86-summary.tar.gz

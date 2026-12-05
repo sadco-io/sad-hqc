@@ -1,0 +1,25 @@
+# cargo-deny configuration. Run with `cargo deny check` from the crate's repository root.
+# In the development workspace it is not used: the workspace has other members.
+
+[graph]
+all-features = true
+
+[advisories]
+yanked = "deny"
+ignore = []
+
+[bans]
+multiple-versions = "warn"
+wildcards = "deny"
+
+[licenses]
+# The dependency tree today: MIT OR Apache-2.0, Apache-2.0 OR MIT, and MIT
+# (generic-array). Nothing copyleft.
+allow = [
+    "MIT",
+    "Apache-2.0",
+]
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"

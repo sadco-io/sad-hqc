@@ -1,0 +1,110 @@
+04:43:21
+ 2.7  10 sh
+ 0.0  90 sh
+ 0.0  56 sh
+ 0.0  79 ps
+ 0.0  15 sed
+ 0.0  27 sh
+ 0.0  17 sh
+MHz mean 2165 min 1999 max 2625
+boost: 0
+04:44:21
+ 100   2 kem-validate
+ 100  16 kem-validate
+ 100  60 kem-validate
+ 100  23 kem-validate
+ 100  43 kem-validate
+ 100  18 kem-validate
+ 100  81 kem-validate
+MHz mean 2608 min 1999 max 2632
+boost: 0
+04:45:21
+ 100   2 kem-validate
+ 100  63 kem-validate
+ 100  19 kem-validate
+ 100  61 kem-validate
+ 100  16 kem-validate
+ 100  20 kem-validate
+ 100  46 kem-validate
+MHz mean 2608 min 1999 max 2631
+boost: 0
+04:46:21
+ 100  49 kem-validate
+ 100  28 kem-validate
+ 100  48 kem-validate
+ 100  53 kem-validate
+ 100  50 kem-validate
+ 100  25 kem-validate
+ 100  52 kem-validate
+MHz mean 2615 min 2598 max 2633
+boost: 0
+04:47:21
+ 100   7 kem-validate
+ 100   2 kem-validate
+ 100   5 kem-validate
+ 100   3 kem-validate
+ 100  58 kem-validate
+ 100  60 kem-validate
+ 100  16 kem-validate
+MHz mean 2617 min 2603 max 2629
+boost: 0
+04:48:21
+ 100  62 kem-validate
+ 100  60 kem-validate
+ 100  19 kem-validate
+ 100  63 kem-validate
+ 100  23 kem-validate
+ 100  20 kem-validate
+ 100  56 kem-validate
+MHz mean 2609 min 1999 max 2632
+boost: 0
+04:49:21
+ 100  90 kem-validate
+ 100  88 kem-validate
+ 100  89 kem-validate
+ 100  64 kem-validate
+ 100  35 kem-validate
+ 100  55 kem-validate
+ 100  39 kem-validate
+MHz mean 2610 min 1999 max 2632
+boost: 0
+04:50:21
+ 100  54 kem-validate
+ 100  19 kem-validate
+ 100  58 kem-validate
+ 100  57 kem-validate
+ 100  20 kem-validate
+ 100  21 kem-validate
+ 100  61 kem-validate
+MHz mean 2609 min 1999 max 2630
+boost: 0
+04:51:21
+ 100  22 kem-validate
+ 100   2 kem-validate
+ 100  40 kem-validate
+ 100  45 kem-validate
+ 100  87 kem-validate
+ 100  26 kem-validate
+ 100  69 kem-validate
+MHz mean 2607 min 1999 max 2631
+boost: 0
+04:52:21
+ 100  32 kem-validate
+ 100  35 kem-validate
+ 100  34 kem-validate
+ 100  37 kem-validate
+ 100  39 kem-validate
+ 100  36 kem-validate
+ 100  33 kem-validate
+MHz mean 2614 min 2597 max 2632
+boost: 0
+04:53:21
+ 100   5 kem-validate
+ 100   6 kem-validate
+ 100   3 kem-validate
+ 100   7 kem-validate
+ 100  58 kem-validate
+ 100  62 kem-validate
+ 100  60 kem-validate
+MHz mean 2610 min 1999 max 2632
+boost: 0

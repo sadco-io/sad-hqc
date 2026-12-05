@@ -1,0 +1,190 @@
+== hqc51steps-hqc-5-v5.1-step-mul-zero-vs-random 276 processes
+  p50: Z  +3.52 mean t +0.21 sd t 1.07 pos 163/276 Z-without-5-largest +2.92 median diff +7.52 ns top [(3.7, 'core65', 'round2'), (3.5, 'core5', 'round2'), (3.1, 'core83', 'round1')]
+  p60: Z  +5.07 mean t +0.31 sd t 1.07 pos 170/276 Z-without-5-largest +4.29 median diff +7.83 ns top [(2.9, 'core5', 'round2'), (2.8, 'core8', 'round1'), (2.7, 'core3', 'round2')]
+  p70: Z  +6.74 mean t +0.41 sd t 1.05 pos 181/276 Z-without-5-largest +5.84 median diff +10.70 ns top [(3.3, 'core8', 'round1'), (3.3, 'core3', 'round2'), (3.2, 'core59', 'round1')]
+  p80: Z  +8.35 mean t +0.50 sd t 1.05 pos 183/276 Z-without-5-largest +7.47 median diff +14.81 ns top [(3.7, 'core8', 'round1'), (3.3, 'core84', 'round2'), (3.1, 'core42', 'round3')]
+  p90: Z  +9.33 mean t +0.56 sd t 1.07 pos 189/276 Z-without-5-largest +8.40 median diff +18.68 ns top [(5.2, 'core8', 'round1'), (3.1, 'core64', 'round2'), (2.9, 'core40', 'round1')]
+  p95: Z  +9.04 mean t +0.54 sd t 1.08 pos 196/276 Z-without-5-largest +8.11 median diff +17.32 ns top [(5.2, 'core8', 'round1'), (3.0, 'core64', 'round2'), (2.9, 'core71', 'round3')]
+  p99: Z  +8.38 mean t +0.50 sd t 1.07 pos 189/276 Z-without-5-largest +7.45 median diff +16.67 ns top [(4.2, 'core8', 'round1'), (3.4, 'core64', 'round2'), (3.1, 'core88', 'round3')]
+  p99.9: Z  +7.66 mean t +0.46 sd t 1.09 pos 186/276 Z-without-5-largest +6.81 median diff +16.14 ns top [(4.2, 'core8', 'round1'), (2.8, 'core51', 'round3'), (2.8, 'core60', 'round3')]
+  p100: Z  +7.58 mean t +0.46 sd t 1.06 pos 188/276 Z-without-5-largest +6.70 median diff +18.50 ns top [(4.2, 'core8', 'round1'), (2.9, 'core60', 'round3'), (2.9, 'core85', 'round2')]
+  p50 by round: 1:+1.9 2:+1.9 3:+2.3; by CCD: 0:+3.5 1:+0.3 2:-1.0 3:+0.7 4:+2.0 5:+1.4 6:-0.3 7:+0.9 8:+3.4 9:+0.3 10:+1.4 11:-0.1; round-to-round correlation: 1/2 +0.01, 1/3 +0.10, 2/3 +0.17
+  p60 by round: 1:+3.3 2:+2.1 3:+3.4; by CCD: 0:+3.8 1:+0.6 2:-0.6 3:+1.1 4:+1.7 5:+2.7 6:+0.1 7:+2.0 8:+3.2 9:+0.6 10:+1.7 11:+0.9; round-to-round correlation: 1/2 +0.08, 1/3 +0.17, 2/3 +0.25
+  p70 by round: 1:+4.3 2:+2.8 3:+4.6; by CCD: 0:+4.1 1:+1.6 2:+0.8 3:+1.7 4:+1.7 5:+2.1 6:+0.1 7:+3.6 8:+2.9 9:+0.4 10:+3.1 11:+1.6; round-to-round correlation: 1/2 +0.08, 1/3 +0.17, 2/3 +0.24
+  p80 by round: 1:+4.6 2:+3.8 3:+6.0; by CCD: 0:+3.9 1:+1.8 2:+1.6 3:+2.9 4:+1.9 5:+2.9 6:+0.9 7:+4.0 8:+2.7 9:+0.9 10:+4.0 11:+1.6; round-to-round correlation: 1/2 +0.05, 1/3 -0.02, 2/3 +0.17
+  p90 by round: 1:+5.0 2:+4.6 3:+6.6; by CCD: 0:+3.6 1:+1.9 2:+2.0 3:+3.9 4:+1.9 5:+3.7 6:+2.0 7:+3.9 8:+2.7 9:+1.8 10:+3.5 11:+1.4; round-to-round correlation: 1/2 +0.07, 1/3 +0.02, 2/3 +0.00
+  p95 by round: 1:+4.8 2:+4.7 3:+6.2; by CCD: 0:+3.6 1:+2.0 2:+2.1 3:+4.1 4:+2.0 5:+3.5 6:+2.0 7:+3.4 8:+2.5 9:+2.1 10:+3.0 11:+1.0; round-to-round correlation: 1/2 +0.04, 1/3 +0.13, 2/3 +0.06
+  p99 by round: 1:+4.2 2:+4.5 3:+5.8; by CCD: 0:+3.0 1:+2.0 2:+2.0 3:+3.9 4:+2.1 5:+3.2 6:+1.8 7:+3.5 8:+2.2 9:+1.4 10:+2.9 11:+0.8; round-to-round correlation: 1/2 -0.00, 1/3 +0.14, 2/3 -0.07
+  p99.9 by round: 1:+3.9 2:+4.0 3:+5.3; by CCD: 0:+2.3 1:+2.0 2:+1.8 3:+4.0 4:+2.2 5:+2.6 6:+2.0 7:+2.9 8:+2.1 9:+1.2 10:+2.9 11:+0.3; round-to-round correlation: 1/2 -0.00, 1/3 +0.08, 2/3 -0.16
+  p100 by round: 1:+4.1 2:+3.8 3:+5.2; by CCD: 0:+2.3 1:+1.9 2:+1.5 3:+3.3 4:+2.1 5:+2.7 6:+1.9 7:+3.1 8:+2.0 9:+1.2 10:+3.6 11:+0.3; round-to-round correlation: 1/2 -0.06, 1/3 +0.12, 2/3 -0.21
+== hqc51steps-hqc-5-v5.1-step-mul-zero-vs-random-aa 276 processes
+  p50: Z  -1.14 mean t -0.07 sd t 1.06 pos 135/276 Z-without-5-largest -1.29 median diff -1.67 ns top [(-3.2, 'core19', 'round3'), (2.8, 'core71', 'round1'), (2.6, 'core88', 'round2')]
+  p60: Z  -0.78 mean t -0.05 sd t 1.02 pos 133/276 Z-without-5-largest -0.61 median diff -1.56 ns top [(-2.9, 'core83', 'round1'), (-2.8, 'core19', 'round3'), (2.7, 'core93', 'round3')]
+  p70: Z  -0.53 mean t -0.03 sd t 1.02 pos 133/276 Z-without-5-largest -0.02 median diff -1.22 ns top [(-3.6, 'core27', 'round1'), (-2.5, 'core76', 'round1'), (-2.4, 'core19', 'round3')]
+  p80: Z  -1.24 mean t -0.07 sd t 0.96 pos 137/276 Z-without-5-largest -1.02 median diff -0.65 ns top [(-3.4, 'core27', 'round1'), (-2.9, 'core83', 'round1'), (2.8, 'core29', 'round3')]
+  p90: Z  -1.80 mean t -0.11 sd t 0.97 pos 119/276 Z-without-5-largest -1.58 median diff -5.85 ns top [(-3.4, 'core27', 'round1'), (-2.6, 'core57', 'round2'), (-2.6, 'core19', 'round3')]
+  p95: Z  -1.68 mean t -0.10 sd t 0.96 pos 130/276 Z-without-5-largest -1.20 median diff -3.71 ns top [(-3.2, 'core27', 'round1'), (-2.6, 'core78', 'round3'), (-2.5, 'core19', 'round3')]
+  p99: Z  -1.14 mean t -0.07 sd t 0.98 pos 134/276 Z-without-5-largest -1.26 median diff -0.67 ns top [(-2.9, 'core27', 'round1'), (2.7, 'core57', 'round3'), (-2.4, 'core83', 'round1')]
+  p99.9: Z  -1.19 mean t -0.07 sd t 1.01 pos 127/276 Z-without-5-largest -1.04 median diff -3.46 ns top [(-2.8, 'core27', 'round1'), (2.8, 'core77', 'round3'), (-2.6, 'core42', 'round2')]
+  p100: Z  -0.62 mean t -0.04 sd t 1.00 pos 135/276 Z-without-5-largest -0.49 median diff -0.40 ns top [(3.0, 'core77', 'round3'), (-2.8, 'core27', 'round1'), (2.7, 'core57', 'round3')]
+  p50 by round: 1:-0.9 2:+1.4 3:-2.5; by CCD: 0:-1.2 1:-0.8 2:-1.5 3:-1.0 4:+0.1 5:-0.2 6:+1.6 7:+0.5 8:-0.6 9:-1.0 10:-1.8 11:+2.1; round-to-round correlation: 1/2 -0.17, 1/3 -0.04, 2/3 +0.02
+  p60 by round: 1:-1.3 2:+1.3 3:-1.4; by CCD: 0:-1.8 1:-0.2 2:-1.2 3:+0.2 4:+1.5 5:-0.5 6:+0.9 7:+0.6 8:-0.8 9:-1.3 10:-2.5 11:+2.5; round-to-round correlation: 1/2 +0.03, 1/3 -0.01, 2/3 +0.03
+  p70 by round: 1:-1.8 2:+1.2 3:-0.4; by CCD: 0:-1.8 1:-0.7 2:-0.7 3:-0.3 4:+1.8 5:-0.2 6:+1.3 7:-0.0 8:-0.6 9:-0.7 10:-2.3 11:+2.5; round-to-round correlation: 1/2 +0.00, 1/3 -0.04, 2/3 +0.07
+  p80 by round: 1:-1.8 2:+0.1 3:-0.5; by CCD: 0:-2.1 1:-0.6 2:-0.8 3:-0.6 4:+0.6 5:-0.5 6:+0.6 7:-0.2 8:-0.1 9:+0.4 10:-2.8 11:+1.8; round-to-round correlation: 1/2 -0.02, 1/3 -0.08, 2/3 -0.01
+  p90 by round: 1:-1.7 2:+0.4 3:-1.8; by CCD: 0:-1.8 1:-0.0 2:-1.5 3:-0.5 4:+0.3 5:-1.0 6:+0.0 7:-0.7 8:-0.2 9:+0.1 10:-2.2 11:+1.3; round-to-round correlation: 1/2 +0.02, 1/3 +0.01, 2/3 -0.04
+  p95 by round: 1:-1.9 2:+0.1 3:-1.1; by CCD: 0:-2.1 1:-0.2 2:-1.1 3:-0.9 4:-0.2 5:-1.1 6:+0.3 7:+0.1 8:+0.1 9:-0.1 10:-1.9 11:+1.3; round-to-round correlation: 1/2 +0.01, 1/3 +0.07, 2/3 -0.08
+  p99 by round: 1:-1.9 2:+0.7 3:-0.8; by CCD: 0:-1.5 1:+0.4 2:-1.4 3:-0.7 4:-0.4 5:-1.2 6:+0.4 7:+0.2 8:+0.3 9:+0.4 10:-2.0 11:+1.8; round-to-round correlation: 1/2 +0.04, 1/3 +0.08, 2/3 -0.03
+  p99.9 by round: 1:-2.0 2:+0.6 3:-0.6; by CCD: 0:-1.4 1:+0.3 2:-1.4 3:-0.1 4:+0.1 5:-1.0 6:-0.2 7:+0.2 8:+0.2 9:-0.3 10:-1.8 11:+1.4; round-to-round correlation: 1/2 +0.03, 1/3 +0.06, 2/3 -0.06
+  p100 by round: 1:-1.9 2:+1.2 3:-0.4; by CCD: 0:-1.2 1:+0.6 2:-1.3 3:-0.0 4:+0.2 5:-0.8 6:-0.0 7:+0.8 8:+0.3 9:+0.2 10:-2.3 11:+1.5; round-to-round correlation: 1/2 +0.09, 1/3 +0.03, 2/3 +0.06
+== hqc51steps-hqc-5-v5.1-step-mul-clustered-vs-spread 276 processes
+  p50: Z  +0.11 mean t +0.01 sd t 1.01 pos 131/276 Z-without-5-largest +0.25 median diff -1.84 ns top [(-2.7, 'core76', 'round2'), (2.7, 'core18', 'round1'), (2.5, 'core57', 'round1')]
+  p60: Z  -0.05 mean t -0.00 sd t 1.00 pos 132/276 Z-without-5-largest +0.12 median diff -1.46 ns top [(-3.0, 'core65', 'round1'), (2.8, 'core18', 'round1'), (-2.6, 'core3', 'round1')]
+  p70: Z  -0.72 mean t -0.04 sd t 1.03 pos 128/276 Z-without-5-largest -0.51 median diff -2.99 ns top [(-3.2, 'core3', 'round1'), (-3.1, 'core65', 'round1'), (-3.1, 'core16', 'round2')]
+  p80: Z  +0.96 mean t +0.06 sd t 1.02 pos 138/276 Z-without-5-largest +0.45 median diff +0.05 ns top [(3.5, 'core61', 'round2'), (3.2, 'core38', 'round1'), (-3.1, 'core3', 'round1')]
+  p90: Z  +2.21 mean t +0.13 sd t 1.09 pos 150/276 Z-without-5-largest +1.97 median diff +3.13 ns top [(4.3, 'core61', 'round2'), (-2.9, 'core9', 'round1'), (2.9, 'core38', 'round1')]
+  p95: Z  +3.92 mean t +0.24 sd t 1.07 pos 172/276 Z-without-5-largest +3.69 median diff +7.58 ns top [(3.7, 'core61', 'round2'), (3.2, 'core38', 'round1'), (3.1, 'core88', 'round2')]
+  p99: Z  +6.63 mean t +0.40 sd t 1.10 pos 172/276 Z-without-5-largest +6.36 median diff +12.57 ns top [(4.2, 'core61', 'round2'), (3.7, 'core33', 'round3'), (3.2, 'core7', 'round2')]
+  p99.9: Z  +7.43 mean t +0.45 sd t 1.09 pos 179/276 Z-without-5-largest +6.49 median diff +19.80 ns top [(3.9, 'core61', 'round2'), (3.5, 'core33', 'round3'), (3.3, 'core55', 'round1')]
+  p100: Z  +7.62 mean t +0.46 sd t 1.10 pos 182/276 Z-without-5-largest +6.68 median diff +17.26 ns top [(4.1, 'core61', 'round2'), (3.6, 'core33', 'round3'), (3.1, 'core55', 'round1')]
+  p50 by round: 1:-1.0 2:+0.6 3:+0.5; by CCD: 0:+1.0 1:-0.7 2:+1.6 3:-0.8 4:+0.3 5:+1.3 6:-1.3 7:+0.9 8:-0.4 9:-1.6 10:-0.2 11:+0.4; round-to-round correlation: 1/2 -0.00, 1/3 -0.08, 2/3 -0.09
+  p60 by round: 1:-1.2 2:+0.2 3:+1.0; by CCD: 0:-0.2 1:-1.3 2:+1.9 3:-1.4 4:-0.4 5:+1.5 6:-0.4 7:+0.7 8:-0.8 9:-1.0 10:+0.1 11:+1.2; round-to-round correlation: 1/2 +0.10, 1/3 +0.11, 2/3 -0.08
+  p70 by round: 1:-2.1 2:+0.5 3:+0.4; by CCD: 0:-1.0 1:-1.1 2:+1.2 3:-0.6 4:-1.3 5:+0.3 6:-0.2 7:+1.1 8:-0.1 9:-0.7 10:-0.4 11:+0.3; round-to-round correlation: 1/2 +0.05, 1/3 +0.07, 2/3 +0.12
+  p80 by round: 1:-1.9 2:+2.5 3:+1.0; by CCD: 0:-1.0 1:-0.4 2:+1.6 3:+0.0 4:+1.0 5:-0.0 6:+0.1 7:+0.4 8:+0.7 9:-0.4 10:+0.5 11:+0.7; round-to-round correlation: 1/2 -0.01, 1/3 +0.01, 2/3 +0.16
+  p90 by round: 1:-0.7 2:+2.5 3:+2.0; by CCD: 0:-0.1 1:-0.2 2:+2.0 3:+1.5 4:+0.9 5:-0.2 6:+1.1 7:+0.2 8:+1.9 9:-0.7 10:-0.0 11:+1.2; round-to-round correlation: 1/2 -0.07, 1/3 -0.09, 2/3 +0.03
+  p95 by round: 1:+1.3 2:+2.9 3:+2.6; by CCD: 0:+0.1 1:-0.0 2:+1.5 3:+1.6 4:+1.2 5:-0.2 6:+2.9 7:+0.9 8:+2.1 9:+0.7 10:+0.5 11:+2.5; round-to-round correlation: 1/2 -0.03, 1/3 -0.04, 2/3 -0.09
+  p99 by round: 1:+3.3 2:+3.5 3:+4.7; by CCD: 0:+2.1 1:+0.2 2:+2.4 3:+2.8 4:+1.8 5:+0.9 6:+3.0 7:+1.4 8:+2.5 9:+1.7 10:+1.8 11:+2.4; round-to-round correlation: 1/2 -0.12, 1/3 -0.08, 2/3 +0.03
+  p99.9 by round: 1:+3.9 2:+3.9 3:+5.2; by CCD: 0:+2.2 1:+0.7 2:+3.0 3:+3.0 4:+1.3 5:+0.9 6:+3.4 7:+1.3 8:+2.6 9:+2.1 10:+2.4 11:+2.9; round-to-round correlation: 1/2 +0.07, 1/3 -0.02, 2/3 +0.00
+  p100 by round: 1:+4.1 2:+4.0 3:+5.1; by CCD: 0:+2.2 1:+0.8 2:+3.5 3:+3.6 4:+1.5 5:+0.4 6:+3.0 7:+1.7 8:+2.7 9:+1.1 10:+3.4 11:+2.4; round-to-round correlation: 1/2 +0.05, 1/3 +0.02, 2/3 +0.01
+== hqc51steps-hqc-5-v5.1-step-mul-clustered-vs-spread-aa 276 processes
+  p50: Z  +0.09 mean t +0.01 sd t 0.97 pos 144/276 Z-without-5-largest -0.11 median diff +2.48 ns top [(3.4, 'core9', 'round2'), (-3.1, 'core46', 'round3'), (2.9, 'core31', 'round1')]
+  p60: Z  -0.34 mean t -0.02 sd t 0.94 pos 134/276 Z-without-5-largest -0.45 median diff -0.64 ns top [(-2.7, 'core46', 'round3'), (2.7, 'core26', 'round2'), (-2.5, 'core47', 'round3')]
+  p70: Z  +0.29 mean t +0.02 sd t 0.96 pos 140/276 Z-without-5-largest +0.52 median diff +1.25 ns top [(-3.5, 'core29', 'round3'), (-2.6, 'core11', 'round1'), (2.4, 'core84', 'round1')]
+  p80: Z  +0.56 mean t +0.03 sd t 0.96 pos 148/276 Z-without-5-largest +0.50 median diff +1.65 ns top [(-3.1, 'core29', 'round3'), (2.3, 'core90', 'round1'), (-2.1, 'core11', 'round1')]
+  p90: Z  +0.08 mean t +0.00 sd t 0.97 pos 144/276 Z-without-5-largest +0.23 median diff +1.99 ns top [(-2.8, 'core93', 'round3'), (2.6, 'core74', 'round1'), (-2.4, 'core52', 'round3')]
+  p95: Z  +0.33 mean t +0.02 sd t 0.98 pos 143/276 Z-without-5-largest +0.50 median diff +2.17 ns top [(-2.7, 'core52', 'round3'), (2.7, 'core44', 'round1'), (-2.6, 'core86', 'round3')]
+  p99: Z  -0.56 mean t -0.03 sd t 1.01 pos 136/276 Z-without-5-largest -0.37 median diff -0.49 ns top [(-3.2, 'core52', 'round3'), (2.7, 'core39', 'round2'), (-2.6, 'core41', 'round2')]
+  p99.9: Z  +0.05 mean t +0.00 sd t 0.98 pos 142/276 Z-without-5-largest +0.30 median diff +1.21 ns top [(-3.3, 'core52', 'round3'), (-2.8, 'core59', 'round2'), (-2.4, 'core3', 'round3')]
+  p100: Z  -0.00 mean t -0.00 sd t 1.00 pos 142/276 Z-without-5-largest +0.47 median diff +1.12 ns top [(-2.7, 'core59', 'round2'), (-2.7, 'core52', 'round3'), (-2.5, 'core2', 'round2')]
+  p50 by round: 1:+1.2 2:+0.2 3:-1.3; by CCD: 0:-0.1 1:-0.9 2:+1.4 3:-0.7 4:+0.2 5:-0.1 6:-1.0 7:+0.9 8:+1.4 9:+0.4 10:-0.5 11:-0.7; round-to-round correlation: 1/2 +0.05, 1/3 +0.06, 2/3 +0.09
+  p60 by round: 1:+0.7 2:+0.5 3:-1.9; by CCD: 0:-1.2 1:-1.2 2:+0.4 3:-0.0 4:-0.2 5:+0.0 6:-1.0 7:+1.1 8:+1.0 9:+0.7 10:-0.8 11:-0.1; round-to-round correlation: 1/2 +0.13, 1/3 +0.08, 2/3 +0.19
+  p70 by round: 1:+1.7 2:+0.9 3:-2.1; by CCD: 0:-1.7 1:-1.4 2:+1.2 3:+0.4 4:+0.3 5:+0.5 6:-0.5 7:+0.4 8:+1.0 9:+1.3 10:-0.5 11:-0.1; round-to-round correlation: 1/2 +0.08, 1/3 +0.19, 2/3 +0.13
+  p80 by round: 1:+2.5 2:+0.5 3:-2.0; by CCD: 0:-1.4 1:-1.6 2:-0.2 3:+1.3 4:+0.2 5:+0.4 6:-1.0 7:+0.5 8:+1.1 9:+1.3 10:+0.2 11:+1.0; round-to-round correlation: 1/2 -0.08, 1/3 +0.11, 2/3 -0.03
+  p90 by round: 1:+1.6 2:-0.1 3:-1.4; by CCD: 0:-2.3 1:-0.8 2:-0.4 3:+1.1 4:+0.2 5:+0.1 6:-0.7 7:+0.2 8:+0.8 9:+1.4 10:-0.1 11:+0.6; round-to-round correlation: 1/2 -0.08, 1/3 +0.08, 2/3 -0.09
+  p95 by round: 1:+2.5 2:-0.7 3:-1.2; by CCD: 0:-1.8 1:-0.4 2:+1.0 3:+0.3 4:+0.5 5:+0.3 6:-0.6 7:+0.4 8:+0.1 9:+1.5 10:-0.9 11:+0.5; round-to-round correlation: 1/2 -0.19, 1/3 +0.05, 2/3 +0.04
+  p99 by round: 1:+1.8 2:-1.5 3:-1.3; by CCD: 0:-2.3 1:-0.1 2:+0.3 3:-0.5 4:+1.0 5:-0.8 6:-1.1 7:+0.6 8:-0.3 9:+1.1 10:-0.0 11:-0.0; round-to-round correlation: 1/2 -0.13, 1/3 +0.09, 2/3 -0.04
+  p99.9 by round: 1:+1.6 2:-0.9 3:-0.7; by CCD: 0:-1.6 1:+0.2 2:-0.1 3:+0.1 4:+0.1 5:-0.5 6:-1.4 7:+1.1 8:+0.2 9:+1.6 10:-0.1 11:+0.3; round-to-round correlation: 1/2 -0.14, 1/3 -0.01, 2/3 -0.19
+  p100 by round: 1:+1.3 2:-0.5 3:-0.8; by CCD: 0:-1.9 1:+0.7 2:-1.1 3:+1.1 4:+0.1 5:+0.3 6:-0.7 7:+1.3 8:-0.4 9:+0.8 10:-0.9 11:+0.6; round-to-round correlation: 1/2 -0.00, 1/3 +0.06, 2/3 -0.14
+== hqc51steps-hqc-5-v5.1-step-vfs-clustered-vs-spread 276 processes
+  p50: Z -12.00 mean t -0.72 sd t 1.33 pos 78/276 Z-without-5-largest -10.89 median diff -0.35 ns top [(-5.8, 'core28', 'round2'), (-4.0, 'core85', 'round2'), (-3.6, 'core8', 'round1')]
+  p60: Z -13.13 mean t -0.79 sd t 1.39 pos 75/276 Z-without-5-largest -11.94 median diff -0.32 ns top [(-5.9, 'core28', 'round2'), (-4.1, 'core8', 'round1'), (-4.0, 'core52', 'round2')]
+  p70: Z -13.66 mean t -0.82 sd t 1.37 pos 74/276 Z-without-5-largest -12.53 median diff -0.39 ns top [(-5.7, 'core28', 'round2'), (-3.8, 'core60', 'round1'), (-3.8, 'core89', 'round2')]
+  p80: Z -14.15 mean t -0.85 sd t 1.33 pos 71/276 Z-without-5-largest -13.46 median diff -0.34 ns top [(-5.8, 'core28', 'round2'), (-3.8, 'core89', 'round2'), (-3.7, 'core21', 'round1')]
+  p90: Z -10.46 mean t -0.63 sd t 1.20 pos 84/276 Z-without-5-largest -9.83 median diff -0.43 ns top [(-4.2, 'core39', 'round2'), (-3.9, 'core10', 'round2'), (-3.6, 'core28', 'round2')]
+  p95: Z  -3.87 mean t -0.23 sd t 1.01 pos 109/276 Z-without-5-largest -3.42 median diff -0.83 ns top [(-3.2, 'core2', 'round3'), (3.0, 'core70', 'round1'), (-2.8, 'core71', 'round1')]
+  p99: Z  -1.98 mean t -0.12 sd t 1.06 pos 129/276 Z-without-5-largest -1.89 median diff -0.39 ns top [(3.3, 'core90', 'round2'), (-2.8, 'core71', 'round1'), (2.7, 'core29', 'round2')]
+  p99.9: Z  -1.71 mean t -0.10 sd t 1.05 pos 127/276 Z-without-5-largest -1.90 median diff -0.75 ns top [(3.5, 'core90', 'round2'), (-3.3, 'core71', 'round1'), (3.0, 'core29', 'round2')]
+  p100: Z  -2.22 mean t -0.13 sd t 1.05 pos 123/276 Z-without-5-largest -2.09 median diff -0.93 ns top [(3.1, 'core90', 'round2'), (-3.0, 'core71', 'round1'), (-2.6, 'core20', 'round2')]
+  p50 by round: 1:-7.8 2:-7.4 3:-5.6; by CCD: 0:-2.5 1:-3.6 2:-4.5 3:-4.8 4:-2.7 5:-2.4 6:-2.9 7:-4.2 8:-5.0 9:-1.6 10:-4.1 11:-3.3; round-to-round correlation: 1/2 -0.02, 1/3 +0.03, 2/3 -0.04
+  p60 by round: 1:-8.4 2:-8.0 3:-6.3; by CCD: 0:-2.3 1:-3.6 2:-4.1 3:-5.2 4:-2.6 5:-1.8 6:-3.1 7:-4.8 8:-6.5 9:-2.1 10:-4.8 11:-4.5; round-to-round correlation: 1/2 -0.03, 1/3 +0.19, 2/3 -0.05
+  p70 by round: 1:-9.0 2:-7.9 3:-6.8; by CCD: 0:-2.5 1:-3.5 2:-3.6 3:-5.7 4:-3.3 5:-2.3 6:-3.8 7:-4.6 8:-6.6 9:-2.3 10:-4.6 11:-4.4; round-to-round correlation: 1/2 -0.04, 1/3 +0.18, 2/3 -0.09
+  p80 by round: 1:-8.3 2:-9.4 3:-6.8; by CCD: 0:-2.7 1:-3.6 2:-3.4 3:-5.8 4:-3.6 5:-3.1 6:-3.6 7:-4.1 8:-5.6 9:-3.9 10:-4.5 11:-5.0; round-to-round correlation: 1/2 -0.07, 1/3 +0.19, 2/3 -0.08
+  p90 by round: 1:-5.5 2:-8.1 3:-4.5; by CCD: 0:-2.6 1:-3.5 2:-3.3 3:-3.2 4:-3.6 5:-3.0 6:-1.4 7:-2.3 8:-3.1 9:-3.4 10:-5.3 11:-1.3; round-to-round correlation: 1/2 +0.04, 1/3 +0.13, 2/3 +0.09
+  p95 by round: 1:-2.3 2:-1.4 3:-3.1; by CCD: 0:-1.6 1:-1.0 2:-2.3 3:-0.6 4:-1.9 5:-2.6 6:+0.6 7:-1.4 8:-0.8 9:-0.5 10:-1.6 11:+0.4; round-to-round correlation: 1/2 +0.26, 1/3 +0.02, 2/3 +0.01
+  p99 by round: 1:-1.8 2:-0.0 3:-1.6; by CCD: 0:-1.0 1:-2.7 2:-2.1 3:+0.9 4:-1.0 5:-0.8 6:-0.0 7:-1.0 8:+0.5 9:-0.0 10:-0.8 11:+1.3; round-to-round correlation: 1/2 +0.11, 1/3 +0.07, 2/3 +0.10
+  p99.9 by round: 1:-1.9 2:+0.0 3:-1.1; by CCD: 0:-0.9 1:-2.8 2:-2.1 3:+0.8 4:-1.0 5:-0.8 6:+0.1 7:-0.4 8:-0.1 9:+0.2 10:-0.1 11:+1.5; round-to-round correlation: 1/2 +0.08, 1/3 +0.04, 2/3 +0.02
+  p100 by round: 1:-2.0 2:-0.4 3:-1.4; by CCD: 0:-1.2 1:-3.2 2:-2.3 3:+0.3 4:-0.8 5:-1.2 6:+0.5 7:+0.4 8:-0.5 9:-0.4 10:-0.3 11:+1.1; round-to-round correlation: 1/2 +0.11, 1/3 -0.11, 2/3 -0.05
+== hqc51steps-hqc-5-v5.1-step-vfs-clustered-vs-spread-aa 276 processes
+  p50: Z  +0.68 mean t +0.04 sd t 1.02 pos 128/276 Z-without-5-largest +0.23 median diff -0.02 ns top [(-2.7, 'core79', 'round2'), (2.6, 'core30', 'round1'), (2.6, 'core3', 'round1')]
+  p60: Z  +1.12 mean t +0.07 sd t 0.99 pos 142/276 Z-without-5-largest +0.66 median diff +0.01 ns top [(2.6, 'core63', 'round3'), (2.6, 'core40', 'round3'), (2.5, 'core51', 'round2')]
+  p70: Z  +0.89 mean t +0.05 sd t 0.99 pos 134/276 Z-without-5-largest +0.42 median diff -0.02 ns top [(2.7, 'core51', 'round2'), (2.6, 'core3', 'round1'), (2.6, 'core30', 'round1')]
+  p80: Z  +0.51 mean t +0.03 sd t 1.05 pos 139/276 Z-without-5-largest +0.35 median diff +0.00 ns top [(3.4, 'core81', 'round2'), (-3.3, 'core42', 'round3'), (2.7, 'core4', 'round3')]
+  p90: Z  -0.86 mean t -0.05 sd t 1.02 pos 131/276 Z-without-5-largest -1.42 median diff -0.05 ns top [(3.3, 'core3', 'round1'), (2.8, 'core4', 'round3'), (2.8, 'core23', 'round3')]
+  p95: Z  +0.74 mean t +0.04 sd t 0.99 pos 144/276 Z-without-5-largest +0.54 median diff +0.15 ns top [(3.2, 'core81', 'round2'), (2.5, 'core37', 'round3'), (-2.3, 'core22', 'round1')]
+  p99: Z  -0.95 mean t -0.06 sd t 1.02 pos 130/276 Z-without-5-largest -0.83 median diff -0.38 ns top [(3.1, 'core41', 'round2'), (2.8, 'core40', 'round1'), (-2.8, 'core70', 'round3')]
+  p99.9: Z  -0.76 mean t -0.05 sd t 1.04 pos 133/276 Z-without-5-largest -1.01 median diff -0.19 ns top [(3.5, 'core41', 'round2'), (3.1, 'core40', 'round1'), (-2.7, 'core15', 'round1')]
+  p100: Z  -0.67 mean t -0.04 sd t 1.05 pos 130/276 Z-without-5-largest -0.98 median diff -0.33 ns top [(3.6, 'core41', 'round2'), (3.2, 'core40', 'round1'), (2.8, 'core40', 'round2')]
+  p50 by round: 1:+1.1 2:+0.1 3:+0.0; by CCD: 0:-0.2 1:+0.2 2:-0.9 3:+0.3 4:+1.6 5:-1.0 6:+1.2 7:-0.8 8:+0.1 9:-0.4 10:+1.5 11:+0.8; round-to-round correlation: 1/2 -0.07, 1/3 -0.04, 2/3 -0.08
+  p60 by round: 1:+2.1 2:-1.0 3:+0.8; by CCD: 0:-0.4 1:+0.1 2:+0.0 3:+1.1 4:+1.4 5:-0.0 6:+1.2 7:-0.0 8:-0.4 9:-0.5 10:+0.5 11:+0.7; round-to-round correlation: 1/2 -0.03, 1/3 -0.03, 2/3 -0.22
+  p70 by round: 1:+1.9 2:-1.5 3:+1.1; by CCD: 0:-0.7 1:+0.7 2:+0.4 3:+1.9 4:+1.2 5:-0.9 6:+0.5 7:-0.6 8:+0.4 9:-0.9 10:+1.0 11:-0.1; round-to-round correlation: 1/2 -0.02, 1/3 -0.12, 2/3 -0.13
+  p80 by round: 1:+1.3 2:-2.1 3:+1.7; by CCD: 0:-0.2 1:+0.3 2:+1.1 3:+2.0 4:+0.0 5:-0.8 6:-0.5 7:-0.7 8:+0.2 9:-0.6 10:+0.7 11:+0.1; round-to-round correlation: 1/2 +0.07, 1/3 +0.06, 2/3 -0.20
+  p90 by round: 1:-1.1 2:-2.5 3:+2.1; by CCD: 0:+0.4 1:+0.3 2:-0.6 3:+0.4 4:+0.2 5:-0.5 6:-0.4 7:-0.7 8:-0.3 9:+0.2 10:+0.5 11:-2.6; round-to-round correlation: 1/2 -0.00, 1/3 +0.03, 2/3 -0.08
+  p95 by round: 1:+1.6 2:-0.7 3:+0.3; by CCD: 0:+0.8 1:-1.3 2:-0.4 3:+1.1 4:+1.1 5:+1.7 6:-1.5 7:+0.1 8:+1.1 9:-0.8 10:+0.9 11:-0.2; round-to-round correlation: 1/2 -0.01, 1/3 +0.09, 2/3 -0.09
+  p99 by round: 1:+0.3 2:-0.6 3:-1.4; by CCD: 0:-1.2 1:-1.0 2:+0.3 3:-0.0 4:+1.5 5:+1.1 6:-1.3 7:+1.1 8:-1.0 9:-0.7 10:-1.0 11:-1.4; round-to-round correlation: 1/2 -0.04, 1/3 +0.04, 2/3 -0.10
+  p99.9 by round: 1:+0.1 2:+0.0 3:-1.4; by CCD: 0:-0.9 1:-1.7 2:+0.3 3:-0.1 4:+1.4 5:+1.8 6:-1.7 7:+1.4 8:-1.1 9:-0.2 10:-0.7 11:-1.5; round-to-round correlation: 1/2 -0.01, 1/3 -0.01, 2/3 -0.03
+  p100 by round: 1:+0.0 2:+0.1 3:-1.3; by CCD: 0:-1.2 1:-1.5 2:+0.0 3:+0.2 4:+1.3 5:+1.9 6:-1.6 7:+1.7 8:-0.8 9:-0.3 10:-0.8 11:-1.7; round-to-round correlation: 1/2 -0.03, 1/3 -0.00, 2/3 -0.09
+== hqc51steps-hqc-5-v5.1-step-rm-exact-vs-boundary 276 processes
+  p50: Z  +4.82 mean t +0.29 sd t 1.35 pos 162/276 Z-without-5-largest +3.06 median diff +0.12 ns top [(10.0, 'core30', 'round2'), (6.4, 'core46', 'round2'), (5.4, 'core27', 'round3')]
+  p60: Z  +5.60 mean t +0.34 sd t 1.39 pos 161/276 Z-without-5-largest +3.85 median diff +0.20 ns top [(9.8, 'core30', 'round2'), (6.2, 'core46', 'round2'), (5.2, 'core27', 'round3')]
+  p70: Z  +4.69 mean t +0.28 sd t 1.41 pos 166/276 Z-without-5-largest +3.01 median diff +0.17 ns top [(9.5, 'core30', 'round2'), (4.9, 'core46', 'round2'), (4.8, 'core27', 'round3')]
+  p80: Z  +5.19 mean t +0.31 sd t 1.50 pos 158/276 Z-without-5-largest +3.46 median diff +0.23 ns top [(9.7, 'core30', 'round2'), (5.5, 'core46', 'round2'), (5.0, 'core27', 'round3')]
+  p90: Z  +1.26 mean t +0.08 sd t 1.07 pos 149/276 Z-without-5-largest +1.39 median diff +0.46 ns top [(3.0, 'core60', 'round2'), (-2.5, 'core44', 'round2'), (-2.4, 'core93', 'round2')]
+  p95: Z  +0.01 mean t +0.00 sd t 1.01 pos 137/276 Z-without-5-largest -0.15 median diff -0.04 ns top [(3.0, 'core89', 'round3'), (-2.7, 'core93', 'round2'), (2.6, 'core17', 'round2')]
+  p99: Z  +0.66 mean t +0.04 sd t 0.96 pos 143/276 Z-without-5-largest +1.11 median diff +0.34 ns top [(-2.6, 'core2', 'round1'), (-2.5, 'core20', 'round3'), (-2.3, 'core17', 'round1')]
+  p99.9: Z  +0.63 mean t +0.04 sd t 0.97 pos 150/276 Z-without-5-largest +0.52 median diff +0.98 ns top [(-2.7, 'core2', 'round1'), (-2.5, 'core10', 'round2'), (2.4, 'core44', 'round3')]
+  p100: Z  +2.25 mean t +0.14 sd t 0.97 pos 152/276 Z-without-5-largest +2.11 median diff +1.31 ns top [(2.4, 'core2', 'round3'), (2.4, 'core44', 'round3'), (2.3, 'core60', 'round2')]
+  p50 by round: 1:+1.5 2:+5.2 3:+1.7; by CCD: 0:+1.9 1:+2.9 2:+2.3 3:+4.0 4:+1.6 5:+2.4 6:-1.0 7:+1.6 8:+0.8 9:-0.5 10:+0.1 11:+0.7; round-to-round correlation: 1/2 -0.04, 1/3 +0.09, 2/3 -0.07
+  p60 by round: 1:+1.9 2:+5.7 3:+2.0; by CCD: 0:+2.1 1:+2.6 2:+2.6 3:+4.0 4:+1.7 5:+2.2 6:+0.0 7:+1.3 8:+1.6 9:-1.0 10:+0.8 11:+1.3; round-to-round correlation: 1/2 -0.03, 1/3 +0.03, 2/3 +0.03
+  p70 by round: 1:+1.5 2:+5.6 3:+1.1; by CCD: 0:+1.3 1:+2.2 2:+1.6 3:+4.2 4:+1.6 5:+1.6 6:-0.3 7:+1.4 8:+2.2 9:-0.9 10:+0.2 11:+1.3; round-to-round correlation: 1/2 -0.04, 1/3 -0.02, 2/3 +0.01
+  p80 by round: 1:+1.8 2:+4.8 3:+2.3; by CCD: 0:+0.9 1:+1.8 2:+2.4 3:+4.4 4:+2.0 5:+1.3 6:+0.1 7:+1.7 8:+1.6 9:-0.3 10:+0.7 11:+1.4; round-to-round correlation: 1/2 -0.09, 1/3 +0.01, 2/3 -0.01
+  p90 by round: 1:-0.4 2:+1.7 3:+0.8; by CCD: 0:-0.1 1:+0.7 2:+0.0 3:+2.0 4:+0.8 5:-0.5 6:+1.0 7:-1.4 8:+1.1 9:+0.6 10:+0.0 11:+0.2; round-to-round correlation: 1/2 +0.02, 1/3 -0.08, 2/3 -0.07
+  p95 by round: 1:-0.4 2:+0.9 3:-0.5; by CCD: 0:+1.1 1:-0.3 2:-1.2 3:-0.3 4:+0.4 5:-0.4 6:-0.2 7:-0.4 8:+0.2 9:+1.6 10:-0.5 11:+0.2; round-to-round correlation: 1/2 -0.06, 1/3 -0.02, 2/3 -0.14
+  p99 by round: 1:-0.2 2:+1.0 3:+0.4; by CCD: 0:+0.4 1:-0.4 2:-1.7 3:-0.6 4:+0.9 5:+0.1 6:+0.2 7:-0.1 8:+1.1 9:+0.9 10:+0.3 11:+1.3; round-to-round correlation: 1/2 -0.06, 1/3 +0.04, 2/3 -0.13
+  p99.9 by round: 1:-0.3 2:+0.7 3:+0.7; by CCD: 0:+0.4 1:-0.2 2:-1.2 3:-0.9 4:+0.8 5:+0.8 6:+0.0 7:-0.1 8:+0.9 9:+0.5 10:+0.3 11:+1.1; round-to-round correlation: 1/2 -0.07, 1/3 +0.06, 2/3 -0.14
+  p100 by round: 1:+0.7 2:+1.7 3:+1.5; by CCD: 0:+0.7 1:-0.5 2:-1.1 3:-0.8 4:+0.9 5:+1.8 6:+0.6 7:+0.2 8:+1.0 9:+2.5 10:+1.1 11:+1.4; round-to-round correlation: 1/2 -0.07, 1/3 +0.07, 2/3 -0.16
+== hqc51steps-hqc-5-v5.1-step-rm-exact-vs-boundary-aa 276 processes
+  p50: Z  -0.05 mean t -0.00 sd t 0.99 pos 138/276 Z-without-5-largest +0.13 median diff -0.00 ns top [(-3.1, 'core74', 'round3'), (2.6, 'core74', 'round1'), (-2.4, 'core21', 'round1')]
+  p60: Z  +1.28 mean t +0.08 sd t 1.03 pos 151/276 Z-without-5-largest +1.12 median diff +0.09 ns top [(2.8, 'core74', 'round1'), (2.6, 'core75', 'round3'), (-2.6, 'core87', 'round2')]
+  p70: Z  +1.37 mean t +0.08 sd t 1.03 pos 141/276 Z-without-5-largest +1.11 median diff +0.03 ns top [(3.8, 'core29', 'round3'), (3.3, 'core75', 'round3'), (3.0, 'core60', 'round3')]
+  p80: Z  +1.20 mean t +0.07 sd t 1.04 pos 145/276 Z-without-5-largest +1.09 median diff +0.04 ns top [(-4.1, 'core21', 'round1'), (3.8, 'core29', 'round3'), (-3.3, 'core87', 'round2')]
+  p90: Z  +0.64 mean t +0.04 sd t 1.04 pos 129/276 Z-without-5-largest -0.20 median diff -0.27 ns top [(3.1, 'core51', 'round1'), (3.0, 'core39', 'round3'), (2.7, 'core30', 'round2')]
+  p95: Z  +0.53 mean t +0.03 sd t 0.99 pos 142/276 Z-without-5-largest +0.35 median diff +0.23 ns top [(2.9, 'core51', 'round1'), (2.8, 'core67', 'round3'), (-2.7, 'core10', 'round3')]
+  p99: Z  +1.10 mean t +0.07 sd t 0.99 pos 151/276 Z-without-5-largest +0.64 median diff +0.62 ns top [(2.7, 'core51', 'round1'), (2.5, 'core44', 'round3'), (2.5, 'core86', 'round3')]
+  p99.9: Z  +0.48 mean t +0.03 sd t 1.01 pos 142/276 Z-without-5-largest -0.00 median diff +0.22 ns top [(3.1, 'core51', 'round1'), (2.9, 'core86', 'round3'), (-2.6, 'core28', 'round2')]
+  p100: Z  +0.92 mean t +0.06 sd t 1.00 pos 141/276 Z-without-5-largest +0.45 median diff +0.37 ns top [(3.2, 'core51', 'round1'), (-2.6, 'core28', 'round2'), (2.5, 'core39', 'round3')]
+  p50 by round: 1:+0.1 2:+0.1 3:-0.3; by CCD: 0:+1.0 1:+1.8 2:-0.8 3:+0.5 4:-0.9 5:-0.6 6:-0.2 7:-2.0 8:+1.3 9:+0.8 10:-1.5 11:+0.5; round-to-round correlation: 1/2 +0.11, 1/3 -0.15, 2/3 +0.21
+  p60 by round: 1:+1.0 2:+0.7 3:+0.5; by CCD: 0:+0.8 1:+1.6 2:-0.6 3:+1.8 4:-0.9 5:+0.2 6:+0.1 7:-2.0 8:+1.4 9:+1.8 10:-0.3 11:+0.7; round-to-round correlation: 1/2 -0.01, 1/3 -0.16, 2/3 +0.18
+  p70 by round: 1:+0.7 2:+0.7 3:+0.9; by CCD: 0:+0.6 1:+1.3 2:-0.6 3:+2.2 4:-0.9 5:-0.1 6:+0.9 7:-1.8 8:+1.6 9:+1.2 10:+0.1 11:+0.3; round-to-round correlation: 1/2 +0.10, 1/3 -0.12, 2/3 +0.13
+  p80 by round: 1:+0.0 2:+0.8 3:+1.3; by CCD: 0:+0.1 1:+1.3 2:-0.3 3:+2.0 4:-0.6 5:+0.6 6:-0.1 7:-1.4 8:+0.7 9:+1.0 10:+1.2 11:-0.3; round-to-round correlation: 1/2 +0.08, 1/3 -0.09, 2/3 +0.30
+  p90 by round: 1:-0.2 2:+0.4 3:+0.9; by CCD: 0:+0.4 1:+0.8 2:-1.6 3:+0.3 4:-0.3 5:+0.4 6:+1.9 7:-0.3 8:+0.5 9:+0.4 10:+0.1 11:-0.2; round-to-round correlation: 1/2 +0.10, 1/3 +0.04, 2/3 -0.00
+  p95 by round: 1:+0.9 2:+0.9 3:-0.8; by CCD: 0:-0.5 1:-0.7 2:+0.2 3:+0.6 4:-0.8 5:+1.7 6:+0.9 7:-0.0 8:+0.9 9:+0.1 10:+0.5 11:-1.3; round-to-round correlation: 1/2 +0.14, 1/3 +0.18, 2/3 +0.02
+  p99 by round: 1:+1.5 2:+0.4 3:+0.1; by CCD: 0:-0.1 1:-0.2 2:-1.1 3:+0.9 4:-0.4 5:+1.7 6:+1.7 7:+0.0 8:+0.0 9:+1.1 10:+1.3 11:-1.4; round-to-round correlation: 1/2 +0.05, 1/3 +0.09, 2/3 -0.13
+  p99.9 by round: 1:+1.6 2:+0.1 3:-0.9; by CCD: 0:-0.2 1:-0.3 2:-1.1 3:+0.8 4:-0.4 5:+0.9 6:+1.1 7:-0.2 8:-0.4 9:+0.8 10:+1.6 11:-1.3; round-to-round correlation: 1/2 -0.04, 1/3 +0.07, 2/3 -0.09
+  p100 by round: 1:+1.7 2:+0.3 3:-0.4; by CCD: 0:-0.5 1:-0.1 2:-0.8 3:+1.2 4:-0.3 5:+1.0 6:+0.8 7:+0.1 8:-0.4 9:+1.5 10:+1.3 11:-0.8; round-to-round correlation: 1/2 -0.08, 1/3 +0.14, 2/3 -0.09
+== hqc51steps-hqc-5-v5.1-step-rs-29-vs-random 276 processes
+  p50: Z  -2.44 mean t -0.15 sd t 1.01 pos 109/276 Z-without-5-largest -2.31 median diff -0.04 ns top [(-3.0, 'core47', 'round2'), (2.7, 'core8', 'round2'), (-2.4, 'core15', 'round2')]
+  p60: Z  -3.30 mean t -0.20 sd t 1.03 pos 110/276 Z-without-5-largest -3.19 median diff -0.04 ns top [(2.7, 'core8', 'round2'), (-2.6, 'core83', 'round1'), (-2.6, 'core34', 'round1')]
+  p70: Z  -3.46 mean t -0.21 sd t 0.95 pos 116/276 Z-without-5-largest -3.38 median diff -0.03 ns top [(2.6, 'core59', 'round3'), (-2.4, 'core83', 'round1'), (2.4, 'core24', 'round1')]
+  p80: Z  -4.38 mean t -0.26 sd t 0.95 pos 107/276 Z-without-5-largest -3.96 median diff -0.04 ns top [(-2.7, 'core38', 'round2'), (-2.5, 'core7', 'round1'), (2.5, 'core24', 'round1')]
+  p90: Z  -5.98 mean t -0.36 sd t 0.93 pos 99/276 Z-without-5-largest -5.25 median diff -0.04 ns top [(-2.7, 'core7', 'round1'), (-2.6, 'core3', 'round1'), (-2.6, 'core20', 'round3')]
+  p95: Z  -5.97 mean t -0.36 sd t 0.92 pos 102/276 Z-without-5-largest -5.22 median diff -0.06 ns top [(-3.1, 'core67', 'round1'), (-2.7, 'core20', 'round3'), (-2.6, 'core27', 'round3')]
+  p99: Z  +0.36 mean t +0.02 sd t 1.01 pos 135/276 Z-without-5-largest +0.46 median diff -0.08 ns top [(2.9, 'core64', 'round2'), (2.9, 'core52', 'round2'), (-2.5, 'core64', 'round3')]
+  p99.9: Z  -0.39 mean t -0.02 sd t 0.96 pos 139/276 Z-without-5-largest -0.50 median diff +0.03 ns top [(-2.9, 'core64', 'round3'), (2.3, 'core40', 'round3'), (2.2, 'core86', 'round1')]
+  p100: Z  -1.09 mean t -0.07 sd t 0.95 pos 129/276 Z-without-5-largest -1.17 median diff -0.40 ns top [(-2.9, 'core64', 'round3'), (-2.6, 'core27', 'round2'), (2.3, 'core46', 'round2')]
+  p50 by round: 1:-2.8 2:-0.5 3:-0.9; by CCD: 0:-0.5 1:-1.5 2:-1.2 3:-1.6 4:-1.1 5:-0.9 6:+0.1 7:-1.1 8:-0.1 9:-0.3 10:-0.3 11:+0.2; round-to-round correlation: 1/2 -0.09, 1/3 -0.12, 2/3 -0.03
+  p60 by round: 1:-3.1 2:-1.6 3:-1.0; by CCD: 0:-1.0 1:-0.9 2:-3.0 3:-1.7 4:-2.2 5:-0.1 6:-0.2 7:-1.3 8:+0.1 9:-0.1 10:-0.4 11:-0.5; round-to-round correlation: 1/2 +0.01, 1/3 -0.10, 2/3 -0.07
+  p70 by round: 1:-3.9 2:-0.8 3:-1.3; by CCD: 0:-1.3 1:-0.7 2:-3.4 3:-1.4 4:-1.7 5:-0.7 6:-0.8 7:-1.3 8:-0.1 9:-0.0 10:+0.1 11:-0.8; round-to-round correlation: 1/2 -0.06, 1/3 -0.01, 2/3 -0.10
+  p80 by round: 1:-4.7 2:-0.9 3:-2.1; by CCD: 0:-2.3 1:-1.6 2:-2.9 3:-1.9 4:-1.9 5:-1.4 6:-0.8 7:-1.0 8:-0.5 9:+0.7 10:-0.5 11:-1.2; round-to-round correlation: 1/2 -0.01, 1/3 -0.01, 2/3 -0.09
+  p90 by round: 1:-5.6 2:-1.8 3:-2.9; by CCD: 0:-2.5 1:-1.4 2:-4.3 3:-2.8 4:-2.5 5:-1.1 6:-2.1 7:-2.0 8:-0.5 9:+0.7 10:-0.9 11:-1.5; round-to-round correlation: 1/2 +0.07, 1/3 -0.01, 2/3 -0.20
+  p95 by round: 1:-5.7 2:-1.6 3:-3.1; by CCD: 0:-2.8 1:-1.4 2:-4.0 3:-3.0 4:-2.3 5:-1.6 6:-2.2 7:-1.7 8:-0.1 9:+0.8 10:-1.0 11:-1.5; round-to-round correlation: 1/2 +0.03, 1/3 +0.17, 2/3 -0.10
+  p99 by round: 1:+1.0 2:+1.5 3:-1.9; by CCD: 0:-1.8 1:-0.5 2:+0.3 3:-0.8 4:+1.2 5:+1.7 6:+1.2 7:+0.1 8:+0.2 9:+0.7 10:-1.0 11:-0.5; round-to-round correlation: 1/2 +0.05, 1/3 -0.01, 2/3 +0.03
+  p99.9 by round: 1:+0.8 2:+0.9 3:-2.3; by CCD: 0:-2.3 1:-0.3 2:-1.0 3:-0.2 4:+0.9 5:+2.0 6:+0.2 7:-0.1 8:-0.4 9:-1.4 10:+0.4 11:+0.5; round-to-round correlation: 1/2 +0.10, 1/3 -0.02, 2/3 -0.20
+  p100 by round: 1:+0.1 2:+0.0 3:-2.1; by CCD: 0:-1.7 1:-0.1 2:-1.0 3:-0.5 4:+0.7 5:+1.5 6:+0.3 7:-0.5 8:-1.0 9:-1.8 10:-0.3 11:+0.5; round-to-round correlation: 1/2 +0.05, 1/3 -0.06, 2/3 -0.09
+== hqc51steps-hqc-5-v5.1-step-rs-29-vs-random-aa 276 processes
+  p50: Z  +0.34 mean t +0.02 sd t 0.97 pos 144/276 Z-without-5-largest -0.12 median diff +0.01 ns top [(2.9, 'core48', 'round2'), (-2.5, 'core78', 'round1'), (2.5, 'core32', 'round1')]
+  p60: Z  +0.08 mean t +0.00 sd t 1.00 pos 148/276 Z-without-5-largest -0.06 median diff +0.01 ns top [(-3.0, 'core36', 'round3'), (2.8, 'core52', 'round3'), (2.5, 'core32', 'round1')]
+  p70: Z  -0.68 mean t -0.04 sd t 0.99 pos 139/276 Z-without-5-largest -0.48 median diff +0.00 ns top [(-3.0, 'core36', 'round3'), (-2.9, 'core62', 'round3'), (2.8, 'core52', 'round3')]
+  p80: Z  -0.56 mean t -0.03 sd t 0.97 pos 129/276 Z-without-5-largest -0.40 median diff -0.01 ns top [(-2.8, 'core36', 'round3'), (2.6, 'core18', 'round3'), (-2.5, 'core29', 'round3')]
+  p90: Z  -0.42 mean t -0.03 sd t 0.94 pos 134/276 Z-without-5-largest -0.28 median diff -0.00 ns top [(3.0, 'core37', 'round2'), (-3.0, 'core36', 'round3'), (2.4, 'core24', 'round2')]
+  p95: Z  -0.54 mean t -0.03 sd t 0.91 pos 137/276 Z-without-5-largest -0.36 median diff -0.00 ns top [(-2.6, 'core36', 'round3'), (-2.6, 'core29', 'round3'), (2.2, 'core24', 'round2')]
+  p99: Z  +1.09 mean t +0.07 sd t 1.02 pos 144/276 Z-without-5-largest +1.21 median diff +0.19 ns top [(-3.5, 'core5', 'round1'), (3.5, 'core10', 'round2'), (3.3, 'core65', 'round1')]
+  p99.9: Z  +0.68 mean t +0.04 sd t 1.00 pos 144/276 Z-without-5-largest +1.14 median diff +0.11 ns top [(3.0, 'core91', 'round2'), (-2.7, 'core87', 'round2'), (-2.7, 'core5', 'round1')]
+  p100: Z  +0.44 mean t +0.03 sd t 1.02 pos 142/276 Z-without-5-largest +0.60 median diff +0.05 ns top [(-2.9, 'core5', 'round1'), (2.8, 'core91', 'round2'), (-2.5, 'core10', 'round1')]
+  p50 by round: 1:+1.3 2:+0.5 3:-1.2; by CCD: 0:+1.4 1:-0.3 2:-0.8 3:-2.0 4:+1.3 5:+0.1 6:+1.1 7:-0.8 8:+1.3 9:+1.3 10:-1.0 11:-0.3; round-to-round correlation: 1/2 -0.08, 1/3 +0.08, 2/3 -0.23
+  p60 by round: 1:+1.5 2:-0.5 3:-0.9; by CCD: 0:+1.7 1:+0.6 2:-0.6 3:-3.0 4:+0.3 5:+0.2 6:+0.8 7:+0.0 8:+0.5 9:+0.8 10:-0.5 11:-0.3; round-to-round correlation: 1/2 -0.09, 1/3 +0.01, 2/3 -0.26
+  p70 by round: 1:+1.0 2:-1.1 3:-1.1; by CCD: 0:+1.4 1:+0.6 2:+0.2 3:-4.1 4:+1.6 5:+0.1 6:+1.0 7:-0.2 8:-0.9 9:+0.4 10:-1.5 11:-0.9; round-to-round correlation: 1/2 +0.09, 1/3 +0.08, 2/3 -0.22
+  p80 by round: 1:+0.8 2:-1.1 3:-0.6; by CCD: 0:+0.6 1:+0.3 2:+0.2 3:-4.6 4:+1.1 5:+0.6 6:+0.8 7:+0.0 8:-0.2 9:+0.6 10:-0.9 11:-0.3; round-to-round correlation: 1/2 +0.01, 1/3 +0.12, 2/3 -0.15
+  p90 by round: 1:+1.2 2:-1.2 3:-0.7; by CCD: 0:+0.8 1:-0.1 2:+0.3 3:-2.3 4:+0.5 5:-0.4 6:+1.1 7:-1.3 8:-0.1 9:+0.5 10:-0.8 11:+0.5; round-to-round correlation: 1/2 -0.08, 1/3 +0.04, 2/3 -0.11
+  p95 by round: 1:+1.0 2:-1.3 3:-0.7; by CCD: 0:+0.2 1:-0.6 2:+0.6 3:-2.3 4:+0.3 5:-0.2 6:+1.3 7:-0.8 8:+0.2 9:+0.3 10:-0.9 11:+0.1; round-to-round correlation: 1/2 -0.03, 1/3 +0.13, 2/3 -0.03
+  p99 by round: 1:+1.2 2:+0.4 3:+0.3; by CCD: 0:-1.7 1:+2.0 2:+0.7 3:-0.4 4:-0.2 5:+1.2 6:+1.0 7:-0.1 8:+0.9 9:+0.2 10:+0.1 11:-0.3; round-to-round correlation: 1/2 +0.07, 1/3 -0.04, 2/3 -0.13
+  p99.9 by round: 1:-1.5 2:+1.6 3:+1.0; by CCD: 0:-1.4 1:-0.9 2:+0.9 3:-0.5 4:+1.1 5:+1.9 6:+0.1 7:-0.2 8:+1.5 9:-0.8 10:+0.2 11:+0.2; round-to-round correlation: 1/2 -0.02, 1/3 -0.09, 2/3 -0.10
+  p100 by round: 1:-1.2 2:+1.5 3:+0.5; by CCD: 0:-1.2 1:-0.8 2:+0.3 3:-0.9 4:+1.1 5:+2.0 6:+0.7 7:-0.4 8:+0.4 9:-0.5 10:+0.6 11:+0.2; round-to-round correlation: 1/2 -0.05, 1/3 -0.01, 2/3 -0.06

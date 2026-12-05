@@ -1,0 +1,126 @@
+# CI for the crate's own repository (not active in the development workspace).
+# It assumes the repository root is this crate, with the root Cargo.toml carrying the three
+# profile settings of the README:
+#   [profile.dev.package.sad-hqc] opt-level = 3
+#   [profile.dev.package.sha3]    opt-level = 3
+#   [profile.dev.package.keccak]  opt-level = 3
+# The lints, formatting, documentation, spelling and citation checks are in workspace.yml.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+env:
+  RUSTFLAGS: "-Dwarnings"
+  RUSTDOCFLAGS: "-Dwarnings"
+
+# Cancels CI jobs when new commits are pushed to a PR branch
+concurrency:
+  group: ${{ github.workflow }}-${{ github.head_ref || github.run_id }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        # 1.88 is the MSRV; 1.100.0 is the compiler the assembly list and the stack probe
+        # figures are for.
+        rust: ["1.88.0", "1.100.0", "stable"]
+    env:
+      # Rust 1.88 warns that `gf::ALPHA` is never used (later compilers do not); with
+      # -Dwarnings that fails the MSRV leg. Warnings are denied in the clippy job instead.
+      RUSTFLAGS: ""
+    steps:
+      - uses: actions/checkout@v7
+      - uses: RustCrypto/actions/cargo-cache@master
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: ${{ matrix.rust }}
+      - run: cargo test --release
+      - run: cargo test --release --features unstable-internals
+      # The debug profile with the three settings: the profile a user is told to use.
+      - run: cargo test
+
+  no-std:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        target: [thumbv7em-none-eabihf, aarch64-unknown-none]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: RustCrypto/actions/cargo-cache@master
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: 1.100.0
+          targets: ${{ matrix.target }}
+      - run: cargo build --release --no-default-features --target ${{ matrix.target }}
+
+  asm-check:
+    # The reviewed list is for rustc 1.100.0; another compiler changes the list and fails
+    # the check until the new items are reviewed, by design. On this runner the check builds
+    # and reads the `x86_64-linux` build (GNU objdump) at six levels.
+    runs-on: ubuntu-latest
+    env:
+      # The check builds each level as its profile builds by default: it removes inherited
+      # rustc flags and profile settings, and sets CARGO_INCREMENTAL itself (the toolchain
+      # step exports CARGO_INCREMENTAL=0, which would change the dev level's code).
+      RUSTFLAGS: ""
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: 1.100.0
+      # The tool builds with --offline.
+      - run: cargo fetch
+      - run: python3 -I tools/asm-check.py --self-test
+      - run: python3 -I tools/asm-check.py
+
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: RustCrypto/actions/cargo-cache@master
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: stable
+      # The verifying build uses the dev profile, which the opt-level guard refuses without
+      # this setting (docs/BUILD.md).
+      - run: cargo package --config 'profile.dev.package.sad-hqc.opt-level=3'
+
+  known-answers:
+    # The full known-answer file from the HQC team's tag, checked against its hash, then
+    # every byte of every record (docs/TESTS.md, "Verifying the known answers").
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: stable
+      - run: |
+          mkdir -p "$RUNNER_TEMP/kats" && cd "$RUNNER_TEMP/kats"
+          curl -fLO https://gitlab.com/pqc-hqc/hqc/-/raw/v5.1.0/kats/ref/hqc-5/PQCkemKAT_32.rsp
+          curl -fLO https://gitlab.com/pqc-hqc/hqc/-/raw/v5.1.0/kats/ref/hqc-5/intermediates_values
+          echo "e5066df4ec3dbe012d60a4a66ce5e0c2f1996d11af8a8eb66333f15b51095edb  PQCkemKAT_32.rsp" | sha256sum -c
+          echo "9b1f4baae29a7f6661481e694d805789e40066ddf9b0cb186cc26d4491bb2dd8  intermediates_values" | sha256sum -c
+          mkdir out
+          python3 -I "$GITHUB_WORKSPACE/tools/extract-digests.py" PQCkemKAT_32.rsp intermediates_values out
+          cmp out/PQCkemKAT_32.rsp.digests "$GITHUB_WORKSPACE/vectors/PQCkemKAT_32.rsp.digests"
+          cmp out/intermediates_values.digests "$GITHUB_WORKSPACE/vectors/intermediates_values.digests"
+      - run: cargo test --release kat_
+        env:
+          SAD_HQC_KAT_FILE: ${{ runner.temp }}/kats/PQCkemKAT_32.rsp
+          SAD_HQC_REQUIRE_FULL_KAT: "1"
+
+  deny:
+    name: cargo-deny
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+      - uses: EmbarkStudios/cargo-deny-action@v2
+        with:
+          command: check

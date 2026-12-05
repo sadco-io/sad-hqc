@@ -1,0 +1,290 @@
+04:56:07
+ 1.3  54 sh
+ 0.0  68 sh
+ 0.0  40 sh
+ 0.0  58 ps
+ 0.0  76 sed
+ 0.0  80 sh
+ 0.0  41 tr
+MHz mean 2172 min 1999 max 2633
+boost: 0
+04:57:07
+ 100   5 kem-validate
+ 100   2 kem-validate
+ 100   4 kem-validate
+ 100  17 kem-validate
+ 100  61 kem-validate
+ 100  62 kem-validate
+ 100  63 kem-validate
+MHz mean 2611 min 1999 max 2629
+boost: 0
+04:58:07
+ 100  38 kem-validate
+ 100  61 kem-validate
+ 100  63 kem-validate
+ 100  59 kem-validate
+ 100  57 kem-validate
+ 100  17 kem-validate
+ 100  19 kem-validate
+MHz mean 2611 min 1999 max 2630
+boost: 0
+04:59:07
+ 107  83 kem-validate
+ 106  87 kem-validate
+ 105  92 kem-validate
+ 105  76 kem-validate
+ 107  73 kem-validate
+ 103  77 kem-validate
+ 102  47 kem-validate
+MHz mean 2617 min 2602 max 2631
+boost: 0
+05:00:07
+ 100  47 kem-validate
+ 100  93 kem-validate
+ 100  85 kem-validate
+ 100  12 kem-validate
+ 100  39 kem-validate
+ 100  34 kem-validate
+ 100  29 kem-validate
+MHz mean 2611 min 1999 max 2629
+boost: 0
+05:01:07
+ 100  19 kem-validate
+ 100  57 kem-validate
+ 100  60 kem-validate
+ 100   5 kem-validate
+ 100   2 kem-validate
+ 100   6 kem-validate
+ 100  72 kem-validate
+MHz mean 2610 min 1999 max 2629
+boost: 0
+05:02:07
+ 100  63 kem-validate
+ 100  17 kem-validate
+ 100  61 kem-validate
+ 100  60 kem-validate
+ 100  18 kem-validate
+ 100  23 kem-validate
+ 100   6 kem-validate
+MHz mean 2610 min 1999 max 2629
+boost: 0
+05:03:07
+ 100  75 kem-validate
+ 100   2 kem-validate
+ 100  47 kem-validate
+ 100   7 kem-validate
+ 100  67 kem-validate
+ 100  69 kem-validate
+ 100  36 kem-validate
+MHz mean 2611 min 1999 max 2630
+boost: 0
+05:04:07
+ 100   3 kem-validate
+ 100   5 kem-validate
+ 100  43 kem-validate
+ 100  92 kem-validate
+ 100  42 kem-validate
+ 100  40 kem-validate
+ 100  84 kem-validate
+MHz mean 2609 min 1999 max 2628
+boost: 0
+05:05:07
+ 100  62 kem-validate
+ 100  63 kem-validate
+ 100  17 kem-validate
+ 100  60 kem-validate
+ 100  16 kem-validate
+ 100  79 kem-validate
+ 100  45 kem-validate
+MHz mean 2609 min 1999 max 2632
+boost: 0
+05:06:07
+99.9  61 kem-validate
+99.9  59 kem-validate
+99.9  56 kem-validate
+99.9  60 kem-validate
+99.9  18 kem-validate
+99.9  22 kem-validate
+99.9  20 kem-validate
+MHz mean 2610 min 1999 max 2635
+boost: 0
+05:07:07
+ 100  17 kem-validate
+ 100  18 kem-validate
+ 100  22 kem-validate
+ 100   5 kem-validate
+ 100   4 kem-validate
+ 100  73 kem-validate
+ 100   7 kem-validate
+MHz mean 2616 min 2606 max 2626
+boost: 0
+05:08:07
+ 100  62 kem-validate
+ 100  61 kem-validate
+ 100  63 kem-validate
+ 100  57 kem-validate
+ 100  21 kem-validate
+ 100  19 kem-validate
+ 100  18 kem-validate
+MHz mean 2609 min 1999 max 2626
+boost: 0
+05:09:07
+ 102  54 kem-validate
+ 101  55 kem-validate
+ 100  62 kem-validate
+ 100  59 kem-validate
+ 100  57 kem-validate
+ 100  17 kem-validate
+ 100  19 kem-validate
+MHz mean 2615 min 2601 max 2626
+boost: 0
+05:10:07
+ 100  46 kem-validate
+ 100  87 kem-validate
+ 100  29 kem-validate
+ 100  36 kem-validate
+ 100  33 kem-validate
+ 100  38 kem-validate
+99.9  61 kem-validate
+MHz mean 2608 min 1999 max 2632
+boost: 0
+05:11:07
+ 100  59 kem-validate
+ 100  19 kem-validate
+ 100  20 kem-validate
+ 100  45 kem-validate
+ 100  77 kem-validate
+ 100  43 kem-validate
+ 100  76 kem-validate
+MHz mean 2610 min 1999 max 2625
+boost: 0
+05:12:07
+ 100  21 kem-validate
+ 100  58 kem-validate
+ 100  18 kem-validate
+ 100  20 kem-validate
+ 100  23 kem-validate
+ 100   2 kem-validate
+ 100   4 kem-validate
+MHz mean 2614 min 2596 max 2629
+boost: 0
+05:13:07
+ 100  63 kem-validate
+ 100  59 kem-validate
+ 100  62 kem-validate
+ 100  61 kem-validate
+ 100  56 kem-validate
+ 100  19 kem-validate
+ 100  60 kem-validate
+MHz mean 2607 min 1999 max 2630
+boost: 0
+05:14:07
+ 100  56 kem-validate
+ 100  18 kem-validate
+ 100  91 kem-validate
+ 100  30 kem-validate
+99.9  61 kem-validate
+99.9  63 kem-validate
+99.9  59 kem-validate
+MHz mean 2606 min 1999 max 2620
+boost: 0
+05:15:07
+ 100   3 kem-validate
+ 100  23 kem-validate
+ 100  16 kem-validate
+ 100   7 kem-validate
+ 100  78 kem-validate
+ 100  47 kem-validate
+ 100  81 kem-validate
+MHz mean 2607 min 1999 max 2626
+boost: 0
+05:16:07
+ 103   3 kem-validate
+ 100  57 kem-validate
+ 100  17 kem-validate
+ 100  60 kem-validate
+ 100  21 kem-validate
+ 100  19 kem-validate
+ 100  58 kem-validate
+MHz mean 2608 min 1999 max 2633
+boost: 0
+05:17:07
+ 100  57 kem-validate
+ 100   6 kem-validate
+ 100  60 kem-validate
+ 100   2 kem-validate
+ 100  21 kem-validate
+ 100  16 kem-validate
+ 100  76 kem-validate
+MHz mean 2607 min 1999 max 2622
+boost: 0
+05:18:07
+ 100  63 kem-validate
+ 100   2 kem-validate
+ 100  21 kem-validate
+ 100  17 kem-validate
+ 100  18 kem-validate
+ 100  20 kem-validate
+ 100  16 kem-validate
+MHz mean 2606 min 1999 max 2620
+boost: 0
+05:19:07
+ 100   3 kem-validate
+ 100  63 kem-validate
+ 100  57 kem-validate
+ 100   7 kem-validate
+ 100  17 kem-validate
+ 100  22 kem-validate
+ 100  20 kem-validate
+MHz mean 2614 min 2600 max 2631
+boost: 0
+05:20:07
+ 100   8 kem-validate
+ 100  15 kem-validate
+ 100   3 kem-validate
+ 100  61 kem-validate
+ 100   4 kem-validate
+ 100  59 kem-validate
+ 100   2 kem-validate
+MHz mean 2607 min 1999 max 2620
+boost: 0
+05:21:07
+ 100  17 kem-validate
+ 100  47 kem-validate
+ 100  92 kem-validate
+ 100  27 kem-validate
+ 100  31 kem-validate
+ 100  33 kem-validate
+ 100  38 kem-validate
+MHz mean 2609 min 1999 max 2628
+boost: 0
+05:22:07
+ 100  83 kem-validate
+ 100  71 kem-validate
+ 100  89 kem-validate
+ 100  51 kem-validate
+ 100  31 kem-validate
+ 100  29 kem-validate
+ 100  36 kem-validate
+MHz mean 2613 min 2597 max 2629
+boost: 0
+05:23:07
+ 100  63 kem-validate
+ 100  59 kem-validate
+ 100   7 kem-validate
+ 100  62 kem-validate
+ 100  60 kem-validate
+ 100  57 kem-validate
+ 100  58 kem-validate
+MHz mean 2609 min 1999 max 2632
+boost: 0
+05:24:07
+ 100   8 kem-validate
+ 100  11 kem-validate
+ 100  14 kem-validate
+ 100  10 kem-validate
+ 100  38 kem-validate
+ 100  37 kem-validate
+ 100  28 kem-validate
+MHz mean 2607 min 1999 max 2632
+boost: 0

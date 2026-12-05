@@ -1,0 +1,44 @@
+== A and B: sad-hqc (expanded key) / hqc-5-v5.1/decaps-fixed-vs-random-ct and hqc-5-v5.1/decaps-fixed-vs-fixed2-ct: 276 processes matched by (core, round)
+  crop    r(t A, t B)   2/sqrt(k)        r(d A, d B)
+  p100      +0.086            0.120   (276)     +0.077
+  p99.9     -0.001            0.120   (276)     -0.013
+  p99       -0.063            0.120   (276)     -0.101
+  p95       -0.007            0.120   (276)     -0.015
+  p90       -0.024            0.120   (276)     -0.071
+  p80       -0.022            0.120   (276)     -0.028
+  p70       +0.035            0.120   (276)     -0.019
+  p60       +0.032            0.120   (276)     -0.055
+  p50       -0.052            0.120   (276)     -0.012
+== A and B: sad-hqc (expanded key) / hqc-5-v5.1/decaps-fixed-vs-random-ct and hqc-5-v5.1/decaps-fixed-vs-fixed2-ct (A/A run): 276 processes matched by (core, round)
+  crop    r(t A, t B)   2/sqrt(k)        r(d A, d B)
+  p100      +0.001            0.120   (276)     -0.037
+  p99.9     +0.055            0.120   (276)     +0.051
+  p99       +0.010            0.120   (276)     +0.011
+  p95       -0.040            0.120   (276)     -0.031
+  p90       -0.007            0.120   (276)     +0.009
+  p80       -0.014            0.120   (276)     +0.029
+  p70       -0.019            0.121   (275)     +0.001
+  p60       +0.037            0.121   (274)     +0.022
+  p50       -0.001            0.121   (274)     +0.028
+== A and B: sad-hqc (expanded key) / hqc-5-v5.1/decaps-fixed-vs-random-ct and hqc-5-v5.1/decaps-entryj-vs-random-ct: 276 processes matched by (core, round)
+  crop    r(t A, t B)   2/sqrt(k)        r(d A, d B)
+  p100      -0.069            0.120   (276)     -0.022
+  p99.9     -0.009            0.120   (276)     +0.040
+  p99       -0.015            0.120   (276)     +0.067
+  p95       -0.001            0.120   (276)     +0.064
+  p90       +0.006            0.120   (276)     +0.072
+  p80       -0.042            0.120   (276)     +0.047
+  p70       -0.066            0.120   (276)     -0.008
+  p60       -0.028            0.120   (276)     +0.040
+  p50       -0.054            0.120   (276)     +0.024
+== A and B: sad-hqc (expanded key) / hqc-5-v5.1/decaps-fixed-vs-random-ct and hqc-5-v5.1/decaps-entryj-vs-random-ct (A/A run): 276 processes matched by (core, round)
+  crop    r(t A, t B)   2/sqrt(k)        r(d A, d B)
+  p100      -0.012            0.120   (276)     -0.138
+  p99.9     -0.003            0.120   (276)     -0.006
+  p99       +0.039            0.120   (276)     +0.048
+  p95       +0.001            0.120   (276)     +0.004
+  p90       -0.004            0.120   (276)     +0.053
+  p80       +0.011            0.120   (276)     +0.125
+  p70       +0.069            0.121   (275)     +0.161
+  p60       +0.094            0.121   (274)     +0.113
+  p50       +0.085            0.121   (274)     +0.049

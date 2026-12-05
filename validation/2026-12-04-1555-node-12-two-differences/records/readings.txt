@@ -1,0 +1,82 @@
+controls: as required
+A/A runs: all pass the plan's rule
+== decapsulation (expanded key), sign: the fixed class slower
+  base decaps-fixed-vs-random-ct [shows]: 2.48 / 5.03 (plain fails), against A/A 3.41 / 4.88 (fails); largest Z +5.03 at p99
+      crops (pooled d, ns): p100 Z +2.22 d +10.47; p99.9 Z +4.38 d +18.46; p99 Z +5.03 d +23.97; p95 Z +4.39 d +21.78; p90 Z +4.28 d +23.27; p80 Z +3.90 d +19.11; p70 Z +3.53 d +9.99; p60 Z +3.62 d +10.19; p50 Z +3.74 d +4.97
+      against the A/A run (Z rel, d - d_AA): p100 Z +2.36 d +29.15; p99.9 Z +3.79 d +36.72; p99 Z +4.23 d +40.79; p95 Z +4.40 d +45.95; p90 Z +4.88 d +51.48; p80 Z +4.61 d +46.03; p70 Z +4.56 d +35.35; p60 Z +4.28 d +27.00; p50 Z +3.71 d +25.66
+      per round (largest |Z| crop): +2.36, +3.79, +3.20
+  cycle8 [none]: 1.44 / 1.93 (plain passes), against A/A 0.58 / 1.53 (passes); largest Z +1.93 at p90
+      crops (pooled d, ns): p100 Z +1.15 d +13.79; p99.9 Z +1.04 d +8.74; p99 Z +0.34 d +1.36; p95 Z +0.71 d +5.14; p90 Z +1.93 d +10.09; p80 Z +1.18 d +8.75; p70 Z +1.85 d +18.39; p60 Z -0.31 d +9.36; p50 Z -0.48 d +3.91
+      against the A/A run (Z rel, d - d_AA): p100 Z +0.72 d -3.24; p99.9 Z +0.94 d +1.41; p99 Z -0.07 d -6.14; p95 Z +1.19 d +5.14; p90 Z +1.53 d +4.68; p80 Z +0.61 d -0.95; p70 Z +1.39 d +10.51; p60 Z -0.06 d +1.43; p50 Z -0.19 d -3.22
+      per round (largest |Z| crop): +1.39, -1.32, +1.96
+  entryj [none]: 0.75 / 1.71 (plain passes), against A/A 1.15 / 2.26 (passes); largest Z -1.71 at p100
+      crops (pooled d, ns): p100 Z -1.71 d -3.99; p99.9 Z -1.23 d +3.94; p99 Z -1.71 d +2.79; p95 Z -1.45 d +3.59; p90 Z -0.95 d +1.08; p80 Z -1.67 d +1.38; p70 Z -1.56 d +1.47; p60 Z -0.68 d +2.57; p50 Z -1.38 d -10.69
+      against the A/A run (Z rel, d - d_AA): p100 Z -2.26 d -20.91; p99.9 Z -1.27 d -9.20; p99 Z -1.71 d -12.84; p95 Z -1.69 d -15.48; p90 Z -1.26 d -12.48; p80 Z -1.28 d -8.21; p70 Z -1.51 d -6.72; p60 Z -0.48 d -5.19; p50 Z -1.45 d -16.76
+      per round (largest |Z| crop): -1.64, -1.13, -1.67
+  fixed-vs-fixed2 (entry 0 slower) [shows]: 2.27 / 5.41 (plain fails), against A/A 2.33 / 4.64 (fails); largest Z +5.41 at p99.9
+      crops (pooled d, ns): p100 Z +4.00 d +14.23; p99.9 Z +5.41 d +21.10; p99 Z +5.32 d +23.17; p95 Z +4.25 d +21.34; p90 Z +4.61 d +18.43; p80 Z +3.27 d +11.68; p70 Z +3.29 d +15.26; p60 Z +1.88 d +11.29; p50 Z +0.43 d +7.15
+      against the A/A run (Z rel, d - d_AA): p100 Z +3.68 d +31.35; p99.9 Z +4.64 d +33.19; p99 Z +4.39 d +31.02; p95 Z +4.03 d +29.81; p90 Z +4.52 d +20.49; p80 Z +2.75 d +3.05; p70 Z +1.70 d +6.63; p60 Z +0.78 d +2.99; p50 Z +0.03 d +0.61
+      per round (largest |Z| crop): -1.94, +5.21, +4.17
+  0err [none]: 0.58 / 0.42 (plain passes), against A/A 0.49 / 1.17 (passes); largest Z -0.42 at p80
+      crops (pooled d, ns): p100 Z +0.36 d +7.01; p99.9 Z +0.18 d +4.88; p99 Z -0.08 d +3.03; p95 Z +0.21 d +3.84; p90 Z -0.34 d -3.18; p80 Z -0.42 d -1.56; p70 Z -0.12 d +2.73; p60 Z +0.21 d -1.28; p50 Z -0.11 d -1.03
+      against the A/A run (Z rel, d - d_AA): p100 Z +0.18 d +8.71; p99.9 Z -0.82 d +2.53; p99 Z -0.63 d +6.19; p95 Z -0.77 d +5.96; p90 Z -0.88 d -3.47; p80 Z -1.17 d -2.38; p70 Z -0.59 d +4.05; p60 Z -0.32 d -0.06; p50 Z -1.10 d +0.93
+      per round (largest |Z| crop): +1.42, -1.54, +0.54
+  conditions met: DE, DC
+  reading (first in the addendum's order): DE
+== Reed-Solomon, sign: the random class (more wrong symbols) slower
+-- step-rs-0-vs-1
+  base [none]: 2.54 / 0.65 (plain passes), against A/A 1.63 / 1.47 (passes); largest Z +0.65 at p70
+      crops (pooled d, ns): p100 Z -0.53 d -0.03; p99.9 Z -0.30 d -0.04; p99 Z -0.58 d -0.05; p95 Z +0.46 d -0.00; p90 Z +0.50 d +0.00; p80 Z +0.55 d +0.01; p70 Z +0.65 d +0.02; p60 Z +0.45 d +0.03; p50 Z +0.39 d +0.04
+      against the A/A run (Z rel, d - d_AA): p100 Z -0.56 d +0.04; p99.9 Z -0.48 d -0.09; p99 Z -1.47 d -0.16; p95 Z -1.23 d -0.02; p90 Z -1.18 d -0.01; p80 Z -0.99 d +0.00; p70 Z -0.71 d +0.01; p60 Z -1.01 d +0.02; p50 Z -1.47 d +0.03
+      per round (largest |Z| crop): -1.93, +2.42, -1.34
+  -sym [none]: 1.17 / 1.37 (plain passes), against A/A 1.95 / 1.99 (passes); largest Z -1.37 at p100
+      crops (pooled d, ns): p100 Z -1.37 d -0.13; p99.9 Z -1.24 d -0.12; p99 Z -0.03 d -0.00; p95 Z -0.42 d +0.00; p90 Z -0.32 d +0.01; p80 Z -0.39 d +0.01; p70 Z +0.35 d +0.01; p60 Z +1.19 d +0.01; p50 Z +0.72 d -0.00
+      against the A/A run (Z rel, d - d_AA): p100 Z -1.82 d -0.23; p99.9 Z -1.70 d -0.25; p99 Z -1.99 d -0.19; p95 Z +0.10 d +0.00; p90 Z -0.08 d +0.01; p80 Z -0.40 d +0.01; p70 Z +0.85 d +0.01; p60 Z +0.85 d +0.01; p50 Z +0.54 d -0.01
+      per round (largest |Z| crop): -1.10, -1.30, +1.53
+  -sym-plantdep (against the -sym A/A run) [shows]: 158.67 / 74.65 (plain fails), against A/A 113.31 / 52.38 (fails); largest Z -74.65 at p95
+      crops (pooled d, ns): p100 Z -24.51 d -2.69; p99.9 Z -25.81 d -2.64; p99 Z -35.99 d -2.41; p95 Z -74.65 d -1.73; p90 Z -71.43 d -1.18; p80 Z -62.47 d -0.68; p70 Z -48.42 d -0.36; p60 Z -25.27 d -0.14; p50 Z -0.20 d +0.00
+      against the A/A run (Z rel, d - d_AA): p100 Z -18.19 d -2.79; p99.9 Z -19.07 d -2.77; p99 Z -27.41 d -2.60; p95 Z -52.38 d -1.74; p90 Z -50.36 d -1.18; p80 Z -44.30 d -0.68; p70 Z -33.64 d -0.35; p60 Z -17.86 d -0.13; p50 Z -0.11 d -0.01
+      per round (largest |Z| crop): -42.99, -43.15, -43.16
+  reading: R0, not reproduced
+-- step-rs-0-vs-29
+  base [none]: 1.84 / 1.89 (plain passes), against A/A 1.99 / 2.15 (passes); largest Z -1.89 at p99
+      crops (pooled d, ns): p100 Z -1.29 d -0.16; p99.9 Z -1.60 d -0.16; p99 Z -1.89 d -0.13; p95 Z -1.51 d -0.01; p90 Z -1.35 d -0.01; p80 Z -1.53 d -0.01; p70 Z -1.10 d -0.00; p60 Z -1.68 d -0.00; p50 Z -1.07 d -0.00
+      against the A/A run (Z rel, d - d_AA): p100 Z -0.91 d -0.11; p99.9 Z -1.42 d -0.18; p99 Z -2.15 d -0.19; p95 Z -0.63 d -0.00; p90 Z -0.18 d +0.00; p80 Z -0.33 d +0.00; p70 Z -0.16 d +0.01; p60 Z -0.38 d +0.01; p50 Z -0.09 d +0.01
+      per round (largest |Z| crop): -2.27, -1.17, -1.79
+  -sym [none]: 1.33 / 1.33 (plain passes), against A/A 1.21 / 1.63 (passes); largest Z -1.33 at p50
+      crops (pooled d, ns): p100 Z +0.59 d +0.21; p99.9 Z +0.40 d +0.04; p99 Z +0.40 d +0.03; p95 Z +0.27 d +0.00; p90 Z +0.48 d +0.00; p80 Z +0.77 d +0.00; p70 Z -0.06 d -0.01; p60 Z -0.72 d -0.01; p50 Z -1.33 d -0.01
+      against the A/A run (Z rel, d - d_AA): p100 Z +1.01 d +0.23; p99.9 Z +1.21 d +0.18; p99 Z +0.62 d +0.07; p95 Z -0.47 d -0.00; p90 Z +0.20 d +0.00; p80 Z +0.10 d -0.00; p70 Z -0.57 d -0.01; p60 Z -1.01 d -0.01; p50 Z -1.63 d -0.02
+      per round (largest |Z| crop): -1.42, -0.68, +1.37
+  -sym-plantdep (against the -sym A/A run) [shows]: 140.44 / 73.97 (plain fails), against A/A 100.49 / 52.97 (fails); largest Z -73.97 at p95
+      crops (pooled d, ns): p100 Z -22.57 d -2.40; p99.9 Z -24.18 d -2.46; p99 Z -36.56 d -2.42; p95 Z -73.97 d -1.65; p90 Z -69.55 d -1.10; p80 Z -60.55 d -0.63; p70 Z -46.91 d -0.43; p60 Z -28.43 d -0.30; p50 Z -11.45 d -0.21
+      against the A/A run (Z rel, d - d_AA): p100 Z -15.37 d -2.38; p99.9 Z -16.17 d -2.32; p99 Z -25.52 d -2.38; p95 Z -52.97 d -1.66; p90 Z -49.32 d -1.10; p80 Z -43.27 d -0.64; p70 Z -33.70 d -0.43; p60 Z -20.60 d -0.31; p50 Z -8.79 d -0.22
+      per round (largest |Z| crop): -43.16, -41.88, -43.07
+  reading: R0, not reproduced
+-- step-rs-1-vs-29
+  base [none]: 0.85 / 1.18 (plain passes), against A/A 0.70 / 1.67 (passes); largest Z -1.18 at p95
+      crops (pooled d, ns): p100 Z -0.37 d -0.11; p99.9 Z -0.28 d -0.04; p99 Z +0.04 d +0.01; p95 Z -1.18 d +0.00; p90 Z -0.97 d +0.00; p80 Z -0.37 d -0.00; p70 Z +0.39 d -0.00; p60 Z +1.01 d -0.01; p50 Z +0.93 d -0.00
+      against the A/A run (Z rel, d - d_AA): p100 Z -0.49 d -0.13; p99.9 Z -0.32 d -0.06; p99 Z +0.38 d +0.03; p95 Z -1.67 d -0.01; p90 Z -1.43 d -0.01; p80 Z -1.18 d -0.01; p70 Z -0.47 d -0.00; p60 Z +0.74 d -0.00; p50 Z +0.94 d -0.00
+      per round (largest |Z| crop): -1.53, +2.05, -1.41
+  -sym [none]: 1.59 / 2.03 (plain passes), against A/A 1.90 / 1.94 (passes); largest Z +2.03 at p60
+      crops (pooled d, ns): p100 Z -1.57 d -0.19; p99.9 Z -1.69 d -0.16; p99 Z -1.50 d -0.10; p95 Z +0.97 d +0.02; p90 Z +1.60 d +0.02; p80 Z +1.45 d +0.01; p70 Z +1.63 d +0.01; p60 Z +2.03 d +0.01; p50 Z +1.64 d +0.02
+      against the A/A run (Z rel, d - d_AA): p100 Z -1.75 d -0.31; p99.9 Z -1.94 d -0.28; p99 Z -1.75 d -0.17; p95 Z -0.04 d +0.00; p90 Z +0.83 d +0.01; p80 Z +1.00 d +0.01; p70 Z +0.91 d +0.00; p60 Z +0.73 d +0.00; p50 Z +0.89 d +0.02
+      per round (largest |Z| crop): -2.81, +2.04, -0.69
+  -sym-plantdep (against the -sym A/A run) [shows]: 138.47 / 74.31 (plain fails), against A/A 99.98 / 53.27 (fails); largest Z -74.31 at p95
+      crops (pooled d, ns): p100 Z -20.33 d -2.42; p99.9 Z -24.31 d -2.47; p99 Z -36.23 d -2.35; p95 Z -74.31 d -1.68; p90 Z -69.97 d -1.13; p80 Z -55.33 d -0.58; p70 Z -37.03 d -0.30; p60 Z -22.61 d -0.14; p50 Z -4.61 d -0.04
+      against the A/A run (Z rel, d - d_AA): p100 Z -15.02 d -2.54; p99.9 Z -17.93 d -2.59; p99 Z -26.31 d -2.42; p95 Z -53.27 d -1.69; p90 Z -49.77 d -1.14; p80 Z -39.14 d -0.58; p70 Z -26.43 d -0.30; p60 Z -16.70 d -0.15; p50 Z -3.53 d -0.04
+      per round (largest |Z| crop): -42.77, -42.79, -43.16
+  reading: R0, not reproduced
+-- step-rs-29-vs-random
+  base [none]: 2.52 / 1.58 (plain passes), against A/A 1.66 / 1.93 (passes); largest Z +1.58 at p50
+      crops (pooled d, ns): p100 Z +1.52 d +0.17; p99.9 Z +1.28 d +0.14; p99 Z +0.80 d +0.07; p95 Z +0.87 d +0.01; p90 Z +0.84 d +0.02; p80 Z +1.47 d +0.02; p70 Z +1.04 d +0.03; p60 Z +1.57 d +0.03; p50 Z +1.58 d +0.03
+      against the A/A run (Z rel, d - d_AA): p100 Z +1.47 d +0.26; p99.9 Z +1.06 d +0.14; p99 Z +1.61 d +0.15; p95 Z +1.11 d +0.01; p90 Z +1.37 d +0.02; p80 Z +1.93 d +0.02; p70 Z +1.33 d +0.02; p60 Z +0.99 d +0.03; p50 Z +1.59 d +0.03
+      per round (largest |Z| crop): +1.24, +1.51, +1.61
+  -sym [none]: 1.25 / 2.42 (plain passes), against A/A 0.51 / 1.15 (passes); largest Z +2.42 at p60
+      crops (pooled d, ns): p100 Z +0.31 d +0.05; p99.9 Z -0.08 d +0.01; p99 Z +0.14 d +0.02; p95 Z +0.74 d +0.02; p90 Z +0.69 d +0.01; p80 Z +0.56 d +0.00; p70 Z +1.69 d +0.01; p60 Z +2.42 d +0.01; p50 Z +1.47 d +0.01
+      against the A/A run (Z rel, d - d_AA): p100 Z +0.47 d +0.01; p99.9 Z +0.11 d +0.01; p99 Z +0.25 d +0.02; p95 Z +0.84 d +0.00; p90 Z +0.67 d -0.01; p80 Z +0.25 d -0.01; p70 Z +0.83 d -0.01; p60 Z +1.15 d -0.00; p50 Z +0.82 d -0.01
+      per round (largest |Z| crop): -1.32, +1.96, +2.29
+  -sym-plantdep (against the -sym A/A run) [shows]: 144.42 / 74.76 (plain fails), against A/A 103.58 / 52.55 (fails); largest Z -74.76 at p95
+      crops (pooled d, ns): p100 Z -22.02 d -2.36; p99.9 Z -24.10 d -2.46; p99 Z -36.12 d -2.35; p95 Z -74.76 d -1.80; p90 Z -73.59 d -1.38; p80 Z -61.20 d -0.85; p70 Z -44.73 d -0.54; p60 Z -27.85 d -0.45; p50 Z -10.63 d -0.32
+      against the A/A run (Z rel, d - d_AA): p100 Z -15.32 d -2.39; p99.9 Z -16.87 d -2.46; p99 Z -25.39 d -2.36; p95 Z -52.55 d -1.81; p90 Z -51.85 d -1.40; p80 Z -43.42 d -0.86; p70 Z -31.99 d -0.55; p60 Z -20.25 d -0.45; p50 Z -7.73 d -0.34
+      per round (largest |Z| crop): -43.16, -43.16, -43.16
+  reading: R0, not reproduced

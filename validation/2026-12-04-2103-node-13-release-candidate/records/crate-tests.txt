@@ -1,0 +1,135 @@
+# sad-hqc's tests and stack probe natively (node-13); test-result lines and every probe line
+== build group, stage crate: release, --features unstable-internals (crate_sad-hqc-tests.log)
+test result: ok. 34 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.40s
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.18s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+test result: ok. 34 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.39s
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.35s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 33 filtered out; finished in 0.90s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+encapsulate_with, generator panics: 9434 B rewritten, to 9591 B below the probe; nothing
+generate_key_pair_with, generator panics: 6366 B rewritten, to 6391 B below the probe; nothing
+rs_decode: 1096 B rewritten; syndromes 0/58, padded syndromes 0/58
+generate_key_pair, result moved: 8327 B rewritten, to 8343 B below the probe; nothing
+generate_key_pair, in place: 8311 B rewritten, to 8327 B below the probe; nothing
+generate_key_pair_with, in place: 8359 B rewritten, to 8375 B below the probe; nothing
+from_bytes then expand, in place: 8295 B rewritten, to 8311 B below the probe; nothing
+expand, result moved: 8287 B rewritten, to 8295 B below the probe; nothing
+DecapsulationKey::encapsulation_key: 8271 B rewritten, to 8279 B below the probe; nothing
+encapsulate, result moved: 8878 B rewritten, to 8919 B below the probe; nothing
+encapsulate, in place: 8863 B rewritten, to 8903 B below the probe; nothing
+encapsulate_with, in place: 8951 B rewritten, to 8999 B below the probe; nothing
+encapsulate to a refused key: 79 B rewritten, to 87 B below the probe; nothing
+decapsulate, result moved: 8311 B rewritten, to 8327 B below the probe; nothing
+decapsulate, in place: 8287 B rewritten, to 8295 B below the probe; nothing
+DecapsulationKey::decapsulate, in place: 8287 B rewritten, to 8295 B below the probe; nothing
+expanded key's decapsulate, in place: 8271 B rewritten, to 8279 B below the probe; nothing
+expanded key's decapsulate, result moved: 8295 B rewritten, to 8311 B below the probe; nothing
+decapsulate of a rejected ciphertext (u), in place: 8287 B rewritten, to 8295 B below the probe; nothing
+expanded key's decapsulate of a rejected ciphertext (v): 8271 B rewritten, to 8279 B below the probe; nothing
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.36s
+== build group, stage cratedev: the dev profile with the three --config lines (crate_sad-hqc-tests-dev.log)
+test result: ok. 34 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.41s
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.23s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+test result: ok. 34 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.40s
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.38s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+encapsulate_with, generator panics: 9483 B rewritten, to 9639 B below the probe; nothing
+generate_key_pair_with, generator panics: 6367 B rewritten, to 6423 B below the probe; nothing
+rs_decode: 1117 B rewritten; syndromes 0/58, padded syndromes 0/58
+generate_key_pair, result moved: 8359 B rewritten, to 8375 B below the probe; nothing
+generate_key_pair, in place: 8351 B rewritten, to 8359 B below the probe; nothing
+generate_key_pair_with, in place: 8391 B rewritten, to 8407 B below the probe; nothing
+from_bytes then expand, in place: 8287 B rewritten, to 8295 B below the probe; nothing
+expand, result moved: 8287 B rewritten, to 8295 B below the probe; nothing
+DecapsulationKey::encapsulation_key: 8319 B rewritten, to 8343 B below the probe; nothing
+encapsulate, result moved: 8894 B rewritten, to 8935 B below the probe; nothing
+encapsulate, in place: 8894 B rewritten, to 8919 B below the probe; nothing
+encapsulate_with, in place: 8986 B rewritten, to 9031 B below the probe; nothing
+encapsulate to a refused key: 79 B rewritten, to 87 B below the probe; nothing
+decapsulate, result moved: 8319 B rewritten, to 8343 B below the probe; nothing
+decapsulate, in place: 8303 B rewritten, to 8311 B below the probe; nothing
+DecapsulationKey::decapsulate, in place: 8303 B rewritten, to 8311 B below the probe; nothing
+expanded key's decapsulate, in place: 8279 B rewritten, to 8295 B below the probe; nothing
+expanded key's decapsulate, result moved: 8303 B rewritten, to 8327 B below the probe; nothing
+decapsulate of a rejected ciphertext (u), in place: 8303 B rewritten, to 8311 B below the probe; nothing
+expanded key's decapsulate of a rejected ciphertext (v): 8279 B rewritten, to 8295 B below the probe; nothing
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.39s
+== package group: the unpacked sad-hqc-0.0.1.crate (release-stack, then dev3-stack) (package_sad-hqc.log)
+== release: cargo test --offline --locked --release
+test result: ok. 34 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.39s
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.18s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+== release-internals: cargo test --offline --locked --release --features unstable-internals
+test result: ok. 34 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.39s
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.35s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+== release-stack: cargo test --offline --locked --release --features unstable-internals --test stack_residue -- --nocapture --test-threads 1
+encapsulate_with, generator panics: 9435 B rewritten, to 9591 B below the probe; nothing
+generate_key_pair_with, generator panics: 6367 B rewritten, to 6391 B below the probe; nothing
+rs_decode: 1096 B rewritten; syndromes 0/58, padded syndromes 0/58
+generate_key_pair, result moved: 8327 B rewritten, to 8343 B below the probe; nothing
+generate_key_pair, in place: 8311 B rewritten, to 8327 B below the probe; nothing
+generate_key_pair_with, in place: 8359 B rewritten, to 8375 B below the probe; nothing
+from_bytes then expand, in place: 8295 B rewritten, to 8311 B below the probe; nothing
+expand, result moved: 8287 B rewritten, to 8295 B below the probe; nothing
+DecapsulationKey::encapsulation_key: 8271 B rewritten, to 8279 B below the probe; nothing
+encapsulate, result moved: 8878 B rewritten, to 8919 B below the probe; nothing
+encapsulate, in place: 8863 B rewritten, to 8903 B below the probe; nothing
+encapsulate_with, in place: 8951 B rewritten, to 8999 B below the probe; nothing
+encapsulate to a refused key: 79 B rewritten, to 87 B below the probe; nothing
+decapsulate, result moved: 8311 B rewritten, to 8327 B below the probe; nothing
+decapsulate, in place: 8287 B rewritten, to 8295 B below the probe; nothing
+DecapsulationKey::decapsulate, in place: 8287 B rewritten, to 8295 B below the probe; nothing
+expanded key's decapsulate, in place: 8271 B rewritten, to 8279 B below the probe; nothing
+expanded key's decapsulate, result moved: 8295 B rewritten, to 8311 B below the probe; nothing
+decapsulate of a rejected ciphertext (u), in place: 8287 B rewritten, to 8295 B below the probe; nothing
+expanded key's decapsulate of a rejected ciphertext (v): 8271 B rewritten, to 8279 B below the probe; nothing
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.36s
+== dev3: cargo test --offline --locked --config profile.dev.package.sad-hqc.opt-level=3 --config profile.dev.package.sha3.opt-level=3 --config profile.dev.package.keccak.opt-level=3
+test result: ok. 34 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.41s
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.23s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+== dev3-stack: cargo test --offline --locked --features unstable-internals --config profile.dev.package.sad-hqc.opt-level=3 --config profile.dev.package.sha3.opt-level=3 --config profile.dev.package.keccak.opt-level=3 --test stack_residue -- --nocapture --test-threads 1
+encapsulate_with, generator panics: 9250 B rewritten, to 9639 B below the probe; nothing
+generate_key_pair_with, generator panics: 6267 B rewritten, to 6423 B below the probe; nothing
+rs_decode: 1101 B rewritten; syndromes 0/58, padded syndromes 0/58
+generate_key_pair, result moved: 8338 B rewritten, to 8375 B below the probe; nothing
+generate_key_pair, in place: 8332 B rewritten, to 8359 B below the probe; nothing
+generate_key_pair_with, in place: 8371 B rewritten, to 8407 B below the probe; nothing
+from_bytes then expand, in place: 8275 B rewritten, to 8295 B below the probe; nothing
+expand, result moved: 8278 B rewritten, to 8295 B below the probe; nothing
+DecapsulationKey::encapsulation_key: 8303 B rewritten, to 8343 B below the probe; nothing
+encapsulate, result moved: 8873 B rewritten, to 8935 B below the probe; nothing
+encapsulate, in place: 8871 B rewritten, to 8919 B below the probe; nothing
+encapsulate_with, in place: 8961 B rewritten, to 9031 B below the probe; nothing
+encapsulate to a refused key: 74 B rewritten, to 87 B below the probe; nothing
+decapsulate, result moved: 8307 B rewritten, to 8343 B below the probe; nothing
+decapsulate, in place: 8293 B rewritten, to 8311 B below the probe; nothing
+DecapsulationKey::decapsulate, in place: 8293 B rewritten, to 8311 B below the probe; nothing
+expanded key's decapsulate, in place: 8269 B rewritten, to 8295 B below the probe; nothing
+expanded key's decapsulate, result moved: 8290 B rewritten, to 8327 B below the probe; nothing
+decapsulate of a rejected ciphertext (u), in place: 8293 B rewritten, to 8311 B below the probe; nothing
+expanded key's decapsulate of a rejected ciphertext (v): 8269 B rewritten, to 8295 B below the probe; nothing
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.40s
+== guard: cargo build --offline --locked (must fail: opt-level 0)
+== asm-self-test: python3 -I tools/asm-check.py --self-test
+== asm-check: python3 -I tools/asm-check.py --archs x86_64-linux --levels all

@@ -1,0 +1,147 @@
+== 1. validity
+controls: as required
+A/A runs: all pass the plan's rule
+== 2. whole operations (P passes; H plain rule only; F flags; V void)
+-- sad-hqc (32-byte key)
+  decaps-fixed-vs-random-key-drawn [P]: 1.68 / 3.41 (plain passes), against A/A 1.07 / 3.20 (passes); largest Z -3.41 at p50
+      4962.16 us per operation; resolution (Z 4.5): 72.2 ns at p50, 69.5 ns to 206 ns over the crops; 276 processes
+  decaps-valid-vs-altered [P]: 1.45 / 1.00 (plain passes), against A/A 0.59 / 1.23 (passes); largest Z -1.00 at p80
+      4953.49 us per operation; resolution (Z 4.5): 57.4 ns at p50, 56.6 ns to 78.9 ns over the crops; 276 processes
+  decaps-valid-vs-random-ct [P]: 1.59 / 1.05 (plain passes), against A/A 1.79 / 1.37 (passes); largest Z -1.05 at p100
+      4952.28 us per operation; resolution (Z 4.5): 56.9 ns at p50, 56.9 ns to 79.7 ns over the crops; 276 processes
+  decaps-fixed-vs-random-ct-drawn [P]: 1.61 / 1.53 (plain passes), against A/A 1.11 / 1.32 (passes); largest Z -1.53 at p70
+      4960.59 us per operation; resolution (Z 4.5): 61 ns at p50, 60.1 ns to 82.7 ns over the crops; 276 processes
+  encaps-fixed-vs-random-key-drawn [P]: 0.85 / 1.70 (plain passes), against A/A 1.23 / 0.78 (passes); largest Z -1.70 at p95
+      2434.45 us per operation; resolution (Z 4.5): 39.2 ns at p50, 39.2 ns to 53.9 ns over the crops; 276 processes
+  encaps-fixed-vs-random-coins [P]: 1.26 / 1.24 (plain passes), against A/A 0.79 / 0.57 (passes); largest Z +1.24 at p95
+      2434.73 us per operation; resolution (Z 4.5): 41.9 ns at p50, 41.9 ns to 54.1 ns over the crops; 276 processes
+  keygen-fixed-vs-random-seed [P]: 1.37 / 1.46 (plain passes), against A/A 1.04 / 0.66 (passes); largest Z +1.46 at p95
+      1328.62 us per operation; resolution (Z 4.5): 29.3 ns at p50, 29.3 ns to 40.7 ns over the crops; 276 processes
+  decaps-errors-0-vs-29 [P]: 1.11 / 1.03 (plain passes), against A/A 0.48 / 1.38 (passes); largest Z -1.03 at p90
+      4953.67 us per operation; resolution (Z 4.5): 58.2 ns at p50, 57 ns to 82.9 ns over the crops; 276 processes
+  decaps-errors-0-vs-1 [P]: 1.38 / 2.05 (plain passes), against A/A 0.62 / 1.38 (passes); largest Z +2.05 at p100
+      4951.64 us per operation; resolution (Z 4.5): 57.1 ns at p50, 56.5 ns to 121 ns over the crops; 276 processes
+  decaps-errors-0-vs-90 [P]: 0.86 / 1.49 (plain passes), against A/A 1.59 / 1.57 (passes); largest Z -1.49 at p50
+      4952.23 us per operation; resolution (Z 4.5): 58 ns at p50, 57.1 ns to 113 ns over the crops; 276 processes
+  decaps-rmnoise-0-vs-159 [P]: 0.70 / 1.55 (plain passes), against A/A 0.95 / 1.02 (passes); largest Z -1.55 at p100
+      4966.19 us per operation; resolution (Z 4.5): 57.2 ns at p50, 55.8 ns to 117 ns over the crops; 276 processes
+  keygen-with-fixed-vs-random-seed [P]: 1.26 / 1.67 (plain passes), against A/A 1.06 / 1.08 (passes); largest Z -1.67 at p80
+      1329.94 us per operation; resolution (Z 4.5): 28 ns at p50, 28 ns to 41 ns over the crops; 276 processes
+  encaps-with-fixed-vs-random-coins [P]: 1.49 / 1.28 (plain passes), against A/A 1.76 / 2.54 (passes); largest Z -1.28 at p90
+      2443.57 us per operation; resolution (Z 4.5): 42.5 ns at p50, 42.5 ns to 60.2 ns over the crops; 276 processes
+-- sad-hqc (expanded key)
+  decaps-fixed-vs-random-key-drawn [P]: 1.81 / 2.76 (plain passes), against A/A 1.95 / 3.01 (passes); largest Z -2.76 at p99.9
+      3636.77 us per operation; resolution (Z 4.5): 53.8 ns at p50, 53.4 ns to 84.7 ns over the crops; 276 processes
+  decaps-valid-vs-altered [P]: 0.61 / 1.24 (plain passes), against A/A 0.68 / 1.67 (passes); largest Z +1.24 at p90
+      3628.12 us per operation; resolution (Z 4.5): 51.7 ns at p50, 51.7 ns to 74.8 ns over the crops; 276 processes
+  decaps-valid-vs-random-ct [P]: 2.09 / 1.63 (plain passes), against A/A 1.20 / 1.19 (passes); largest Z -1.63 at p70
+      3627.54 us per operation; resolution (Z 4.5): 49.6 ns at p50, 49.5 ns to 76.8 ns over the crops; 276 processes
+  decaps-errors-0-vs-29 [P]: 2.01 / 2.09 (plain passes), against A/A 1.25 / 1.97 (passes); largest Z +2.09 at p80
+      3628.24 us per operation; resolution (Z 4.5): 51 ns at p50, 50.7 ns to 74.7 ns over the crops; 276 processes
+  decaps-errors-0-vs-1 [P]: 0.74 / 1.06 (plain passes), against A/A 1.34 / 1.33 (passes); largest Z -1.06 at p70
+      3627.19 us per operation; resolution (Z 4.5): 51.3 ns at p50, 50.9 ns to 74.9 ns over the crops; 276 processes
+  decaps-errors-0-vs-90 [P]: 1.41 / 1.75 (plain passes), against A/A 0.91 / 1.68 (passes); largest Z -1.75 at p99.9
+      3628.26 us per operation; resolution (Z 4.5): 51 ns at p50, 51 ns to 76.7 ns over the crops; 276 processes
+  decaps-rmnoise-0-vs-159 [P]: 0.83 / 1.24 (plain passes), against A/A 0.76 / 1.57 (passes); largest Z +1.24 at p70
+      3631.38 us per operation; resolution (Z 4.5): 52.6 ns at p50, 52.1 ns to 77.6 ns over the crops; 276 processes
+  decaps-fixed-vs-random-ct-drawn [P]: 1.02 / 1.62 (plain passes), against A/A 0.67 / 0.72 (passes); largest Z +1.62 at p80
+      3633.77 us per operation; resolution (Z 4.5): 17.9 ns at p50, 17.9 ns to 31.4 ns over the crops; 276 processes
+== 3. steps (symmetric form; the control against the -sym A/A run, random class slower)
+  step-vfs-clustered-vs-spread-sym [N, no difference]: 1.04 / 1.72 (plain passes), against A/A 1.07 / 1.36 (passes); largest Z -1.72 at p80
+      103.09 us per step; resolution (Z 4.5): 0.123 ns at p50, 0.123 ns to 1.65 ns over the crops; 276 processes
+      control step-vfs-clustered-vs-spread-sym-plantdep [seen]: 5.59 / 11.62 (plain fails), against A/A 4.20 / 8.37 (fails); largest Z -11.62 at p80
+  step-mul-zero-vs-random-sym [S, -sym flags]: 2.73 / 11.16 (plain fails), against A/A 2.78 / 9.06 (fails); largest Z +11.16 at p99.9
+      1026.44 us per step; resolution (Z 4.5): 5.09 ns at p50, 5.05 ns to 8 ns over the crops; 276 processes
+      control step-mul-zero-vs-random-sym-plantdep52 [seen]: 11.57 / 23.90 (plain fails), against A/A 7.66 / 15.46 (fails); largest Z -23.90 at p80
+  step-mul-clustered-vs-spread-sym [S, -sym flags]: 5.47 / 11.02 (plain fails), against A/A 5.16 / 9.66 (fails); largest Z +11.02 at p99.9
+      1027.50 us per step; resolution (Z 4.5): 5.17 ns at p50, 5.17 ns to 7.7 ns over the crops; 276 processes
+      control step-mul-clustered-vs-spread-sym-plantdep52 [seen]: 3.71 / 25.93 (plain fails), against A/A 3.41 / 16.72 (fails); largest Z -25.93 at p99
+  step-rm-exact-vs-boundary-sym [N, no difference]: 2.12 / 2.60 (plain passes), against A/A 1.35 / 2.72 (passes); largest Z -2.60 at p99.9
+      139.88 us per step; resolution (Z 4.5): 0.216 ns at p50, 0.216 ns to 2.69 ns over the crops; 276 processes
+      control step-rm-exact-vs-boundary-sym-plantdep [seen]: 6.80 / 31.14 (plain fails), against A/A 4.76 / 22.30 (fails); largest Z -31.14 at p80
+  step-rs-0-vs-1-sym [N, no difference]: 1.30 / 1.28 (plain passes), against A/A 1.24 / 0.88 (passes); largest Z +1.28 at p99.9
+      22.42 us per step; resolution (Z 4.5): 0.0201 ns at p50, 0.0201 ns to 0.528 ns over the crops; 276 processes
+      control step-rs-0-vs-1-sym-plantdep [seen]: 137.39 / 74.76 (plain fails), against A/A 96.72 / 52.64 (fails); largest Z -74.76 at p95
+  step-rs-0-vs-29-sym [N, no difference]: 1.09 / 1.08 (plain passes), against A/A 1.90 / 1.73 (passes); largest Z +1.08 at p100
+      22.40 us per step; resolution (Z 4.5): 0.0194 ns at p50, 0.0194 ns to 0.516 ns over the crops; 276 processes
+      control step-rs-0-vs-29-sym-plantdep [seen]: 141.70 / 74.67 (plain fails), against A/A 99.61 / 53.23 (fails); largest Z -74.67 at p95
+  step-rs-1-vs-29-sym [N, no difference]: 2.37 / 2.64 (plain passes), against A/A 1.14 / 1.47 (passes); largest Z +2.64 at p100
+      22.41 us per step; resolution (Z 4.5): 0.0204 ns at p50, 0.0204 ns to 0.518 ns over the crops; 276 processes
+      control step-rs-1-vs-29-sym-plantdep [seen]: 153.04 / 74.71 (plain fails), against A/A 109.22 / 52.88 (fails); largest Z -74.71 at p95
+  step-rs-29-vs-random-sym [N, no difference]: 1.75 / 1.84 (plain passes), against A/A 1.69 / 1.94 (passes); largest Z -1.84 at p99.9
+      22.41 us per step; resolution (Z 4.5): 0.0199 ns at p50, 0.0199 ns to 0.521 ns over the crops; 276 processes
+      control step-rs-29-vs-random-sym-plantdep [seen]: 144.66 / 74.76 (plain fails), against A/A 102.36 / 51.86 (fails); largest Z -74.76 at p95
+  step-support1-fixed-vs-random-seed [P]: 1.48 / 1.70 (plain passes), against A/A 1.11 / 1.87 (passes); largest Z +1.70 at p100
+      41.71 us per operation; resolution (Z 4.5): 0.15 ns at p50, 0.136 ns to 0.982 ns over the crops; 276 processes
+  step-support2-fixed-vs-random-seed [P]: 2.14 / 2.02 (plain passes), against A/A 0.71 / 0.98 (passes); largest Z +2.02 at p99.9
+      6.81e+03 ns per operation; resolution (Z 4.5): 0.00656 ns at p50, 0.00656 ns to 0.187 ns over the crops; 276 processes
+== 4. the slot-0 questions (expanded key, kem-plan.md addendum 15)
+  decaps-fixed-vs-fixed2-ct [shows]: 2.92 / 7.64 (plain fails), against A/A 1.75 / 4.72 (fails); largest Z +7.64 at p99
+  decaps-fixed2-vs-fixed3-ct [none]: 1.89 / 2.91 (plain passes), against A/A 0.92 / 2.27 (passes); largest Z -2.91 at p99
+  decaps-fixed-vs-fixed2-ct-samepage [none]: 0.47 / 1.58 (plain passes), against A/A 0.88 / 1.00 (passes); largest Z +1.58 at p100
+  decaps-fixed-vs-random-ct-drawn [none]: 1.02 / 1.62 (plain passes), against A/A 0.67 / 0.72 (passes); largest Z +1.62 at p80
+  E: entry 0 slower in this session; conditions met: PL (placement in the page, slot 0)
+  reading (first in the addendum's order): PL (placement in the page, slot 0)
+-- the -drawn rows by the slot drawn (mean per-process d, fixed minus random, ns +- se)
+  sad-hqc (expanded key) decaps-fixed-vs-random-ct-drawn: slots drawn {0: 45, 1: 37, 2: 37, 3: 35, 4: 29, 5: 30, 6: 32, 7: 31}
+      p100: slot 0 +62.0 +- 19.6 (n 45), others -18.5 +- 9.3 (n 231)
+      p99.9: slot 0 +47.1 +- 12.0 (n 45), others -1.9 +- 6.1 (n 231)
+      p99: slot 0 +42.3 +- 12.1 (n 45), others -1.0 +- 5.8 (n 231)
+      p95: slot 0 +48.2 +- 11.9 (n 45), others -0.5 +- 5.8 (n 231)
+      p90: slot 0 +46.4 +- 11.6 (n 45), others -0.4 +- 5.5 (n 231)
+      p80: slot 0 +39.1 +- 11.6 (n 45), others +0.9 +- 5.1 (n 231)
+      p70: slot 0 +30.6 +- 13.9 (n 45), others +2.5 +- 5.4 (n 231)
+      p60: slot 0 +16.1 +- 12.4 (n 45), others +1.5 +- 5.5 (n 231)
+      p50: slot 0 +18.3 +- 10.7 (n 45), others +4.5 +- 5.4 (n 231)
+  sad-hqc decaps-fixed-vs-random-ct-drawn: slots drawn {0: 45, 1: 37, 2: 37, 3: 35, 4: 29, 5: 30, 6: 32, 7: 31}
+      p100: slot 0 +88.1 +- 53.2 (n 45), others +23.6 +- 30.3 (n 231)
+      p99.9: slot 0 +44.7 +- 43.8 (n 45), others -1.4 +- 20.1 (n 231)
+      p99: slot 0 +63.0 +- 42.0 (n 45), others -2.6 +- 20.0 (n 231)
+      p95: slot 0 +61.5 +- 46.1 (n 45), others +6.3 +- 18.7 (n 231)
+      p90: slot 0 +31.7 +- 40.1 (n 45), others -4.5 +- 20.6 (n 231)
+      p80: slot 0 +13.4 +- 39.9 (n 45), others -1.5 +- 20.2 (n 231)
+      p70: slot 0 -50.1 +- 56.6 (n 45), others -17.7 +- 19.3 (n 231)
+      p60: slot 0 -57.9 +- 63.6 (n 45), others -22.9 +- 18.8 (n 231)
+      p50: slot 0 -48.7 +- 49.3 (n 45), others -14.3 +- 19.7 (n 231)
+  sad-hqc (expanded key) decaps-fixed-vs-random-key-drawn: slots drawn {0: 6, 1: 8, 2: 11, 3: 9, 4: 12, 5: 4, 6: 5, 7: 5, 8: 6, 9: 9, 10: 11, 11: 7, 12: 11, 13: 12, 14: 17, 15: 11, 16: 4, 17: 8, 18: 8, 19: 9, 20: 8, 21: 9, 22: 7, 23: 8, 24: 9, 25: 10, 26: 7, 27: 7, 28: 11, 29: 12, 30: 9, 31: 6}
+      p100: slot 0 -205.9 +- 150.9 (n 6), others -51.2 +- 27.4 (n 270)
+      p99.9: slot 0 -72.8 +- 55.1 (n 6), others -35.3 +- 14.8 (n 270)
+      p99: slot 0 -84.3 +- 52.6 (n 6), others -31.5 +- 14.5 (n 270)
+      p95: slot 0 -89.2 +- 38.6 (n 6), others -26.4 +- 13.9 (n 270)
+      p90: slot 0 -90.8 +- 55.8 (n 6), others -22.3 +- 13.8 (n 270)
+      p80: slot 0 -90.9 +- 58.4 (n 6), others -12.7 +- 13.3 (n 270)
+      p70: slot 0 -87.5 +- 70.6 (n 6), others -8.8 +- 12.7 (n 270)
+      p60: slot 0 -83.4 +- 71.5 (n 6), others -11.2 +- 13.0 (n 270)
+      p50: slot 0 -72.4 +- 95.7 (n 6), others -3.8 +- 15.1 (n 270)
+  sad-hqc decaps-fixed-vs-random-key-drawn: slots drawn {0: 6, 1: 8, 2: 11, 3: 9, 4: 12, 5: 4, 6: 5, 7: 5, 8: 6, 9: 9, 10: 11, 11: 7, 12: 11, 13: 12, 14: 17, 15: 11, 16: 4, 17: 8, 18: 8, 19: 9, 20: 8, 21: 9, 22: 7, 23: 8, 24: 9, 25: 10, 26: 7, 27: 7, 28: 11, 29: 12, 30: 9, 31: 6}
+      p100: slot 0 +178.5 +- 253.4 (n 6), others -87.5 +- 55.4 (n 270)
+      p99.9: slot 0 +302.3 +- 207.9 (n 6), others -43.0 +- 20.2 (n 270)
+      p99: slot 0 +324.0 +- 194.7 (n 6), others -40.6 +- 18.7 (n 270)
+      p95: slot 0 +177.1 +- 86.1 (n 6), others -40.1 +- 18.6 (n 270)
+      p90: slot 0 +63.1 +- 61.9 (n 6), others -31.5 +- 17.8 (n 270)
+      p80: slot 0 -3.5 +- 70.2 (n 6), others -38.4 +- 18.7 (n 270)
+      p70: slot 0 -85.3 +- 68.8 (n 6), others -44.4 +- 18.7 (n 267)
+      p60: slot 0 -137.4 +- 113.4 (n 6), others -55.9 +- 20.7 (n 265)
+      p50: slot 0 -92.7 +- 80.8 (n 6), others -79.0 +- 21.7 (n 264)
+  sad-hqc encaps-fixed-vs-random-key-drawn: slots drawn {0: 11, 1: 7, 2: 9, 3: 9, 4: 7, 5: 8, 6: 7, 7: 10, 8: 6, 9: 10, 10: 12, 11: 6, 12: 10, 13: 13, 14: 6, 15: 9, 16: 5, 17: 5, 18: 4, 19: 6, 20: 11, 21: 15, 22: 7, 23: 14, 24: 9, 25: 8, 26: 7, 27: 10, 28: 8, 29: 9, 30: 10, 31: 8}
+      p100: slot 0 +20.0 +- 54.8 (n 11), others +1.9 +- 15.7 (n 265)
+      p99.9: slot 0 -63.7 +- 34.7 (n 11), others -14.6 +- 11.6 (n 265)
+      p99: slot 0 -69.8 +- 29.4 (n 11), others -14.7 +- 11.4 (n 265)
+      p95: slot 0 -96.8 +- 25.7 (n 11), others -16.9 +- 11.1 (n 265)
+      p90: slot 0 -90.0 +- 32.7 (n 11), others -14.1 +- 10.5 (n 265)
+      p80: slot 0 -34.4 +- 31.0 (n 11), others +0.8 +- 10.5 (n 265)
+      p70: slot 0 -65.5 +- 27.3 (n 11), others +1.3 +- 10.7 (n 265)
+      p60: slot 0 -74.6 +- 36.1 (n 11), others -5.3 +- 11.5 (n 265)
+      p50: slot 0 -32.2 +- 43.6 (n 11), others +0.9 +- 12.0 (n 265)
+-- placement (offset within the page): patterns across processes
+  decaps-fixed-vs-fixed2-ct: 1 pattern(s)
+      276 processes: key 0's entries [3616, 1824, 32, 2336, 544, 2848, 1056, 3360]; samepage copies []; a fresh copy 2912
+  decaps-fixed2-vs-fixed3-ct: 2 pattern(s)
+      252 processes: key 0's entries [3536, 1744, 4048, 2256, 464, 1792, 0, 2304]; samepage copies []; a fresh copy 2832
+      24 processes: key 0's entries [3616, 1824, 32, 2336, 544, 2848, 1056, 3360]; samepage copies []; a fresh copy 2912
+  decaps-fixed-vs-fixed2-ct-samepage: 1 pattern(s)
+      276 processes: key 0's entries [3536, 1744, 4048, 2256, 464, 1792, 0, 2304]; samepage copies [0, 0]; a fresh copy 3024
+  decaps-fixed-vs-random-ct-drawn: 1 pattern(s)
+      276 processes: key 0's entries [3536, 1744, 4048, 2256, 464, 1792, 0, 2304]; samepage copies []; a fresh copy 2832
+== 5. reruns owed (rerun rule of addendum 15)
+  KEM_RERUN="sad-hqc:30000:step-mul-zero-vs-random-sym sad-hqc:30000:step-mul-clustered-vs-spread-sym"

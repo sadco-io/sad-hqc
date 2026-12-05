@@ -1,0 +1,25 @@
+# The two kem-validate binaries, rebuilt from the two archives in the same image (byte-identical
+# to the node's: A = node-7's archive, sha256 7e459afe...; B = node-8 D's, sha256 49b0bf90...),
+# disassembled with objdump; tools/asm-func-compare.py (addresses normalised in the text).
+<sad_hqc::poly::MulWork>::new: A 0x144280 (mod 64 = 0), B 0x150740 (mod 64 = 0), 41 / 41 instructions, text identical
+core::ptr::drop_glue::<sad_hqc::poly::MulWork>: A 0x138e90 (mod 64 = 16), B 0x145350 (mod 64 = 16), 28 / 28 instructions, text identical
+sad_hqc::poly::karatsuba (.llvm.12073333082781018481): A 0x1443e0 (mod 64 = 32), B 0x1508a0 (mod 64 = 32), 1238 / 1238 instructions, text identical
+sad_hqc::poly::mul: A 0x144310 (mod 64 = 16), B 0x1507d0 (mod 64 = 16), 51 / 51 instructions, text identical
+sad_hqc::sample::vector_from_support::<132>: A 0x13c2c0 (mod 64 = 0), B 0x148780 (mod 64 = 0), 846 / 846 instructions, text identical
+sad_hqc::sample::vector_from_support::<150>: A 0x13d870 (mod 64 = 48), B 0x149d30 (mod 64 = 48), 851 / 851 instructions, text identical
+sad_validate_kit::timing::dudect::<(alloc::boxed::Box<[u32; 150]>, alloc::boxed::Box<[u64;: only in B
+sad_validate_kit::timing::dudect::<(alloc::boxed::Box<[u32; 150]>, alloc::boxed::Box<[u64;: only in B
+sad_validate_kit::timing::dudect::<(alloc::boxed::Box<[u32; 150]>, alloc::boxed::Box<[u64;: only in B
+sad_validate_kit::timing::dudect::<(alloc::boxed::Box<[u32; 150]>, alloc::boxed::Box<[u64;: only in B
+sad_validate_kit::timing::dudect::<(alloc::boxed::Box<[u32; 150]>, alloc::boxed::Box<[u64;: A 0xdc2e0 (mod 64 = 32), B 0xd26e0 (mod 64 = 32), 800 / 795 instructions, text DIFFERENT
+sad_validate_kit::timing::dudect::<(alloc::boxed::Box<[u32; 150]>, alloc::boxed::Box<[u64;: A 0xe0250 (mod 64 = 16), B 0xd8da0 (mod 64 = 32), 190 / 190 instructions, text identical
+sad_validate_kit::timing::dudect::<(alloc::boxed::Box<[u64; 900]>, [u8; 90]), sad_kem_vali: A 0xdd1e0 (mod 64 = 32), B 0xd35b0 (mod 64 = 48), 800 / 795 instructions, text DIFFERENT
+sad_validate_kit::timing::dudect::<(alloc::boxed::Box<[u64; 900]>, [u8; 90]), sad_kem_vali: A 0xe0560 (mod 64 = 32), B 0xd90b0 (mod 64 = 48), 160 / 160 instructions, text identical
+sad_validate_kit::timing::dudect::<(alloc::boxed::Box<[u64; 901]>, alloc::boxed::Box<[u64;: only in B
+sad_validate_kit::timing::dudect::<(alloc::boxed::Box<[u64; 901]>, alloc::boxed::Box<[u64;: only in B
+sad_validate_kit::timing::dudect::<(alloc::boxed::Box<[u64; 901]>, alloc::boxed::Box<[u64;: only in B
+sad_validate_kit::timing::dudect::<(alloc::boxed::Box<[u64; 901]>, alloc::boxed::Box<[u64;: only in B
+sad_validate_kit::timing::dudect::<(alloc::boxed::Box<[u64; 901]>, alloc::boxed::Box<[u64;: A 0xde0e0 (mod 64 = 32), B 0xd6220 (mod 64 = 32), 800 / 795 instructions, text DIFFERENT
+sad_validate_kit::timing::dudect::<(alloc::boxed::Box<[u64; 901]>, alloc::boxed::Box<[u64;: A 0xe07c0 (mod 64 = 0), B 0xd9af0 (mod 64 = 48), 220 / 220 instructions, text identical
+sad_validate_kit::timing::dudect::<([u8; 32], [u32; 150]), sad_kem_validate::timing::step_: A 0xd97e0 (mod 64 = 32), B 0xcde70 (mod 64 = 48), 730 / 731 instructions, text DIFFERENT
+sad_validate_kit::timing::dudect::<([u8; 32], [u32; 150]), sad_kem_validate::timing::step_: A 0xdfa80 (mod 64 = 0), B 0xd7850 (mod 64 = 16), 149 / 149 instructions, text identical

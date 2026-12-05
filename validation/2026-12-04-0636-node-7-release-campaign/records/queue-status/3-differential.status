@@ -1,0 +1,9 @@
+group=differential
+command=run-remote.sh differential crosscheck
+exit=0
+start=2026-12-04T06:38:26Z
+end=2026-12-04T07:20:19Z
+seconds=2513
+units=79
+units_failed=0
+units_failed_names=

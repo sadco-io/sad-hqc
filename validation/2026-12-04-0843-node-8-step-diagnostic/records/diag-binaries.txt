@@ -1,0 +1,8 @@
+== 2026-12-04T08:43:26Z hqc-diag-queue: runs diag replicate
+diag: archive c7c28f67f8b4a3c2b7f9e09b72cee3a60aea28d1d6489a88a0a9c092fb5f2bc1
+diag: kem-validate 49b0bf904da2092aeb3b0a61a6778165bcae2759518a4f23acf62718034e8b73
+diag: summary 36834049462876776aa077ebb73c94f610d21471289bade24147127a8f99ece7  results-hqc-x86-summary.tar.gz
+replicate: archive 801cbc116c5cde832dcc15eeefa055928cefbd3d0cf55b53073b552a0a18c0cb
+replicate: kem-validate 7e459afe6f5cb5c8b884da96266df151a181a1c1583739ed5777f1b7d1f4de93
+replicate: summary c5363677632e361c6f0296721d12da148ef42bbb6fab1fa55bf1a59a167b8fa0  results-hqc-x86-summary.tar.gz
+== 2026-12-04T09:18:07Z hqc-diag-queue done

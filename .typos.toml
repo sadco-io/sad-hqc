@@ -1,0 +1,20 @@
+[default]
+# GitHub Security Advisory IDs (e.g. GHSA-xxxx-xxxx-xxxx) are random identifiers.
+# SHA-256 digests and commit ids, whole or shortened, are hexadecimal, not prose.
+extend-ignore-re = ["GHSA(-[23456789cfghjmpqrvwx]{4}){3}", "\\b[0-9a-f]{7,64}\\b"]
+
+[default.extend-words]
+# Toom-Cook multiplication.
+Toom = "Toom"
+# The AArch64 instruction `ands`.
+ands = "ands"
+
+[files]
+# Not prose: the assembly lists (disassembled instructions and their hashes), the known-answer
+# digests, and each run's records, kept byte for byte as the runs wrote them.
+extend-exclude = [
+    "vectors/",
+    "tools/asm-allow.txt",
+    "tools/asm-reasons.txt",
+    "validation/*/records/",
+]

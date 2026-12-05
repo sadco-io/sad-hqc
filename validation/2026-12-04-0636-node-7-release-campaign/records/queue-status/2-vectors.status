@@ -1,0 +1,9 @@
+group=vectors
+command=run-remote.sh vectors
+exit=0
+start=2026-12-04T06:38:20Z
+end=2026-12-04T06:38:26Z
+seconds=6
+units=1
+units_failed=0
+units_failed_names=

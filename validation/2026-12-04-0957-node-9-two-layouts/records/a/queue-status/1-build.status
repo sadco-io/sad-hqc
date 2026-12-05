@@ -1,0 +1,9 @@
+group=build
+command=run-remote.sh info build crate
+exit=0
+start=2026-12-04T09:57:20Z
+end=2026-12-04T09:59:13Z
+seconds=113
+units=2
+units_failed=0
+units_failed_names=

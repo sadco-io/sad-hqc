@@ -1,0 +1,8 @@
+x86_64-linux o3: branch 212, indexed 578, mul 105, select 34, vartime 39
+x86_64-linux o2: branch 246, indexed 711, mul 105, select 52, vartime 72
+x86_64-linux o1: branch 327, indexed 510, mul 105, select 139, vartime 52
+x86_64-linux os: branch 251, indexed 188, mul 105, select 44, vartime 53
+x86_64-linux oz: branch 170, indexed 138, mul 118, select 40, vartime 55
+x86_64-linux dev: branch 346, indexed 599, mul 105, select 94, vartime 39
+4202 items; 0 problems
+PASS

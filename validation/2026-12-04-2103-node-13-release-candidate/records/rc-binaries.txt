@@ -1,0 +1,10 @@
+== 2026-12-04T21:03:52Z hqc-rc-queue
+kem-x86-rc.tar.gz: 5ed087bd0fcb204a831c7d8ecba7e4b12aa4301c8ba5ff4ce320a8ea32e92983
+disk at the start: 10.2 GB free
+== 2026-12-04T22:58:32Z end: exit 0
+kem-validate 386f9dd92bcd06fd2e7912cfc8190a29f28aed871dabd56c0ce4e2ae611be8a9
+package 3f56b4ca3e4ca26172e98e83ada0004a42c2c6f5072bb73e002c3d5508f9925d  sad-hqc-0.0.1.crate
+summary 0dc250140275651877b6a98c330adb9ae575a07dfba27cdfdf15763abc68adae  results-hqc-x86-summary.tar.gz
+disk before the full tarball: 9.0 GB free; results 286 MB, builds 0.8 GB
+full 1e92d11397b70217699a759a6de656413f4c06e050ce2463ad3ef5d0593a43b8  results-hqc-x86-full.tar.gz
+== 2026-12-04T22:58:35Z hqc-rc-queue done

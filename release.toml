@@ -1,0 +1,8 @@
+# cargo-release configuration, for the crate's own repository.
+pre-release-commit-message = "chore({{crate_name}}): release {{version}}"
+dev-version = false
+# `cargo publish` verifies the package with a dev-profile build, which the opt-level guard
+# refuses unless it is given the setting below. So cargo-release does not publish; after
+# its tag, publish by hand:
+#   cargo publish --config 'profile.dev.package.sad-hqc.opt-level=3'
+publish = false

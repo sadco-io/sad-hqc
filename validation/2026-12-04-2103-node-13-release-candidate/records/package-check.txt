@@ -1,0 +1,61 @@
+== checks.txt
+release: exit 0
+release-internals: exit 0
+release-stack: exit 0
+dev3: exit 0
+dev3-stack: exit 0
+guard: refused as expected
+asm-self-test: exit 0
+asm-check x86_64-linux all: exit 0
+== files.txt
+sad-hqc-0.0.1/.cargo_vcs_info.json
+sad-hqc-0.0.1/Cargo.lock
+sad-hqc-0.0.1/Cargo.toml
+sad-hqc-0.0.1/Cargo.toml.orig
+sad-hqc-0.0.1/LICENSE-APACHE
+sad-hqc-0.0.1/LICENSE-MIT
+sad-hqc-0.0.1/README.md
+sad-hqc-0.0.1/build.rs
+sad-hqc-0.0.1/examples/asm_probe.rs
+sad-hqc-0.0.1/examples/bench.rs
+sad-hqc-0.0.1/src/ct.rs
+sad-hqc-0.0.1/src/gf.rs
+sad-hqc-0.0.1/src/hash.rs
+sad-hqc-0.0.1/src/lib.rs
+sad-hqc-0.0.1/src/params.rs
+sad-hqc-0.0.1/src/pke.rs
+sad-hqc-0.0.1/src/poly.rs
+sad-hqc-0.0.1/src/rm.rs
+sad-hqc-0.0.1/src/rs.rs
+sad-hqc-0.0.1/src/sample.rs
+sad-hqc-0.0.1/src/tests/drbg.rs
+sad-hqc-0.0.1/src/tests/mod.rs
+sad-hqc-0.0.1/src/tests/vectors.rs
+sad-hqc-0.0.1/tests/api.rs
+sad-hqc-0.0.1/tests/opt_level_guard.rs
+sad-hqc-0.0.1/tests/stack_residue.rs
+sad-hqc-0.0.1/tools/asm-allow.txt
+sad-hqc-0.0.1/tools/asm-check.py
+sad-hqc-0.0.1/tools/asm-reasons.txt
+sad-hqc-0.0.1/tools/asm-review.py
+sad-hqc-0.0.1/tools/extract-digests.py
+sad-hqc-0.0.1/vectors/LICENSE
+sad-hqc-0.0.1/vectors/PQCkemKAT_32.rsp.digests
+sad-hqc-0.0.1/vectors/intermediates_values.digests
+== guard.txt (last lines)
+...   |
+188 | |      refused, and leave secrets on the stack. See sad-hqc's README, \"Warnings\"."
+189 | | );
+    | |_^
+
+error: could not compile `sad-hqc` (lib) due to 1 previous error
+== asm-check.txt (last lines)
+x86_64-linux o3: branch 226, indexed 587, mul 105, select 34, stop 12, vartime 39; functions reached 62
+x86_64-linux o2: branch 261, indexed 722, mul 105, select 52, stop 12, vartime 72; functions reached 62
+x86_64-linux o1: branch 379, indexed 513, mul 106, select 146, stop 15, vartime 53; functions reached 72
+x86_64-linux os: branch 343, indexed 195, mul 112, select 55, stop 15, vartime 54; functions reached 108
+x86_64-linux oz: branch 259, indexed 146, mul 127, select 54, stop 16, vartime 59; functions reached 183
+x86_64-linux dev: branch 360, indexed 608, mul 105, select 95, stop 17, vartime 39; functions reached 65
+5553 items; 0 problems
+not entered (stops): allocator 26, library 12, panic 43, unwind 6
+PASS

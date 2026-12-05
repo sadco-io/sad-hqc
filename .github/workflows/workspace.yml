@@ -1,0 +1,69 @@
+# Lints, formatting, documentation, spelling and citations, for the crate's own repository
+# (see the header of ci.yml). `fmt`, `clippy` and ci.yml's `test (stable)` are the required
+# status checks. Unlike some repositories, no path is ignored here: a required check that
+# does not run would leave a pull request waiting.
+name: Workspace
+
+on:
+  pull_request:
+  push:
+    branches: main
+
+env:
+  RUSTFLAGS: "-Dwarnings"
+  RUSTDOCFLAGS: "-Dwarnings"
+
+# Cancels CI jobs when new commits are pushed to a PR branch
+concurrency:
+  group: ${{ github.workflow }}-${{ github.head_ref || github.run_id }}
+  cancel-in-progress: true
+
+jobs:
+  clippy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: RustCrypto/actions/cargo-cache@master
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: 1.100.0
+          components: clippy
+      - run: cargo clippy --all-targets -- -D warnings
+      - run: cargo clippy --all-targets --features unstable-internals -- -D warnings
+
+  fmt:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: stable
+          components: rustfmt
+      - run: cargo fmt --all -- --check
+
+  doc:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: RustCrypto/actions/cargo-cache@master
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: stable
+      - run: cargo doc --no-deps
+      # As docs.rs builds it.
+      - run: DOCS_RS=1 cargo doc --no-deps
+
+  typos:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: crate-ci/typos@v1.51.1
+
+  citations:
+    # Every section citation, path into the tree and link resolves (docs/README.md,
+    # "Citations").
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: python3 -I tools/check-citations.py --self-test
+      - run: python3 -I tools/check-citations.py

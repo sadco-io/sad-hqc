@@ -1,0 +1,30 @@
+SAD_HQC_KAT_FILE=crates/sad-kem-validate/vectors/hqc-v5.1.0/hqc-5/PQCkemKAT_32.rsp
+e5066df4ec3dbe012d60a4a66ce5e0c2f1996d11af8a8eb66333f15b51095edb  crates/sad-kem-validate/vectors/hqc-v5.1.0/hqc-5/PQCkemKAT_32.rsp
+running 34 tests
+test result: ok. 34 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.38s
+running 1 test
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.84s
+running 1 test
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+running 34 tests
+test result: ok. 34 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.39s
+running 2 tests
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.85s
+running 1 test
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+running 1 test
+full known-answer file: crates/sad-kem-validate/vectors/hqc-v5.1.0/hqc-5/PQCkemKAT_32.rsp
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 33 filtered out; finished in 0.90s
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+running 2 tests
+test reed_solomon::what_reed_solomon_decoding_leaves_below_its_caller ... rs_decode: 1096 B rewritten; syndromes 1/58, padded syndromes 1/58
+test what_the_operations_leave_below_their_caller ... generate_key_pair, result moved: 8327 B rewritten; seed_KEM 1/32 seed_PKE 1/32 sigma 1/32 seed_PKE.dk 2/32
+generate_key_pair, in place: 8311 B rewritten; seed_KEM 1/32 seed_PKE 1/32 sigma 1/32 seed_PKE.dk 1/32
+encapsulate, result moved: 8878 B rewritten; m 1/32 K 1/32 theta 1/32
+encapsulate, in place: 8863 B rewritten; m 1/32 K 1/32 theta 1/32
+decapsulate, result moved: 8310 B rewritten; seed_KEM 1/32 seed_PKE 1/32 sigma 1/32 seed_PKE.dk 1/32 m 1/32 K 1/32 theta 1/32 K-bar 1/32
+decapsulate, in place: 8287 B rewritten; seed_KEM 1/32 seed_PKE 1/32 sigma 1/32 seed_PKE.dk 1/32 m 1/32 K 1/32 theta 1/32 K-bar 1/32
+expanded key's decapsulate, in place: 8271 B rewritten; seed_KEM 1/32 seed_PKE 1/32 sigma 1/32 seed_PKE.dk 1/32 m 1/32 K 1/32 theta 1/32 K-bar 1/32
+decapsulate of a rejected ciphertext, in place: 8287 B rewritten; seed_KEM 1/32 seed_PKE 1/32 sigma 1/32 seed_PKE.dk 1/32 K-bar 1/32
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.90s
