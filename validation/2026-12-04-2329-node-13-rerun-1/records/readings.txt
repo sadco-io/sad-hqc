@@ -1,0 +1,63 @@
+# python3 -I crates/sad-kem-validate/tools/rc-readings.py <rerun-1> (addendum 15, as written; the set hqc51rerun recognised)
+(set hqc51rerun: the rerun of addendum 15's rule)
+== 1. validity
+controls: as required
+A/A runs: all pass the plan's rule
+== 2. whole operations (P passes; H plain rule only; F flags; V void)
+-- sad-hqc (32-byte key)
+  decaps-fixed-vs-random-key-drawn: absent
+  decaps-valid-vs-altered: absent
+  decaps-valid-vs-random-ct: absent
+  decaps-fixed-vs-random-ct-drawn: absent
+  encaps-fixed-vs-random-key-drawn: absent
+  encaps-fixed-vs-random-coins: absent
+  keygen-fixed-vs-random-seed: absent
+  decaps-errors-0-vs-29: absent
+  decaps-errors-0-vs-1: absent
+  decaps-errors-0-vs-90: absent
+  decaps-rmnoise-0-vs-159: absent
+  keygen-with-fixed-vs-random-seed: absent
+  encaps-with-fixed-vs-random-coins: absent
+-- sad-hqc (expanded key)
+  decaps-fixed-vs-random-key-drawn: absent
+  decaps-valid-vs-altered: absent
+  decaps-valid-vs-random-ct: absent
+  decaps-errors-0-vs-29: absent
+  decaps-errors-0-vs-1: absent
+  decaps-errors-0-vs-90: absent
+  decaps-rmnoise-0-vs-159: absent
+  decaps-fixed-vs-random-ct-drawn: absent
+== 3. steps (symmetric form; the control against the -sym A/A run, random class slower)
+  step-vfs-clustered-vs-spread-sym: absent
+  step-mul-zero-vs-random-sym [N, no difference]: 1.95 / 2.67 (plain passes), against A/A 1.83 / 2.67 (passes); largest Z -2.67 at p99
+      1024.49 us per step; resolution (Z 4.5): 5.45 ns at p50, 5.45 ns to 19.7 ns over the crops; 276 processes
+      control step-mul-zero-vs-random-sym-plantdep52 [seen]: 23.85 / 31.01 (plain fails), against A/A 17.79 / 22.79 (fails); largest Z -31.01 at p99.9
+  step-mul-clustered-vs-spread-sym [N, no difference]: 0.72 / 1.35 (plain passes), against A/A 0.83 / 1.68 (passes); largest Z +1.35 at p80
+      1027.92 us per step; resolution (Z 4.5): 5.87 ns at p50, 5.87 ns to 11.3 ns over the crops; 276 processes
+      control step-mul-clustered-vs-spread-sym-plantdep52 [seen]: 24.18 / 32.57 (plain fails), against A/A 14.45 / 23.14 (fails); largest Z -32.57 at p95
+  step-rm-exact-vs-boundary-sym: absent
+  step-rs-0-vs-1-sym: absent
+  step-rs-0-vs-29-sym: absent
+  step-rs-1-vs-29-sym: absent
+  step-rs-29-vs-random-sym: absent
+  step-support1-fixed-vs-random-seed: absent
+  step-support2-fixed-vs-random-seed: absent
+== 4. the slot-0 questions (expanded key, kem-plan.md addendum 15)
+  decaps-fixed-vs-fixed2-ct: absent
+  decaps-fixed2-vs-fixed3-ct: absent
+  decaps-fixed-vs-fixed2-ct-samepage: absent
+  decaps-fixed-vs-random-ct-drawn: absent
+  reading: none (the slot-0 rows are not in this run)
+-- the -drawn rows by the slot drawn (mean per-process d, fixed minus random, ns +- se)
+  sad-hqc (expanded key) decaps-fixed-vs-random-ct-drawn: no slots or records
+  sad-hqc decaps-fixed-vs-random-ct-drawn: no slots or records
+  sad-hqc (expanded key) decaps-fixed-vs-random-key-drawn: no slots or records
+  sad-hqc decaps-fixed-vs-random-key-drawn: no slots or records
+  sad-hqc encaps-fixed-vs-random-key-drawn: no slots or records
+-- placement (offset within the page): patterns across processes
+  decaps-fixed-vs-fixed2-ct: 0 pattern(s)
+  decaps-fixed2-vs-fixed3-ct: 0 pattern(s)
+  decaps-fixed-vs-fixed2-ct-samepage: 0 pattern(s)
+  decaps-fixed-vs-random-ct-drawn: 0 pattern(s)
+== 5. reruns owed (rerun rule of addendum 15)
+  none

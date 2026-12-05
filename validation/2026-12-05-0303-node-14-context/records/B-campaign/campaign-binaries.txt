@@ -1,0 +1,5 @@
+exit 0
+kem-validate 386f9dd92bcd06fd2e7912cfc8190a29f28aed871dabd56c0ce4e2ae611be8a9
+package 3f56b4ca3e4ca26172e98e83ada0004a42c2c6f5072bb73e002c3d5508f9925d  sad-hqc-0.0.1.crate
+summary ad23627e765e79b195eb9a1c52dd8ead6f4389e337e8f41711c32e15e9730644  results-hqc-x86-summary.tar.gz
+full 0c6db42530f879857d6d26c10d98ae1adb5a9ae417800243a23f97e85b676511  results-hqc-x86-full.tar.gz

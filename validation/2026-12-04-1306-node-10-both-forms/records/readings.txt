@@ -1,0 +1,50 @@
+# python3 -I crates/sad-kem-validate/tools/both-readings.py <node-10>/merged-timing/timing-merge.jsonl <node-10>/timing
+controls: as required
+== step-mul-zero-vs-random
+  base: 2.21 / 1.97, against A/A 1.99 / 1.97 does not flag
+  -samecontent (no A/A twin): 1.17 / 0.69 does not flag
+  -sym: 1.93 / 3.85, against A/A 1.48 / 3.56 does not flag
+  -sym-plantdep, against the -sym A/A run: 3.58 / 4.13, against A/A 2.03 / 3.28 does not flag
+  -sym A/A run: 1.50 / 1.19 passes
+  plant: largest Z -4.13 at p70 (random class slower); against the -sym A/A run by crop: -0.37 -0.98 -0.47 -1.29 -1.40 -2.78 -3.28 -2.83 -2.13
+  reading: V: void, the control was not detected by both rules (no reading)
+  base Z by round (largest |Z| crop): 1: +1.73, 2: +2.16, 3: -1.09
+  -sym Z by round (largest |Z| crop): 1: +1.99, 2: +2.71, 3: +3.10
+  plant Z by round (largest |Z| crop): 1: -2.84, 2: -2.55, 3: -3.26
+== step-mul-clustered-vs-spread
+  base: 1.06 / 1.63, against A/A 0.83 / 1.37 does not flag
+  -samecontent (no A/A twin): 1.42 / 0.98 does not flag
+  -sym: 0.91 / 3.04, against A/A 0.94 / 2.38 does not flag
+  -sym-plantdep, against the -sym A/A run: 0.80 / 3.39, against A/A 1.50 / 2.46 does not flag
+  -sym A/A run: 1.89 / 1.08 passes
+  plant: largest Z -3.39 at p99.9 (random class slower); against the -sym A/A run by crop: -1.86 -2.16 -2.29 -1.88 -1.88 -1.57 -2.46 -2.22 -1.50
+  reading: V: void, the control was not detected by both rules (no reading)
+  base Z by round (largest |Z| crop): 1: -1.25, 2: +1.35, 3: +1.33
+  -sym Z by round (largest |Z| crop): 1: -0.76, 2: +2.68, 3: +3.12
+  plant Z by round (largest |Z| crop): 1: -2.45, 2: -2.36, 3: -1.70
+== step-rm-exact-vs-boundary
+  base: 1.08 / 2.86, against A/A 1.28 / 2.27 does not flag
+  -samecontent (no A/A twin): absent
+  -sym: 0.98 / 0.81, against A/A 1.40 / 1.82 does not flag
+  -sym-plantdep, against the -sym A/A run: 9.44 / 34.45, against A/A 5.89 / 23.08 FLAGS
+  -sym A/A run: 1.78 / 2.18 passes
+  plant: largest Z -34.45 at p80 (random class slower); against the -sym A/A run by crop: -3.35 -3.37 -3.21 -1.63 -2.59 -23.08 -19.58 -16.41 -14.14
+  reading: Q: quiet session (neither form flags, valid)
+  base Z by round (largest |Z| crop): 1: +1.95, 2: +1.39, 3: +2.09
+  -sym Z by round (largest |Z| crop): 1: +1.65, 2: -1.94, 3: +1.64
+  plant Z by round (largest |Z| crop): 1: -19.04, 2: -19.37, 3: -21.26
+== step-vfs-clustered-vs-spread
+  base: 0.93 / 1.20, against A/A 0.69 / 0.74 does not flag
+  -samecontent (no A/A twin): 1.17 / 2.54 does not flag
+  -sym: 0.87 / 2.26, against A/A 1.43 / 2.34 does not flag
+  -sym-plantdep, against the -sym A/A run: 5.77 / 12.84, against A/A 4.48 / 9.43 FLAGS
+  -sym A/A run: 1.26 / 1.53 passes
+  plant: largest Z -12.84 at p80 (random class slower); against the -sym A/A run by crop: -0.87 -0.65 -0.79 -0.90 -9.43 -9.16 -6.52 -6.82 -5.84
+  reading: Q: quiet session (neither form flags, valid)
+  base Z by round (largest |Z| crop): 1: +2.64, 2: -0.82, 3: +0.85
+  -sym Z by round (largest |Z| crop): 1: +2.79, 2: +1.42, 3: +1.09
+  plant Z by round (largest |Z| crop): 1: -8.32, 2: -5.97, 3: -8.61
+== addendum 8's reruns (set hqc51owed; read as addendum 8)
+  step-rs-29-vs-random: 2.11 / 4.04, against A/A 1.23 / 1.29 does not flag: passes
+  step-rm-exact-vs-boundary: 1.08 / 2.86, against A/A 1.28 / 2.27 does not flag: passes
+  decaps-fixed-vs-random-ct: 2.89 / 4.18, against A/A 2.02 / 4.17 does not flag: passes

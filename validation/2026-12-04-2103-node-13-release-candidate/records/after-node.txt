@@ -1,0 +1,147 @@
+# crates/sad-kem-validate/tools/hqc-after-node.sh results-hqc-x86-summary.tar.gz, with
+# KEM_ARCHIVE=kem-x86-rc.tar.gz (5ed087bd...), run here on AArch64 macOS; paths shortened.
+== hqc-after-node 2026-12-04T23:02:02Z on Darwin arm64
+tarball: <download dir>/results-hqc-x86-summary.tar.gz
+sha256: 0dc250140275651877b6a98c330adb9ae575a07dfba27cdfdf15763abc68adae
+hash: MATCHES <download dir>/results-hqc-x86-summary.tar.gz.sha256
+results: <download dir>/results-hqc-x86-summary-extracted/work/results-hqc-x86
+
+== host and machine
+date: 2026-12-04T21:03:53Z
+archive: 5ed087bd0fcb204a831c7d8ecba7e4b12aa4301c8ba5ff4ce320a8ea32e92983  kem-x86-rc.tar.gz
+content digest (packed): 479d9a880068ab2395d2eb3460c975dfa97c8345cf137ace8bce56fa7c5cc0dd
+image: rust:1.100.0-bookworm sha256:75d26c23c24cc6ea1cdabf0714a6bff8fd7bf3248716043fd7ae86dac7f41b94 amd64
+docker: 29.1.3
+host: Linux 7.0.0-1018-aws x86_64
+cpu: AMD EPYC 9R45 96-Core Processor
+cpus: 96
+governor: performance
+boost at the start: 0
+DOITM: not applicable: AuthenticAMD has no DOITM (an Intel mode)
+settings: CORES=2-93 ROUNDS=3 DIFF_SCALE=full PLATFORM= DOCKER_ARGS= NICE=
+boost before timing: 0
+boost after timing: 0
+boost at the end: 0
+  machine.txt: Vendor ID:                               AuthenticAMD
+  machine.txt: Model name:                              AMD EPYC 9R45 96-Core Processor
+  machine.txt: flags: rdtscp constant_tsc nonstop_tsc
+  machine.txt: boost: 0
+  machine.txt: cargo 1.100.0 (3acc79c0c 2026-11-05)
+  machine.txt: rustc 1.100.0 (0ef1bc386 2026-11-09)
+  machine.txt: GNU objdump (GNU Binutils for Debian) 2.40
+
+== queue status per group (hqc-queue.status)
+  build         exit 0           135 s  units 3 failed 0
+  vectors       exit 0             6 s  units 1 failed 0
+  asm           exit 0            27 s  units 2 failed 0
+  package       exit 0            44 s  units 1 failed 0
+  timing        exit 0          4132 s  units 22356 failed 0
+  merge         exit 0             3 s  units - failed -
+  differential  exit 0          2527 s  units 79 failed 0
+  (the pack group's own status is written after packing: see hqc-queue.log on the node)
+
+== units (logs/units.tsv, last run of each)
+  22442 units, 0 failed
+
+== sad-hqc tests (stage crate; full known-answer file required)
+  15 test binaries: 91 passed, 0 failed; all ok: True
+  full known-answer file: /work/kem-validation/crates/sad-kem-validate/vectors/hqc-v5.1.0/hqc-5/PQCkemKAT_32.rsp
+  sha256 e5066df4ec3dbe012d60a4a66ce5e0c2f1996d11af8a8eb66333f15b51095edb  /work/kem-validation/crates/sad-kem-validate/vectors/hqc-v5.1.0/hqc-5/PQCkemKAT_32.rsp
+
+== vectors (HQC-5 v5.1, the full upstream PQCkemKAT_32.rsp)
+  reference                records 100 checks 1000 failures 0
+  sad-hqc                  records 100 checks 1000 failures 0
+  sad-hqc (expanded key)   records 100 checks 600 failures 0
+  verdict: PASS (3 implementations, 0 failures)
+
+== differential (node sizes, kem-plan.md addendum 5)
+  decfail         units  10 cases     1280000 comparisons            0 mismatches 0 failed units 0
+  decrypt-errors  units  10 cases      456000 comparisons      3552000 mismatches 0 failed units 0  {'k <= 29: decrypted to the message': 360000, 'k >= 30 but decrypted to the message': 24689}
+  flips           units   5 cases      576840 comparisons      1153680 mismatches 0 failed units 0
+  intermediates   units  10 cases      200000 comparisons      4000000 mismatches 0 failed units 0
+  kat-coverage    units   1 cases         100 comparisons          100 mismatches 0 failed units 0
+  malformed       units   1 cases        2700 comparisons         5400 mismatches 0 failed units 0
+  multi           units  10 cases      240000 comparisons       480000 mismatches 0 failed units 0
+  random          units  10 cases       30000 comparisons      1800000 mismatches 0 failed units 0
+  rm-blocks       units  10 cases   900000000 comparisons   1800000000 mismatches 0 failed units 0
+  rs-errors       units  10 cases     5000000 comparisons      7076912 mismatches 0 failed units 0  {'k <= 29: decoded to the message': 2076912, 'k >= 30 but still decoded to the message': 481137}
+  verdict: PASS (77 unit results, 1818068092 comparisons, 0 mismatches)
+  crosscheck multi   cases 2000 comparisons 4000 mismatches 0 outputs_digest d42a5ffb5d7aecb924871ff87799dc72317fc901dc88117ed3b6c55d2b635763
+  crosscheck random  cases 500 comparisons 16000 mismatches 0 outputs_digest 1e0370aa028910997848342dcf3fe7de26471270751383cb9958e4b129542029
+
+== asm check (crates/sad-hqc/tools/asm-check.py, x86_64-linux, all six levels)
+  asm-check.py --archs x86_64-linux --levels all: exit 0
+  self-test: ok   J-1: the dev level sets sad-hqc, sha3 and keccak at opt-level 3, nothing else: ['profile.dev.package.sad-hqc.opt-level=3', 'profile.dev.package.sha3.opt-level=3', 'profile.dev.package.keccak.opt-level=3'] | ok   the x86_64 cross build passes a stub path with spaces as one argument: ['-C', 'relocation-model=static', '-C', 'linker-flavor=ld.lld', '-L', '/a dir with spaces/target/asm-check/stubs']
+  x86_64-linux o3: branch 226, indexed 587, mul 105, select 34, stop 12, vartime 39; functions reached 62
+  x86_64-linux o2: branch 261, indexed 722, mul 105, select 52, stop 12, vartime 72; functions reached 62
+  x86_64-linux o1: branch 379, indexed 513, mul 106, select 146, stop 15, vartime 53; functions reached 72
+  x86_64-linux os: branch 343, indexed 195, mul 112, select 55, stop 15, vartime 54; functions reached 108
+  x86_64-linux oz: branch 259, indexed 146, mul 127, select 54, stop 16, vartime 59; functions reached 183
+  x86_64-linux dev: branch 360, indexed 608, mul 105, select 95, stop 17, vartime 39; functions reached 65
+  problem lines shown in check.txt, by kind (the check may list only the first ones): none
+  last lines: 5553 items; 0 problems | not entered (stops): allocator 26, library 12, panic 43, unwind 6 | PASS
+  verdict: PASS (exit 0 needed)
+
+== timing (logs/merge-timing.log; rule: pooled max|t| < 4.5 and max|Z| < 4.5; A/A-relative: addendum 6; Z winsorised at 4.5: addendum 7)
+  81 rows
+  controls (three must LEAK, null-arx must pass, plain and A/A):
+    early-exit-compare   plain LEAK (want LEAK) max|t| 45997.95 max|Z| 74.76 ok
+    null-arx             plain pass (want pass) max|t| 1.86 max|Z| 1.45 ok
+    null-arx             A/A  pass (want pass) max|t| 2.34 max|Z| 2.03 ok
+    small-branch         plain LEAK (want LEAK) max|t| 6233.74 max|Z| 74.76 ok
+    table-lookup-64MiB   plain LEAK (want LEAK) max|t| 36913.51 max|Z| 74.76 ok
+  controls: as expected
+  sad-hqc rows (plain): plan rule | against its A/A run | verdict (addendum 6) | |t|=4.5 at (ns, p50) | processes
+    sad-hqc                  hqc-5-v5.1/decaps-errors-0-vs-1              pass (t 1.69, Z 1.62) | pass | pass | 220.9350 | 276
+    sad-hqc                  hqc-5-v5.1/decaps-errors-0-vs-29             pass (t 0.94, Z 1.94) | pass | pass | 227.2709 | 276
+    sad-hqc                  hqc-5-v5.1/decaps-errors-0-vs-90             pass (t 0.91, Z 1.35) | pass | pass | 223.5497 | 276
+    sad-hqc                  hqc-5-v5.1/decaps-fixed-vs-random-ct-drawn   pass (t 0.86, Z 0.68) | pass | pass | 251.2729 | 276
+    sad-hqc                  hqc-5-v5.1/decaps-fixed-vs-random-key-drawn  pass (t 1.72, Z 1.10) | pass | pass | 230.8069 | 276
+    sad-hqc                  hqc-5-v5.1/decaps-rmnoise-0-vs-159           pass (t 2.89, Z 1.25) | pass | pass | 243.3193 | 276
+    sad-hqc                  hqc-5-v5.1/decaps-valid-vs-altered           pass (t 0.80, Z 1.37) | pass | pass | 224.0670 | 276
+    sad-hqc                  hqc-5-v5.1/decaps-valid-vs-random-ct         pass (t 1.08, Z 0.79) | pass | pass | 309.4240 | 276
+    sad-hqc                  hqc-5-v5.1/encaps-fixed-vs-random-coins      pass (t 1.21, Z 1.97) | pass | pass | 112.1172 | 276
+    sad-hqc                  hqc-5-v5.1/encaps-fixed-vs-random-key-drawn  pass (t 1.76, Z 1.19) | pass | pass [public key] | 109.8918 | 276
+    sad-hqc                  hqc-5-v5.1/encaps-with-fixed-vs-random-coins pass (t 0.76, Z 1.17) | pass | pass | 126.9699 | 276
+    sad-hqc                  hqc-5-v5.1/keygen-fixed-vs-random-seed       pass (t 0.99, Z 1.51) | pass | pass [characterisation] | 78.2285 | 276
+    sad-hqc                  hqc-5-v5.1/keygen-with-fixed-vs-random-seed  pass (t 1.96, Z 2.26) | pass | pass | 64.6044 | 276
+    sad-hqc (expanded key)   hqc-5-v5.1/decaps-errors-0-vs-1              pass (t 0.77, Z 0.97) | pass | pass | 172.0140 | 276
+    sad-hqc (expanded key)   hqc-5-v5.1/decaps-errors-0-vs-29             pass (t 1.92, Z 1.75) | pass | pass | 162.3383 | 276
+    sad-hqc (expanded key)   hqc-5-v5.1/decaps-errors-0-vs-90             pass (t 1.74, Z 1.51) | pass | pass | 177.9106 | 276
+    sad-hqc (expanded key)   hqc-5-v5.1/decaps-fixed-vs-fixed2-ct         LEAK (t 1.94, Z 6.04) | pass | as the harness (not a leak) | 62.7323 | 276
+    sad-hqc (expanded key)   hqc-5-v5.1/decaps-fixed-vs-fixed2-ct-samepag pass (t 1.35, Z 2.71) | pass | pass | 52.7727 | 276
+    sad-hqc (expanded key)   hqc-5-v5.1/decaps-fixed-vs-random-ct-drawn   pass (t 2.12, Z 2.09) | pass | pass | 57.7240 | 276
+    sad-hqc (expanded key)   hqc-5-v5.1/decaps-fixed-vs-random-key-drawn  pass (t 3.37, Z 1.71) | pass | pass | 153.6716 | 276
+    sad-hqc (expanded key)   hqc-5-v5.1/decaps-fixed2-vs-fixed3-ct        pass (t 1.39, Z 1.48) | pass | pass | 56.7631 | 276
+    sad-hqc (expanded key)   hqc-5-v5.1/decaps-rmnoise-0-vs-159           pass (t 1.47, Z 0.97) | pass | pass | 173.6008 | 276
+    sad-hqc (expanded key)   hqc-5-v5.1/decaps-valid-vs-altered           pass (t 1.44, Z 2.69) | pass | pass | 159.6909 | 276
+    sad-hqc (expanded key)   hqc-5-v5.1/decaps-valid-vs-random-ct         pass (t 1.37, Z 0.87) | pass | pass | 145.9276 | 276
+    sad-hqc (internals)      hqc-5-v5.1/step-mul-clustered-vs-spread-sym  LEAK (t 27.59, Z 41.65) | LEAK | LEAK | 10.9324 | 276
+    sad-hqc (internals)      hqc-5-v5.1/step-mul-clustered-vs-spread-sym- LEAK (t 11.51, Z 15.12) | -    | LEAK | 11.1109 | 276
+    sad-hqc (internals)      hqc-5-v5.1/step-mul-zero-vs-random-sym       LEAK (t 37.25, Z 49.32) | LEAK | LEAK | 11.2886 | 276
+    sad-hqc (internals)      hqc-5-v5.1/step-mul-zero-vs-random-sym-plant LEAK (t 4.88, Z 6.99) | -    | LEAK | 12.0544 | 276
+    sad-hqc (internals)      hqc-5-v5.1/step-rm-exact-vs-boundary-sym     pass (t 0.87, Z 1.63) | pass | pass | 1.4996 | 276
+    sad-hqc (internals)      hqc-5-v5.1/step-rm-exact-vs-boundary-sym-pla LEAK (t 7.31, Z 31.62) | -    | LEAK | 1.1253 | 276
+    sad-hqc (internals)      hqc-5-v5.1/step-rs-0-vs-1-sym                pass (t 1.73, Z 1.73) | pass | pass | 0.0635 | 276
+    sad-hqc (internals)      hqc-5-v5.1/step-rs-0-vs-1-sym-plantdep       LEAK (t 184.60, Z 74.76) | -    | LEAK | 0.0606 | 276
+    sad-hqc (internals)      hqc-5-v5.1/step-rs-0-vs-29-sym               pass (t 1.40, Z 0.66) | pass | pass | 0.0624 | 276
+    sad-hqc (internals)      hqc-5-v5.1/step-rs-0-vs-29-sym-plantdep      LEAK (t 189.28, Z 74.40) | -    | LEAK | 0.0585 | 276
+    sad-hqc (internals)      hqc-5-v5.1/step-rs-1-vs-29-sym               pass (t 1.51, Z 1.59) | pass | pass | 0.0633 | 276
+    sad-hqc (internals)      hqc-5-v5.1/step-rs-1-vs-29-sym-plantdep      LEAK (t 192.53, Z 74.76) | -    | LEAK | 0.0592 | 276
+    sad-hqc (internals)      hqc-5-v5.1/step-rs-29-vs-random-sym          pass (t 0.94, Z 1.47) | pass | pass | 0.0641 | 276
+    sad-hqc (internals)      hqc-5-v5.1/step-rs-29-vs-random-sym-plantdep LEAK (t 184.23, Z 74.76) | -    | LEAK | 0.0635 | 276
+    sad-hqc (internals)      hqc-5-v5.1/step-support1-fixed-vs-random-see pass (t 0.83, Z 0.67) | pass | pass | 0.2263 | 276
+    sad-hqc (internals)      hqc-5-v5.1/step-support2-fixed-vs-random-see pass (t 1.53, Z 1.84) | pass | pass | 0.0132 | 276
+    sad-hqc (internals)      hqc-5-v5.1/step-vfs-clustered-vs-spread-sym  pass (t 1.27, Z 0.86) | pass | pass | 0.4314 | 276
+    sad-hqc (internals)      hqc-5-v5.1/step-vfs-clustered-vs-spread-sym- LEAK (t 5.61, Z 12.29) | -    | LEAK | 0.4219 | 276
+  A/A rows failing the plan rule (a finding about the harness): 0
+  verdict: 31 pass, 1 as the harness, 10 LEAK (keygen rows are characterisation, encaps-fixed-vs-random-key concerns a public key)
+
+== cross-architecture rerun here (Darwin arm64)
+built from the node's archive: <archive dir>/kem-x86-rc.tar.gz (5ed087bd0fcb204a831c7d8ecba7e4b12aa4301c8ba5ff4ce320a8ea32e92983)
+  vectors reference                node [100, 1000, 0] here [100, 1000, 0]: SAME
+  vectors sad-hqc                  node [100, 1000, 0] here [100, 1000, 0]: SAME
+  vectors sad-hqc (expanded key)   node [100, 600, 0] here [100, 600, 0]: SAME
+  crosscheck random x86_64-linux vs aarch64-macos: cases 500, digest 1e0370aa02891099… / 1e0370aa02891099…: SAME (seed, from, cases, comparisons, mismatches, counts, impls, outputs_digest)
+  crosscheck multi  x86_64-linux vs aarch64-macos: cases 2000, digest d42a5ffb5d7aecb9… / d42a5ffb5d7aecb9…: SAME (seed, from, cases, comparisons, mismatches, counts, impls, outputs_digest)
+  cross-architecture verdict: SAME

@@ -1,0 +1,42 @@
+# The kem-validate binaries of node-10, node-11 and node-13, rebuilt here from their archives in
+# the node's image (rust:1.100.0-bookworm sha256:75d26c23..., linux/amd64 emulated) with each
+# archive's own hqc-queue.sh (QUEUE_GROUPS=build): every hash equals the node's record.
+rebuilt node-10 (kem-x86-both.tar.gz 8622c56b...): 7c0e0624af28602cba29da6ac4b19e72ae761f96c04701e62b5b2004a1da927f (both-binaries.txt)
+rebuilt node-11 (kem-x86-ctl.tar.gz b7d3b0dd...):  33f8961eddae2b525e5e462737641585deeb25bdf5306504550f987844a032f0 (ctl-binaries.txt)
+node-13's binary (the dry run's build of kem-x86-rc.tar.gz 5ed087bd...): 386f9dd92bcd06fd2e7912cfc8190a29f28aed871dabd56c0ce4e2ae611be8a9 (rc-binaries.txt: the node's)
+# Disassembled with the image's GNU objdump 2.40 (-d -C --no-show-raw-insn), compared with
+# tools/asm-func-compare.py (call and jump targets, rip offsets and constants masked).
+# Functions: the product (sad_hqc::poly::mul, karatsuba), its work area's constructor, the
+# dependent plant (planted_after), and the -sym product rows' dudect instance (closures
+# 18/19 of diag_step) with its timed closure ({closure#0}, which holds the region between the
+# two rdtsc). Address modulo 64 and modulo 4096 of each function's start:
+#   function        node-10 (64/4096)  node-11 (64/4096)  node-13 (64/4096)
+#   mul               0 /  448          16 /  912           0 /    0
+#   karatsuba        16 /  656          32 / 1120          16 /  208
+#   MulWork::new     48 /  304           0 /  768          48 / 3952
+#   planted_after    48 / 2992          16 / 3664          48 / 2032
+#   timed closure    48 / 1072           0 / 3200          48 / 1712
+# The timed closure of node-10 differs from node-11's and node-13's in the plant's step count
+# only: node-10 has 13 as a constant; node-11 and node-13 load it (13 or 52) from the closure's
+# captured state (two loads, outside the call to the product).
+== node-10 (A) against node-13 (B)
+sad_hqc::poly::mul: A 0x1551c0 (mod 64 = 0), B 0x161000 (mod 64 = 0), 51 / 51 instructions, text identical
+sad_hqc::poly::karatsuba: A 0x155290 (mod 64 = 16), B 0x1610d0 (mod 64 = 16), 1238 / 1238 instructions, text identical
+<sad_hqc::poly::MulWork>::new: A 0x155130 (mod 64 = 48), B 0x160f70 (mod 64 = 48), 41 / 41 instructions, text identical
+sad_kem_validate::timing::planted_after: A 0x106bb0 (mod 64 = 48), B 0x1057f0 (mod 64 = 48), 48 / 48 instructions, text identical
+dudect<product -sym, closures 18/19> (outer: preparation and loop): A 0xef700 (mod 64 = 0), B 0xcdfd0 (mod 64 = 16), 795 / 795 instructions, text identical
+dudect<product -sym, closures 18/19>::{closure#0} (the timed call): A 0xf4430 (mod 64 = 48), B 0xd36b0 (mod 64 = 48), 318 / 319 instructions, text DIFFERENT
+== node-10 (A) against node-11 (B)
+sad_hqc::poly::mul: A 0x1551c0 (mod 64 = 0), B 0x155390 (mod 64 = 16), 51 / 51 instructions, text identical
+sad_hqc::poly::karatsuba: A 0x155290 (mod 64 = 16), B 0x155460 (mod 64 = 32), 1238 / 1238 instructions, text identical
+<sad_hqc::poly::MulWork>::new: A 0x155130 (mod 64 = 48), B 0x155300 (mod 64 = 0), 41 / 41 instructions, text identical
+sad_kem_validate::timing::planted_after: A 0x106bb0 (mod 64 = 48), B 0xfce50 (mod 64 = 16), 48 / 48 instructions, text identical
+dudect<product -sym, closures 18/19> (outer: preparation and loop): A 0xef700 (mod 64 = 0), B 0xe2f50 (mod 64 = 16), 795 / 795 instructions, text identical
+dudect<product -sym, closures 18/19>::{closure#0} (the timed call): A 0xf4430 (mod 64 = 48), B 0xe7c80 (mod 64 = 0), 318 / 319 instructions, text DIFFERENT
+== node-11 (A) against node-13 (B)
+sad_hqc::poly::mul: A 0x155390 (mod 64 = 16), B 0x161000 (mod 64 = 0), 51 / 51 instructions, text identical
+sad_hqc::poly::karatsuba: A 0x155460 (mod 64 = 32), B 0x1610d0 (mod 64 = 16), 1238 / 1238 instructions, text identical
+<sad_hqc::poly::MulWork>::new: A 0x155300 (mod 64 = 0), B 0x160f70 (mod 64 = 48), 41 / 41 instructions, text identical
+sad_kem_validate::timing::planted_after: A 0xfce50 (mod 64 = 16), B 0x1057f0 (mod 64 = 48), 48 / 48 instructions, text identical
+dudect<product -sym, closures 18/19> (outer: preparation and loop): A 0xe2f50 (mod 64 = 16), B 0xcdfd0 (mod 64 = 16), 795 / 795 instructions, text identical
+dudect<product -sym, closures 18/19>::{closure#0} (the timed call): A 0xe7c80 (mod 64 = 0), B 0xd36b0 (mod 64 = 48), 319 / 319 instructions, text identical

@@ -1,0 +1,6 @@
+group=merge
+command=run-remote.sh merge
+exit=0
+start=2026-12-04T07:48:13Z
+end=2026-12-04T07:48:15Z
+seconds=2

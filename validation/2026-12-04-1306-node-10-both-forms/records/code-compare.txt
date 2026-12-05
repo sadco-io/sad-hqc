@@ -1,0 +1,119 @@
+# The kem-validate binaries of node-9 (A, B) and node-10, rebuilt here from their archives in
+# the node's image (rust:1.100.0-bookworm sha256:75d26c23..., linux/amd64 emulated), with the
+# node's command (cd kem-validation; CARGO_TARGET_DIR=/work/hqc-target cargo build --offline
+# --release -p sad-kem-validate --features hqc-internals --bins; B with RUSTFLAGS
+# "-C llvm-args=-align-all-functions=6 -C llvm-args=-align-all-nofallthru-blocks=6").
+# Disassembled with the image's GNU objdump (-d -C -M intel). Compared function by function:
+# instructions with addresses masked (call and jump targets by symbol, rip offsets masked);
+# "addr%64" is each function's start address modulo 64 (first / second binary).
+# Functions: the product (sad_hqc::poly::mul, karatsuba), its work area's constructor, the
+# dependent plant (planted_after), and the -sym product rows' timed closure
+# (dudect<..., diag_step::{closure#18}, {closure#19}>::{closure#0}: preparation not included,
+# the region between the two rdtsc is inside it).
+rebuilt n9: edd2db11b60cd79ddcc38203b301d2880f245ee60da90b86bb1bc57e6f634bb5
+rebuilt n9b: b65c6dbd810077e19c60e3b7b9125a027146422fb59436409be6561b0a0828f9
+rebuilt n10: 7c0e0624af28602cba29da6ac4b19e72ae761f96c04701e62b5b2004a1da927f
+node records: node-9 A edd2db11b60c..., node-9 B b65c6dbd8100..., node-10 7c0e0624af28... (settle-binaries.txt, both-binaries.txt)
+
+== node-9 A (first) against node-10 (second)
+same len 41/41 addr%64 0/48 <sad_hqc::poly::MulWork>::new
+same len 1238/1238 addr%64 32/16 sad_hqc::poly::karatsuba
+same len 51/51 addr%64 16/0 sad_hqc::poly::mul
+same len 48/48 addr%64 0/48 sad_kem_validate::timing::planted_after
+DIFF len 354/318 addr%64 48/48 kem_validate::timing::diag_step::{closure#18}, sad_kem_validate::timing::diag_step::{closure#19}>::{closure#0}
+
+== node-9 B (first) against node-10 (second)
+DIFF len 82/41 addr%64 0/48 <sad_hqc::poly::MulWork>::new
+DIFF len 1317/1238 addr%64 0/16 sad_hqc::poly::karatsuba
+DIFF len 71/51 addr%64 0/0 sad_hqc::poly::mul
+DIFF len 64/48 addr%64 0/48 sad_kem_validate::timing::planted_after
+DIFF len 420/318 addr%64 0/48 kem_validate::timing::diag_step::{closure#18}, sad_kem_validate::timing::diag_step::{closure#19}>::{closure#0}
+
+== node-9 B (first) against node-9 A (second), alignment padding (nop, int3) left out
+DIFF 36 36 <sad_hqc::poly::MulWork>::new
+same-without-padding 1222 1222 sad_hqc::poly::karatsuba
+same-without-padding 49 49 sad_hqc::poly::mul
+same-without-padding 42 42 sad_kem_validate::timing::planted_after
+same-without-padding 339 339 ::diag_step::{closure#18}, sad_kem_validate::timing::diag_step::{closure#19}>::{closure#0}
+
+== the timed closure, node-9 A (<) against node-10 (>): the differing lines
+< # 0xc0f30 p::{closure#18}, sad_kem_validate::timing::diag_step::{closure#19}>::{closure#0}
+> # 0xf4430 p::{closure#18}, sad_kem_validate::timing::diag_step::{closure#19}>::{closure#0}
+< mov    r15,rdi
+< mov    r12,QWORD PTR [rdi]
+> mov    QWORD PTR [rsp+0x48],rdi
+> mov    r15,QWORD PTR [rdi]
+< mov    r13,QWORD PTR [rsp+0x8]
+> mov    r12,QWORD PTR [rsp+0x8]
+< nop
+> data16 data16 data16 data16 data16 cs nop WORD PTR [rax+rax*1+0x0]
+< mov    rax,QWORD PTR [r12+0x8]
+> mov    rax,QWORD PTR [r15+0x8]
+< mov    rcx,QWORD PTR [r12+0x10]
+> mov    rcx,QWORD PTR [r15+0x10]
+< neg    r13
+< mov    QWORD PTR [rsp+0x8],r13
+> neg    r12
+> mov    QWORD PTR [rsp+0x8],r12
+< nop    WORD PTR [rax+rax*1+0x0]
+> nop    DWORD PTR [rax+rax*1+0x0]
+< mov    rax,QWORD PTR [r12+0x18]
+< mov    r12,QWORD PTR [rax]
+> mov    rax,QWORD PTR [r15+0x18]
+> mov    r15,QWORD PTR [rax]
+< mov    rsi,r12
+> mov    rsi,r15
+< mov    r12,rax
+> mov    r13,rax
+< mov    QWORD PTR [rsp+0x18],r12
+> mov    QWORD PTR [rsp+0x18],r13
+< mov    rsi,QWORD PTR [r15+0x8]
+< cmp    BYTE PTR [rsi],0x0
+> mov    rsi,QWORD PTR [rsp+0x48]
+> mov    rdi,QWORD PTR [rsi+0x8]
+> cmp    BYTE PTR [rdi],0x0
+< mov    QWORD PTR [rsp+0x38],rsi
+< cmp    BYTE PTR [rsi],0x0
+> mov    QWORD PTR [rsp+0x38],rdi
+> cmp    BYTE PTR [rdi],0x0
+< mov    rax,QWORD PTR [r15+0x10]
+> mov    rax,QWORD PTR [rsi+0x10]
+< mov    r15d,DWORD PTR [rdx]
+< test   r15d,r15d
+> mov    r12d,DWORD PTR [rdx]
+> test   r12d,r12d
+< mov    rdx,QWORD PTR [rax+0x8]
+< mov    QWORD PTR [rsp+0x48],rdx
+< mov    r14,QWORD PTR [rax+0x18]
+< xor    r13d,r13d
+> mov    r15,QWORD PTR [rax+0x8]
+> xor    r14d,r14d
+< nop    WORD PTR [rax+rax*1+0x0]
+< inc    r13d
+< cmp    r13d,r15d
+> data16 data16 data16 data16 cs nop WORD PTR [rax+rax*1+0x0]
+> inc    r14d
+> cmp    r14d,r12d
+< mov    rdi,r12
+> mov    rdi,r13
+< mov    rax,QWORD PTR [rsp+0x48]
+< cmp    BYTE PTR [rax],0x1
+< jne    <the closure>
+< pxor   xmm0,xmm0
+< mov    eax,0x2
+< pxor   xmm1,xmm1
+< pxor   xmm5,xmm5
+< pcmpeqd xmm6,xmm6
+< nop    DWORD PTR [rax]
+< movdqu xmm2,XMMWORD PTR [rbx+rax*8-0x10]
+< movdqu xmm3,XMMWORD PTR [rbx+rax*8]
+< pcmpeqd xmm2,xmm5
+< pshufd xmm4,xmm2,0xb1
+< pand   xmm4,xmm2
+< pxor   xmm4,xmm6
+< psubq  xmm1,xmm4
+< pcmpeqd xmm3,xmm5
+< pshufd xmm2,xmm3,0xb1
+< pand   xmm2,xmm3
+< pxor   xmm2,xmm6
+< psubq  xmm0,xmm2

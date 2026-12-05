@@ -1,0 +1,107 @@
+# python3 -I crates/sad-kem-validate/tools/mul-sym-context.py node-10=<node-10> node-11=<node-11> node-13=<node-13> rerun-1=<rerun-1> ctl-2=<ctl-2>
+# (each a results-hqc-x86 directory: timing/ and logs/units.tsv)
+=== node-10: 8832 timing units, 92 cores; timing group from 13:09:13Z
+  -- step-mul-zero-vs-random-sym (276 units)
+    round 1: starts    1.3 min after the group start, spread   1 s
+    round 2: starts   12.2 min after the group start, spread   7 s
+    round 3: starts   23.1 min after the group start, spread  13 s
+    before, same core: hqc-5-v5.1/step-mul-zero-vs-random/aa 276
+    beside, other cores (share of overlap): hqc-5-v5.1/step-mul-zero-vs-random-sym 95%; hqc-5-v5.1/step-mul-zero-vs-random-sym/aa 3%; hqc-5-v5.1/step-mul-zero-vs-random/aa 3%
+    p99.9: mean step fixed  1025.645 us, random  1025.640 us; corr(d, process mean step) +0.04
+           corr(d, start within round) +0.08; d by start thirds +4.9 / +5.0 / +5.2 ns
+    p50: mean step fixed  1023.883 us, random  1023.882 us; corr(d, process mean step) +0.06
+           corr(d, start within round) +0.02; d by start thirds -0.6 / +1.5 / +1.1 ns
+  -- step-mul-clustered-vs-spread-sym (276 units)
+    round 1: starts    4.7 min after the group start, spread   3 s
+    round 2: starts   15.6 min after the group start, spread  13 s
+    round 3: starts   26.6 min after the group start, spread  14 s
+    before, same core: hqc-5-v5.1/step-mul-clustered-vs-spread/aa 276
+    beside, other cores (share of overlap): hqc-5-v5.1/step-mul-clustered-vs-spread-sym 93%; hqc-5-v5.1/step-mul-clustered-vs-spread-sym/aa 4%; hqc-5-v5.1/step-mul-clustered-vs-spread/aa 3%
+    p99.9: mean step fixed  1027.001 us, random  1026.997 us; corr(d, process mean step) +0.10
+           corr(d, start within round) +0.10; d by start thirds +0.6 / +8.6 / +2.7 ns
+    p50: mean step fixed  1025.689 us, random  1025.688 us; corr(d, process mean step) +0.03
+           corr(d, start within round) +0.08; d by start thirds -1.0 / +2.8 / +2.0 ns
+=== node-11: 3588 timing units, 92 cores; timing group from 15:03:00Z
+  -- step-mul-zero-vs-random-sym (276 units)
+    round 1: starts    0.1 min after the group start, spread   0 s
+    round 2: starts    9.3 min after the group start, spread  10 s
+    round 3: starts   18.6 min after the group start, spread  12 s
+    before, same core: null-arx/aa 276
+    beside, other cores (share of overlap): hqc-5-v5.1/step-mul-zero-vs-random-sym 97%; hqc-5-v5.1/step-mul-zero-vs-random-sym/aa 1%; null-arx/aa 1%; null-arx 0%
+    p99.9: mean step fixed  1024.843 us, random  1024.841 us; corr(d, process mean step) +0.15
+           corr(d, start within round) -0.02; d by start thirds -0.5 / +3.5 / +1.4 ns
+    p50: mean step fixed  1022.725 us, random  1022.723 us; corr(d, process mean step) +0.04
+           corr(d, start within round) +0.04; d by start thirds +1.3 / +2.9 / +2.0 ns
+  -- step-mul-clustered-vs-spread-sym (276 units)
+    round 1: starts    4.7 min after the group start, spread   3 s
+    round 2: starts   13.9 min after the group start, spread  11 s
+    round 3: starts   23.1 min after the group start, spread  15 s
+    before, same core: hqc-5-v5.1/step-mul-zero-vs-random-sym-plantdep52 276
+    beside, other cores (share of overlap): hqc-5-v5.1/step-mul-clustered-vs-spread-sym 96%; hqc-5-v5.1/step-mul-clustered-vs-spread-sym/aa 2%; hqc-5-v5.1/step-mul-zero-vs-random-sym-plantdep52 2%
+    p99.9: mean step fixed  1028.082 us, random  1028.080 us; corr(d, process mean step) +0.05
+           corr(d, start within round) +0.05; d by start thirds +2.1 / +0.8 / +4.0 ns
+    p50: mean step fixed  1013.270 us, random  1013.269 us; corr(d, process mean step) +0.00
+           corr(d, start within round) -0.03; d by start thirds +0.7 / +3.6 / -2.1 ns
+=== node-13: 22356 timing units, 92 cores; timing group from 21:07:26Z
+  -- step-mul-zero-vs-random-sym (276 units)
+    round 1: starts   16.0 min after the group start, spread  20 s
+    round 2: starts   38.7 min after the group start, spread  26 s
+    round 3: starts   61.5 min after the group start, spread  32 s
+    before, same core: hqc-5-v5.1/step-vfs-clustered-vs-spread-sym-plantdep 276
+    beside, other cores (share of overlap): hqc-5-v5.1/step-mul-zero-vs-random-sym 87%; hqc-5-v5.1/step-mul-zero-vs-random-sym/aa 7%; hqc-5-v5.1/step-vfs-clustered-vs-spread-sym-plantdep 7%; hqc-5-v5.1/step-vfs-clustered-vs-spread-sym/aa 0%
+    p99.9: mean step fixed  1027.820 us, random  1027.738 us; corr(d, process mean step) +0.10
+           corr(d, start within round) +0.05; d by start thirds +83.4 / +78.6 / +85.7 ns
+    p50: mean step fixed  1026.059 us, random  1026.037 us; corr(d, process mean step) -0.09
+           corr(d, start within round) -0.00; d by start thirds +27.2 / +20.5 / +20.5 ns
+  -- step-mul-clustered-vs-spread-sym (276 units)
+    round 1: starts   17.7 min after the group start, spread  20 s
+    round 2: starts   40.4 min after the group start, spread  27 s
+    round 3: starts   63.2 min after the group start, spread  33 s
+    before, same core: hqc-5-v5.1/step-mul-zero-vs-random-sym-plantdep52 276
+    beside, other cores (share of overlap): hqc-5-v5.1/step-mul-clustered-vs-spread-sym 86%; hqc-5-v5.1/step-mul-clustered-vs-spread-sym/aa 7%; hqc-5-v5.1/step-mul-zero-vs-random-sym-plantdep52 7%
+    p99.9: mean step fixed  1029.303 us, random  1029.238 us; corr(d, process mean step) +0.15
+           corr(d, start within round) +0.01; d by start thirds +62.4 / +66.0 / +69.3 ns
+    p50: mean step fixed  1027.757 us, random  1027.736 us; corr(d, process mean step) -0.15
+           corr(d, start within round) -0.09; d by start thirds +20.4 / +21.5 / +18.5 ns
+=== rerun-1: 3036 timing units, 92 cores; timing group from 23:31:20Z
+  -- step-mul-zero-vs-random-sym (276 units)
+    round 1: starts    0.1 min after the group start, spread   0 s
+    round 2: starts    3.7 min after the group start, spread   2 s
+    round 3: starts    7.2 min after the group start, spread  13 s
+    before, same core: null-arx/aa 276
+    beside, other cores (share of overlap): hqc-5-v5.1/step-mul-zero-vs-random-sym 98%; hqc-5-v5.1/step-mul-zero-vs-random-sym/aa 1%; null-arx/aa 1%; null-arx 0%
+    p99.9: mean step fixed  1024.380 us, random  1024.385 us; corr(d, process mean step) +0.03
+           corr(d, start within round) +0.01; d by start thirds -5.6 / -9.2 / +2.3 ns
+    p50: mean step fixed  1021.906 us, random  1021.903 us; corr(d, process mean step) -0.03
+           corr(d, start within round) -0.12; d by start thirds +1.7 / +4.0 / +1.2 ns
+  -- step-mul-clustered-vs-spread-sym (276 units)
+    round 1: starts    1.9 min after the group start, spread   1 s
+    round 2: starts    5.4 min after the group start, spread   3 s
+    round 3: starts    9.0 min after the group start, spread  13 s
+    before, same core: hqc-5-v5.1/step-mul-zero-vs-random-sym-plantdep52 276
+    beside, other cores (share of overlap): hqc-5-v5.1/step-mul-clustered-vs-spread-sym 97%; hqc-5-v5.1/step-mul-clustered-vs-spread-sym/aa 2%; hqc-5-v5.1/step-mul-zero-vs-random-sym-plantdep52 1%
+    p99.9: mean step fixed  1027.867 us, random  1027.866 us; corr(d, process mean step) +0.04
+           corr(d, start within round) -0.05; d by start thirds +2.3 / -0.5 / +2.3 ns
+    p50: mean step fixed  1024.756 us, random  1024.754 us; corr(d, process mean step) +0.05
+           corr(d, start within round) +0.05; d by start thirds -0.4 / +4.2 / -0.1 ns
+=== ctl-2: 3588 timing units, 92 cores; timing group from 23:44:12Z
+  -- step-mul-zero-vs-random-sym (276 units)
+    round 1: starts    0.1 min after the group start, spread   0 s
+    round 2: starts    9.3 min after the group start, spread  13 s
+    round 3: starts   18.5 min after the group start, spread  16 s
+    before, same core: null-arx/aa 276
+    beside, other cores (share of overlap): hqc-5-v5.1/step-mul-zero-vs-random-sym 97%; hqc-5-v5.1/step-mul-zero-vs-random-sym/aa 1%; null-arx/aa 1%; null-arx 0%
+    p99.9: mean step fixed  1022.000 us, random  1021.999 us; corr(d, process mean step) +0.11
+           corr(d, start within round) -0.03; d by start thirds -1.6 / +3.2 / -0.1 ns
+    p50: mean step fixed  1019.870 us, random  1019.871 us; corr(d, process mean step) +0.10
+           corr(d, start within round) -0.02; d by start thirds -3.0 / +0.3 / -2.1 ns
+  -- step-mul-clustered-vs-spread-sym (276 units)
+    round 1: starts    4.7 min after the group start, spread   3 s
+    round 2: starts   13.8 min after the group start, spread  14 s
+    round 3: starts   23.1 min after the group start, spread  17 s
+    before, same core: hqc-5-v5.1/step-mul-zero-vs-random-sym-plantdep52 276
+    beside, other cores (share of overlap): hqc-5-v5.1/step-mul-clustered-vs-spread-sym 97%; hqc-5-v5.1/step-mul-clustered-vs-spread-sym/aa 2%; hqc-5-v5.1/step-mul-zero-vs-random-sym-plantdep52 2%
+    p99.9: mean step fixed  1025.741 us, random  1025.739 us; corr(d, process mean step) +0.06
+           corr(d, start within round) +0.00; d by start thirds +2.6 / +2.4 / +1.9 ns
+    p50: mean step fixed  1015.401 us, random  1015.400 us; corr(d, process mean step) -0.00
+           corr(d, start within round) -0.09; d by start thirds +2.2 / -0.5 / -1.4 ns

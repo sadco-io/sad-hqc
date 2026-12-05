@@ -1,0 +1,9 @@
+group=asm
+command=run-remote.sh asmcheck
+exit=0
+start=2026-12-04T07:20:19Z
+end=2026-12-04T07:20:35Z
+seconds=16
+units=2
+units_failed=0
+units_failed_names=

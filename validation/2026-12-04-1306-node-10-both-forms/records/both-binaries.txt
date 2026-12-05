@@ -1,0 +1,6 @@
+== 2026-12-04T13:06:48Z hqc-both-queue
+kem-x86-both.tar.gz: 8622c56b933b22be63c605bcb7c8fe34ead74d0d074e3cfb752c0dbb7141c222
+== 2026-12-04T13:42:20Z end: exit 0
+kem-validate 7c0e0624af28602cba29da6ac4b19e72ae761f96c04701e62b5b2004a1da927f
+summary 2d08fc73c63d41e6ec53f350f5a2de86f7bd237c77848a7bb61036c93b38a713  results-hqc-x86-summary.tar.gz
+== 2026-12-04T13:42:20Z hqc-both-queue done

@@ -1,0 +1,43 @@
+== 2026-12-04T09:57:20Z hqc-settle-queue: runs a b
+kem-x86-settle.tar.gz: a3fcfedd9f91673572112faa0a7ff5f90b57777ad3e40a38f19be18b1004a49d
+== 2026-12-04T09:57:20Z start a: RUSTFLAGS=""
+== 2026-12-04T10:12:22Z end a: exit 0
+group=pack
+command=run-remote.sh pack
+exit=0
+start=2026-12-04T10:12:20Z
+end=2026-12-04T10:12:22Z
+seconds=2
+== 2026-12-04T10:12:22Z queue done
+2026-12-04T09:59:13Z build exit 0 (113 s) units=2 units_failed=0 units_failed_names= 
+2026-12-04T10:12:19Z timing exit 0 (786 s) units=3864 units_failed=0 units_failed_names= 
+2026-12-04T10:12:20Z merge exit 0 (1 s) 
+2026-12-04T10:12:22Z pack exit 0 (2 s) 
+ed058af03574a4fa566e00ed268295958708f8fb4276e2871fa23096d42c9cab  results-hqc-x86-summary.tar.gz
+a: RUSTFLAGS ""
+a: kem-validate edd2db11b60cd79ddcc38203b301d2880f245ee60da90b86bb1bc57e6f634bb5
+a: copy 1 edd2db11b60cd79ddcc38203b301d2880f245ee60da90b86bb1bc57e6f634bb5
+a: copy 2 edd2db11b60cd79ddcc38203b301d2880f245ee60da90b86bb1bc57e6f634bb5
+a: copy 3 edd2db11b60cd79ddcc38203b301d2880f245ee60da90b86bb1bc57e6f634bb5
+a: summary ed058af03574a4fa566e00ed268295958708f8fb4276e2871fa23096d42c9cab  results-hqc-x86-summary.tar.gz
+== 2026-12-04T10:12:22Z start b: RUSTFLAGS="-C llvm-args=-align-all-functions=6 -C llvm-args=-align-all-nofallthru-blocks=6"
+== 2026-12-04T10:27:22Z end b: exit 0
+group=pack
+command=run-remote.sh pack
+exit=0
+start=2026-12-04T10:27:20Z
+end=2026-12-04T10:27:22Z
+seconds=2
+== 2026-12-04T10:27:22Z queue done
+2026-12-04T10:14:14Z build exit 0 (112 s) units=2 units_failed=0 units_failed_names= 
+2026-12-04T10:27:19Z timing exit 0 (785 s) units=3864 units_failed=0 units_failed_names= 
+2026-12-04T10:27:20Z merge exit 0 (1 s) 
+2026-12-04T10:27:22Z pack exit 0 (2 s) 
+dac7077a0c3725b4ce2f98ecb89d60684acc2946c603527469df5082cbb0d3d5  results-hqc-x86-summary.tar.gz
+b: RUSTFLAGS "-C llvm-args=-align-all-functions=6 -C llvm-args=-align-all-nofallthru-blocks=6"
+b: kem-validate b65c6dbd810077e19c60e3b7b9125a027146422fb59436409be6561b0a0828f9
+b: copy 1 b65c6dbd810077e19c60e3b7b9125a027146422fb59436409be6561b0a0828f9
+b: copy 2 b65c6dbd810077e19c60e3b7b9125a027146422fb59436409be6561b0a0828f9
+b: copy 3 b65c6dbd810077e19c60e3b7b9125a027146422fb59436409be6561b0a0828f9
+b: summary dac7077a0c3725b4ce2f98ecb89d60684acc2946c603527469df5082cbb0d3d5  results-hqc-x86-summary.tar.gz
+== 2026-12-04T10:27:22Z hqc-settle-queue done

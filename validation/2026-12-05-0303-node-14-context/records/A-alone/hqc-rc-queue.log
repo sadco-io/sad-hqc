@@ -1,0 +1,24 @@
+== 2026-12-05T03:03:18Z hqc-rc-queue (rerun: sad-hqc:30000:step-mul-zero-vs-random-sym sad-hqc:30000:step-mul-clustered-vs-spread-sym)
+kem-x86-rc.tar.gz: 5ed087bd0fcb204a831c7d8ecba7e4b12aa4301c8ba5ff4ce320a8ea32e92983
+disk at the start: 9.4 GB free
+== 2026-12-05T03:16:06Z end: exit 0
+: 3037 unit runs, 0 failed, 59480 s in total
+== 2026-12-05T03:16:06Z end pack: exit 0, 1 s
+group=pack
+command=run-remote.sh pack
+exit=0
+start=2026-12-05T03:16:05Z
+end=2026-12-05T03:16:06Z
+seconds=1
+== 2026-12-05T03:16:06Z queue done
+2026-12-05T03:05:14Z build exit 0 (115 s) units=1 units_failed=0 units_failed_names= 
+2026-12-05T03:16:03Z timing exit 0 (649 s) units=3036 units_failed=0 units_failed_names= 
+2026-12-05T03:16:05Z merge exit 0 (2 s) 
+2026-12-05T03:16:06Z pack exit 0 (1 s) 
+b69a3f973ed9a0bf20e3fe088aae5f22f81f51ebd3583f79c6a9251390e8aff3  results-hqc-x86-summary.tar.gz
+kem-validate 386f9dd92bcd06fd2e7912cfc8190a29f28aed871dabd56c0ce4e2ae611be8a9
+package 3f56b4ca3e4ca26172e98e83ada0004a42c2c6f5072bb73e002c3d5508f9925d  sad-hqc-0.0.1.crate
+summary b69a3f973ed9a0bf20e3fe088aae5f22f81f51ebd3583f79c6a9251390e8aff3  results-hqc-x86-summary.tar.gz
+disk before the full tarball: 9.1 GB free; results 38 MB, builds 0.2 GB
+full cb6c564c50dfe3bccb5fb70a325b427090eba947fafcf37058a59dbf22270508  results-hqc-x86-full.tar.gz
+== 2026-12-05T03:16:06Z hqc-rc-queue done

@@ -1,0 +1,19 @@
+== 2026-12-04T15:01:03Z hqc-ctl-queue
+kem-x86-ctl.tar.gz: b7d3b0dd154b05bad8f2a3d01c9e6814badf1bb696e619ace59767b2074b5420
+== 2026-12-04T15:30:58Z end: exit 0
+group=pack
+command=run-remote.sh pack
+exit=0
+start=2026-12-04T15:30:57Z
+end=2026-12-04T15:30:58Z
+seconds=1
+== 2026-12-04T15:30:58Z queue done
+2026-12-04T15:02:59Z build exit 0 (115 s) units=2 units_failed=0 units_failed_names= 
+2026-12-04T15:30:55Z timing exit 0 (1676 s) units=3588 units_failed=0 units_failed_names= 
+2026-12-04T15:30:57Z merge exit 0 (2 s) 
+2026-12-04T15:30:58Z pack exit 0 (1 s) 
+9cd674c4a8267fe4784d2626c843e123481e8bf1b53210acc8a34b375119f485  results-hqc-x86-summary.tar.gz
+kem-validate 33f8961eddae2b525e5e462737641585deeb25bdf5306504550f987844a032f0
+summary 9cd674c4a8267fe4784d2626c843e123481e8bf1b53210acc8a34b375119f485  results-hqc-x86-summary.tar.gz
+full d5a0d496f6c0e53c6faf7a22e04edacc6c0ca8f59d516fc29b33725c12c58426  results-hqc-x86-full.tar.gz
+== 2026-12-04T15:30:58Z hqc-ctl-queue done

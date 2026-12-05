@@ -1,0 +1,38 @@
+== 2026-12-04T08:43:26Z hqc-diag-queue: runs diag replicate
+kem-x86-diag.tar.gz: c7c28f67f8b4a3c2b7f9e09b72cee3a60aea28d1d6489a88a0a9c092fb5f2bc1 ok
+== 2026-12-04T08:43:26Z start diag: kem-x86-diag.tar.gz, SETS_ONLY="controls hqc51diag"
+== 2026-12-04T09:06:43Z end diag: exit 0
+group=pack
+command=run-remote.sh pack
+exit=0
+start=2026-12-04T09:06:41Z
+end=2026-12-04T09:06:43Z
+seconds=2
+== 2026-12-04T09:06:43Z queue done
+2026-12-04T08:45:21Z build exit 0 (114 s) units=2 units_failed=0 units_failed_names= 
+2026-12-04T09:06:39Z timing exit 0 (1278 s) units=8832 units_failed=0 units_failed_names= 
+2026-12-04T09:06:41Z merge exit 0 (2 s) 
+2026-12-04T09:06:43Z pack exit 0 (2 s) 
+36834049462876776aa077ebb73c94f610d21471289bade24147127a8f99ece7  results-hqc-x86-summary.tar.gz
+diag: archive c7c28f67f8b4a3c2b7f9e09b72cee3a60aea28d1d6489a88a0a9c092fb5f2bc1
+diag: kem-validate 49b0bf904da2092aeb3b0a61a6778165bcae2759518a4f23acf62718034e8b73
+diag: summary 36834049462876776aa077ebb73c94f610d21471289bade24147127a8f99ece7  results-hqc-x86-summary.tar.gz
+kem-x86.tar.gz: 801cbc116c5cde832dcc15eeefa055928cefbd3d0cf55b53073b552a0a18c0cb ok
+== 2026-12-04T09:06:44Z start replicate: kem-x86.tar.gz, SETS_ONLY="controls hqc51steps"
+== 2026-12-04T09:18:07Z end replicate: exit 0
+group=pack
+command=run-remote.sh pack
+exit=0
+start=2026-12-04T09:18:05Z
+end=2026-12-04T09:18:07Z
+seconds=2
+== 2026-12-04T09:18:07Z queue done
+2026-12-04T09:08:36Z build exit 0 (112 s) units=2 units_failed=0 units_failed_names= 
+2026-12-04T09:18:03Z timing exit 0 (567 s) units=6900 units_failed=0 units_failed_names= 
+2026-12-04T09:18:05Z merge exit 0 (2 s) 
+2026-12-04T09:18:07Z pack exit 0 (2 s) 
+c5363677632e361c6f0296721d12da148ef42bbb6fab1fa55bf1a59a167b8fa0  results-hqc-x86-summary.tar.gz
+replicate: archive 801cbc116c5cde832dcc15eeefa055928cefbd3d0cf55b53073b552a0a18c0cb
+replicate: kem-validate 7e459afe6f5cb5c8b884da96266df151a181a1c1583739ed5777f1b7d1f4de93
+replicate: summary c5363677632e361c6f0296721d12da148ef42bbb6fab1fa55bf1a59a167b8fa0  results-hqc-x86-summary.tar.gz
+== 2026-12-04T09:18:07Z hqc-diag-queue done

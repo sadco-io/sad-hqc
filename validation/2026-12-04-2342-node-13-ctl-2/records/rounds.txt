@@ -1,0 +1,10 @@
+# python3 -I crates/sad-kem-validate/tools/per-round-z.py <ctl-2>/timing hqc51ctl
+unit                                                                       all   crop | per round
+hqc51ctl-hqc-5-v5.1-step-mul-clustered-vs-spread-sym                     +2.59 p100   |  -0.03  +2.16  +2.36
+hqc51ctl-hqc-5-v5.1-step-mul-clustered-vs-spread-sym-aa                  -2.20 p90    |  -2.37  -0.12  -1.33
+hqc51ctl-hqc-5-v5.1-step-mul-clustered-vs-spread-sym-plantdep            -8.57 p99.9  |  -4.51  -5.36  -4.97
+hqc51ctl-hqc-5-v5.1-step-mul-clustered-vs-spread-sym-plantdep52         -64.42 p99    | -35.18 -36.35 -40.05
+hqc51ctl-hqc-5-v5.1-step-mul-zero-vs-random-sym                          -2.21 p60    |  -0.17  +0.01  -3.68
+hqc51ctl-hqc-5-v5.1-step-mul-zero-vs-random-sym-aa                       -0.84 p99.9  |  +0.11  +0.30  -1.87
+hqc51ctl-hqc-5-v5.1-step-mul-zero-vs-random-sym-plantdep                -10.28 p99    |  -5.92  -6.57  -5.33
+hqc51ctl-hqc-5-v5.1-step-mul-zero-vs-random-sym-plantdep52              -65.22 p99.9  | -35.64 -39.56 -37.76

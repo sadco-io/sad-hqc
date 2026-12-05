@@ -1,0 +1,9 @@
+group=timing
+command=run-remote.sh timing
+exit=0
+start=2026-12-04T10:14:14Z
+end=2026-12-04T10:27:19Z
+seconds=785
+units=3864
+units_failed=0
+units_failed_names=

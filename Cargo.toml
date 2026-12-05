@@ -1,0 +1,87 @@
+[package]
+name = "sad-hqc"
+description = "HQC-5 (HQC-256) key encapsulation as specified in HQC v5.1 of 2026-11-09: portable, no_std, no unsafe code, written to be constant-time (conditions and open results in the README). Not audited."
+# Set explicitly rather than inherited from a workspace, so that the manifest is the same in
+# this crate's own repository and in a workspace that includes it. Not published until the
+# owner approves it (`publish = false`).
+version = "0.0.1"
+authors = ["Sadco Security Team"]
+edition = "2021"
+license = "MIT OR Apache-2.0"
+publish = false
+repository = "https://github.com/sadco-io/sad-hqc"
+documentation = "https://docs.rs/sad-hqc"
+rust-version = "1.88"
+readme = "README.md"
+# Refuses to compile this crate at opt-level 0, and when it does not run (docs/BUILD.md);
+# see `build.rs`.
+build = "build.rs"
+keywords = ["hqc", "kem", "post-quantum", "key-encapsulation", "no-std"]
+categories = ["cryptography", "no-std"]
+# What the `.crate` holds: the code, its tests and tools, the evidence a user can rerun (the
+# assembly lists, the vectors' digests), and the documentation. Not in it: `validation/`
+# (the per-run timing reports, for the repository only), `deny.toml`, `release.toml`,
+# `.github/`.
+include = [
+    "/Cargo.toml",
+    "/build.rs",
+    "/README.md",
+    "/CHANGELOG.md",
+    "/SECURITY.md",
+    "/NOTICE",
+    "/LICENSE-MIT",
+    "/LICENSE-APACHE",
+    "/docs/*.md",
+    "/src/**/*.rs",
+    "/examples/*.rs",
+    "/tests/*.rs",
+    "/tools/*.py",
+    "/tools/asm-allow.txt",
+    "/tools/asm-reasons.txt",
+    "/vectors/LICENSE",
+    "/vectors/*.digests",
+]
+
+[dependencies]
+# 1.7 or later: the oldest release built and tested here (1.7.0; the checks ran with
+# 1.9.2). `ZeroizeOnDrop` needs 1.5.
+zeroize = { version = "1.7", default-features = false }
+# SHA-3 (FIPS 202) without default features (no_std) and WITHOUT `asm`: that feature
+# switches keccak 0.1 to its ARMv8 assembly for every crate of the build that uses it.
+# `zeroize` makes the Keccak state wipe itself when dropped. 0.10.9 is the release the
+# checks ran with, and the only one built here.
+sha3 = { version = "0.10.9", default-features = false, features = ["zeroize"] }
+
+[features]
+# Exposes internal steps (the product in R, the samplers, the decoders) for the examples
+# that time them and that wrap them for reading the compiled code, and for step-level
+# tests. Not a stable interface: it may change in any release. Never enable in a product
+# build.
+unstable-internals = []
+# There is no feature that lets this crate compile at opt-level 0: features are unified
+# across a build (any crate could enable one for all) and `--all-features` enables every
+# one. The opt-out for debugging this crate is a rustc flag,
+# `RUSTFLAGS="--cfg sad_hqc_dangerous_allow_opt_level_0"` (docs/BUILD.md).
+
+[package.metadata.docs.rs]
+# The default features only: `unstable-internals` is not a public interface. docs.rs sets
+# DOCS_RS, and rustdoc builds with `cfg(doc)`, so the opt-level guard does not refuse it.
+all-features = false
+
+[[example]]
+name = "bench"
+required-features = ["unstable-internals"]
+
+[[example]]
+name = "asm_probe"
+required-features = ["unstable-internals"]
+
+# The debug profile the README prescribes ("Warnings: what the caller must do"); the CI's
+# debug-profile tests and the assembly check's `dev` level use it. In a workspace that
+# includes this crate, these lines belong in the workspace root's Cargo.toml instead.
+[profile.dev.package.sad-hqc]
+opt-level = 3
+[profile.dev.package.sha3]
+opt-level = 3
+[profile.dev.package.keccak]
+opt-level = 3

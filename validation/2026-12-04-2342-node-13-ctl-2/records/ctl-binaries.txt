@@ -1,0 +1,7 @@
+== 2026-12-04T23:42:16Z hqc-ctl-queue
+kem-x86-ctl.tar.gz: b7d3b0dd154b05bad8f2a3d01c9e6814badf1bb696e619ace59767b2074b5420
+== 2026-12-05T00:12:08Z end: exit 0
+kem-validate 33f8961eddae2b525e5e462737641585deeb25bdf5306504550f987844a032f0
+summary 1ef78c97325524610df72114e82827e6c17980a4c7730b2cf9cb496987da0eef  results-hqc-x86-summary.tar.gz
+full 3e3ab4e268ee19d31ecfc56de6fbf16fd5a6a162b445e4f87032f1f42621f3fe  results-hqc-x86-full.tar.gz
+== 2026-12-05T00:12:08Z hqc-ctl-queue done

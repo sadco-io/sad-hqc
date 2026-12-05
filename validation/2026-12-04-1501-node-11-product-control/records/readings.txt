@@ -1,0 +1,27 @@
+controls: as required
+== step-mul-zero-vs-random
+  base: absent
+  -samecontent (no A/A twin): absent
+  -sym: 1.08 / 2.40, against A/A 1.15 / 1.31 does not flag
+  -sym-plantdep52, against the -sym A/A run: 34.00 / 63.11, against A/A 23.54 / 44.78 FLAGS
+  -sym-plantdep (13 steps, reported), against the -sym A/A run: 5.01 / 7.94, against A/A 3.49 / 5.77 FLAGS
+  -sym A/A run: 1.38 / 0.88 passes
+  plant: largest Z -63.11 at p99.9 (random class slower); against the -sym A/A run by crop: -37.77 -44.78 -44.71 -42.90 -40.48 -35.99 -31.71 -27.49 -23.62
+  13-step plant (reported): largest Z -7.94 at p99.9 (random class slower); against the -sym A/A run by crop: -4.35 -5.77 -5.27 -5.13 -4.31 -3.69 -3.78 -3.00 -2.17
+  reading: N: no difference (valid, the symmetric form does not flag; addendum 13)
+  -sym Z by round (largest |Z| crop): 1: +1.92, 2: +1.96, 3: +1.67
+  plant Z by round (largest |Z| crop): 1: -37.18, 2: -35.38, 3: -37.04
+  13-step plant Z by round (largest |Z| crop): 1: -2.76, 2: -5.82, 3: -5.49
+== step-mul-clustered-vs-spread
+  base: absent
+  -samecontent (no A/A twin): absent
+  -sym: 1.88 / 2.43, against A/A 0.88 / 1.67 does not flag
+  -sym-plantdep52, against the -sym A/A run: 32.15 / 57.09, against A/A 23.51 / 41.82 FLAGS
+  -sym-plantdep (13 steps, reported), against the -sym A/A run: 1.20 / 4.66, against A/A 1.91 / 4.70 FLAGS
+  -sym A/A run: 1.95 / 2.05 passes
+  plant: largest Z -57.09 at p99.9 (random class slower); against the -sym A/A run by crop: -37.87 -41.82 -40.68 -39.99 -39.22 -37.69 -35.73 -34.17 -32.56
+  13-step plant (reported): largest Z -4.66 at p100 (random class slower); against the -sym A/A run by crop: -4.70 -4.68 -3.56 -3.61 -3.10 -1.56 -0.33 +1.03 +0.35
+  reading: N: no difference (valid, the symmetric form does not flag; addendum 13)
+  -sym Z by round (largest |Z| crop): 1: +0.91, 2: +1.51, 3: +3.28
+  plant Z by round (largest |Z| crop): 1: -34.96, 2: -34.46, 3: -29.58
+  13-step plant Z by round (largest |Z| crop): 1: -4.07, 2: -1.91, 3: -2.88

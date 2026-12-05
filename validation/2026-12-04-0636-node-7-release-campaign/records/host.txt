@@ -1,0 +1,15 @@
+date: 2026-12-04T06:36:26Z
+archive: 801cbc116c5cde832dcc15eeefa055928cefbd3d0cf55b53073b552a0a18c0cb  kem-x86.tar.gz
+content digest (packed): a7650579806ed73e447a0218934b463fd2f9eb27c9c637f6090e6cb2eddc6010
+image: rust:1.100.0-bookworm sha256:75d26c23c24cc6ea1cdabf0714a6bff8fd7bf3248716043fd7ae86dac7f41b94 amd64
+docker: 29.1.3
+host: Linux 7.0.0-1018-aws x86_64
+cpu: AMD EPYC 9R45 96-Core Processor
+cpus: 96
+governor: performance
+boost at the start: 0
+DOITM: not applicable: AuthenticAMD has no DOITM (an Intel mode)
+settings: CORES=2-93 ROUNDS=3 DIFF_SCALE=full PLATFORM= DOCKER_ARGS= NICE=
+boost before timing: 0
+boost after timing: 0
+boost at the end: 0

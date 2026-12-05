@@ -1,0 +1,29 @@
+# python3 -I crates/sad-kem-validate/tools/both-readings.py --control -sym-plantdep52 <ctl-2>/merged-timing/timing-merge.jsonl <ctl-2>/timing
+# (addendum 13's readings, node-11's archive; a diagnostic here, not a test of any addendum)
+controls: as required
+== step-mul-zero-vs-random
+  base: absent
+  -samecontent (no A/A twin): absent
+  -sym: 2.19 / 2.21, against A/A 1.70 / 1.15 does not flag
+  -sym-plantdep52, against the -sym A/A run: 39.58 / 65.22, against A/A 26.94 / 45.52 FLAGS
+  -sym-plantdep (13 steps, reported), against the -sym A/A run: 4.73 / 10.28, against A/A 2.84 / 6.73 FLAGS
+  -sym A/A run: 1.18 / 0.84 passes
+  plant: largest Z -65.22 at p99.9 (random class slower); against the -sym A/A run by crop: -38.11 -45.52 -44.78 -42.03 -39.06 -34.75 -28.77 -23.41 -18.15
+  13-step plant (reported): largest Z -10.28 at p99 (random class slower); against the -sym A/A run by crop: -5.13 -6.59 -6.70 -6.73 -6.25 -5.53 -5.11 -3.96 -3.16
+  reading: N: no difference (valid, the symmetric form does not flag; addendum 13)
+  -sym Z by round (largest |Z| crop): 1: +2.62, 2: -2.62, 3: -3.68
+  plant Z by round (largest |Z| crop): 1: -35.64, 2: -39.64, 3: -37.98
+  13-step plant Z by round (largest |Z| crop): 1: -5.98, 2: -6.67, 3: -5.38
+== step-mul-clustered-vs-spread
+  base: absent
+  -samecontent (no A/A twin): absent
+  -sym: 2.18 / 2.59, against A/A 1.58 / 3.02 does not flag
+  -sym-plantdep52, against the -sym A/A run: 14.41 / 64.42, against A/A 13.23 / 44.37 FLAGS
+  -sym-plantdep (13 steps, reported), against the -sym A/A run: 2.95 / 8.57, against A/A 2.00 / 4.93 FLAGS
+  -sym A/A run: 1.08 / 2.20 passes
+  plant: largest Z -64.42 at p99 (random class slower); against the -sym A/A run by crop: -36.96 -44.31 -44.37 -44.15 -42.84 -42.70 -41.78 -41.04 -40.76
+  13-step plant (reported): largest Z -8.57 at p99.9 (random class slower); against the -sym A/A run by crop: -4.93 -4.86 -4.74 -3.83 -1.02 +0.13 +0.26 -0.55 -0.37
+  reading: N: no difference (valid, the symmetric form does not flag; addendum 13)
+  -sym Z by round (largest |Z| crop): 1: +1.58, 2: +2.16, 3: +2.36
+  plant Z by round (largest |Z| crop): 1: -35.18, 2: -37.11, 3: -40.05
+  13-step plant Z by round (largest |Z| crop): 1: -4.83, 2: -5.47, 3: -4.97

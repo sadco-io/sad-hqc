@@ -1,0 +1,9 @@
+x86_64-linux o3: branch 226, indexed 587, mul 105, select 34, stop 12, vartime 39; functions reached 62
+x86_64-linux o2: branch 261, indexed 722, mul 105, select 52, stop 12, vartime 72; functions reached 62
+x86_64-linux o1: branch 379, indexed 513, mul 106, select 146, stop 15, vartime 53; functions reached 72
+x86_64-linux os: branch 343, indexed 195, mul 112, select 55, stop 15, vartime 54; functions reached 108
+x86_64-linux oz: branch 259, indexed 146, mul 127, select 54, stop 16, vartime 59; functions reached 183
+x86_64-linux dev: branch 360, indexed 608, mul 105, select 95, stop 17, vartime 39; functions reached 65
+5553 items; 0 problems
+not entered (stops): allocator 26, library 12, panic 43, unwind 6
+PASS

@@ -1,0 +1,1 @@
+asm-check.py --archs x86_64-linux --levels all: exit 0

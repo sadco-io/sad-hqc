@@ -1,0 +1,19 @@
+== 2026-12-04T15:55:24Z hqc-why-queue
+kem-x86-why.tar.gz: 5e43193e7c6b17198d9ccc230d2a06bc6a7de00aee0f5284d9ff8a1cb5e62c33
+== 2026-12-04T16:40:39Z end: exit 0
+group=pack
+command=run-remote.sh pack
+exit=0
+start=2026-12-04T16:40:36Z
+end=2026-12-04T16:40:39Z
+seconds=3
+== 2026-12-04T16:40:39Z queue done
+2026-12-04T15:57:29Z build exit 0 (125 s) units=2 units_failed=0 units_failed_names= 
+2026-12-04T16:40:35Z timing exit 0 (2586 s) units=9660 units_failed=0 units_failed_names= 
+2026-12-04T16:40:36Z merge exit 0 (1 s) 
+2026-12-04T16:40:39Z pack exit 0 (3 s) 
+70eec12579094ed01730a1f02382780bf30597be7418f0a2752d2b39fcb990b6  results-hqc-x86-summary.tar.gz
+kem-validate 11f090a21ab26d18f119d34b89780e2f5ebf34a228acfd0331b617368c65e947
+summary 70eec12579094ed01730a1f02382780bf30597be7418f0a2752d2b39fcb990b6  results-hqc-x86-summary.tar.gz
+full 4930866eb68568b5c9527dc376b759e30c56ff410bcc3fa1832d86801583fbfd  results-hqc-x86-full.tar.gz
+== 2026-12-04T16:40:40Z hqc-why-queue done
