@@ -27,8 +27,8 @@ them; the raw results are not in the repository (hashes below).
 | C | as A | `386f9dd9…` | 3,036 | none |
 | E | instrumented: buffer placement; u = 0 and one-word u in decapsulation | `8a027668…` (only the harness differs; sad-hqc source unchanged) | 5,244 | product: none; chosen u: **pass** |
 
-(Product sizes: the shift at the median by the count method, fixed class slower;
-`records/readings.txt`.)
+(Product sizes: the displacement at the warm-up's p50 cutoff by the count method, fixed
+class slower; `records/readings.txt`, which gives the p99.9 differences beside it.)
 
 ## Result
 
@@ -36,9 +36,11 @@ them; the raw results are not in the repository (hashes below).
   product tests flagged at node-13's size (+80.8 ± 3.4 and +75.7 ± 3.2 ns of 1.03 ms; Z
   +40.5 and +39.5; 28.7 and 27.6 against their A/A runs), the difference positive in 97 and
   98 % of the 276 processes. Every phase was valid.
-- **By phase, not by time.** The size was flat within each phase (round to round, and
-  against each process's start time) and changed only between phases: about +80, then
-  about +15 for the next 80 minutes, then none (`records/product-by-time.txt`). Rerun-1,
+- **By phase, not by time.** No phase shows a consistent decline over its three rounds or
+  with each process's start time; the phase averages differ: about +80, then about +15 for
+  the next 80 minutes, then no difference detected (`records/product-by-time.txt`). With
+  three rounds per phase, gaps between them and a fixed order of phases, the records do not
+  say when or how the size changed. Rerun-1,
   also a new boot with the rows first and the same inputs as phase A, showed none; so the
   time since boot does not explain it, nor do the inputs or the test names.
 - **No cause is recorded.** Microcode, settings and kernel were the same in every phase;
@@ -46,8 +48,9 @@ them; the raw results are not in the repository (hashes below).
   product buffers' place within their pages was the same for both classes in every process.
   The physical memory placement and the processor's internal state were not recorded.
 - **Decapsulation of a chosen u: all four tests pass** (u = 0 and one nonzero word against
-  a random ciphertext, from the seed and with the expanded key; no rerun owed). A class
-  slower by about 55 to 60 ns (seed) or 28 to 30 ns (expanded key) would have been flagged.
+  a random ciphertext, from the seed and with the expanded key; no rerun owed). Their
+  sensitivity scale, about 4.5 standard errors over processes at p99.9, is about 55 to 60 ns
+  (seed) or 28 to 30 ns (expanded key); not a guaranteed detection threshold.
   They ran in phase E, where the product tests also showed nothing.
 - **The sampler's "cannot open /proc/…/cmdline" lines** (344 in the queue log) are processes
   that exited between listing and reading; every product and chosen-u unit was sampled

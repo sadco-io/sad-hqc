@@ -173,3 +173,28 @@ stated. Its findings (K-1 to K-10) concerned statements and packaging, not code:
   last edit and compared file by file with the one tested. The source comments now point at
   `docs/`, and the stack figure in `src/lib.rs` reads 18 to 19 KB (comments only; the
   release binary is byte-identical).
+
+**Fourth review, from outside** (another AI model, not the earlier reviewer, given the crate,
+the timing harness, the validation documents and the summary archives of node-13 and
+node-14). It recomputed the product rows of both sessions and the four chosen-u rows from the
+archives and reproduced the published figures to their displayed precision. It found no
+defect, and a 0.0.1 release with the open item disclosed defensible. Its corrections of
+precision, each checked against the records here:
+
+- The product's difference was large in two sessions (node-13, node-14's first phase) and
+  smaller in two phases; the README's table said "one session". Quiet runs read "no
+  difference detected".
+- The "median" figures are displacements estimated at the warm-up's p50 cutoff, not medians
+  of the measured distribution; the p99.9 differences are now given beside them, "across the
+  whole distribution" became "across several thresholds, including near the median", and
+  no constancy within a phase is claimed beyond what three rounds resolve.
+- A real y's positions are sampled, so it is overwhelmingly likely, not always, to be
+  spread; node-14's fifth phase ran another binary.
+- The whole-operation tests take 2,000 measurements per process in all (16,000 in one),
+  about half per class, not 2,000 per class.
+- The samplers' step tests had no planted control.
+- The chosen-u rows' 55 to 60 and 28 to 30 ns are sensitivity scales, not guaranteed
+  detection thresholds.
+
+It proposed two experiments, recorded as planned, not run
+([TIMING.md](TIMING.md#the-carry-less-product-open)).

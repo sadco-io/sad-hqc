@@ -18,7 +18,8 @@ For `sad-hqc` 0.0.1, on one AMD EPYC 9R45 (Zen 5), boost off, rustc 1.100.0:
   generation, 1.33 ms), 55 ns (encapsulation, 2.44 ms) or 60 to 95 ns (decapsulation, 3.6 to
   5.0 ms) would have been flagged; 25 to 30 ns in the longest test.
 - **Reed-Solomon decoding, Reed-Muller decoding, the vector from a support and the samplers
-  show no difference** in the symmetric harness, each with its planted control seen.
+  show no difference** in the symmetric harness, each decoding and vector test with its
+  planted control seen (the samplers had no planted control).
 - **Correctness on the package itself.** The crate's tests (the full known-answer file
   among them), the stack probe in release and the prescribed debug profile, and the assembly
   check (`x86_64-linux`, six levels, 5,553 items, 0 problems) pass natively on the unpacked
@@ -29,11 +30,12 @@ For `sad-hqc` 0.0.1, on one AMD EPYC 9R45 (Zen 5), boost off, rustc 1.100.0:
 
 - **The carry-less product's two step tests are open.** In the release-candidate session
   both flagged, the fixed class (an all-zero operand; a clustered support) later by about 60
-  to 90 ns of 1.03 ms across its whole distribution. The rerun the rule required, in a new
-  session with the same binary, showed nothing. The rule ("a difference in either run: open")
-  was written before the run, and is applied as written. A diagnostic in a third session
-  (node-14) showed it again at the same size when the tests ran first, then about 15 ns,
-  then none, from one phase to the next; constant within each phase, cause not recorded.
+  to 90 ns of 1.03 ms across several thresholds, including near the median. The rerun the
+  rule required, in a new session with the same binary, detected no difference. The rule
+  ("a difference in either run: open") was written before the run, and is applied as
+  written. A diagnostic in a third session (node-14) showed it again at the same size when
+  the tests ran first, then about 15 ns, then no difference detected, from one phase to the
+  next; cause not recorded.
 - **Decapsulation of a chosen u only where the product showed nothing.** A sender can make
   decapsulation multiply by a near-zero operand (u = 0, or one nonzero word). Four tests of
   it passed in node-14, in a phase where the product tests also showed nothing; in a
@@ -110,7 +112,7 @@ documentation cites:
 | F-51 | node-13: the slot-0 diagnostics; entry 0 slower again over the plain rule only; varies across the stored entries |
 | F-52 | node-13 and its rerun: the product's tests flag, then show nothing; open by the rule |
 | F-53 | node-14: the product's tests flag in a new session run first (reading XA) |
-| F-54 | node-14: the size by phase and by time; constant within a phase; no cause recorded |
+| F-54 | node-14: the size by phase and by time; no consistent change within a phase at three rounds' resolution; no cause recorded |
 | F-55 | node-14: decapsulation of u = 0 and of a one-word u, four tests pass |
 
 ## Not yet published

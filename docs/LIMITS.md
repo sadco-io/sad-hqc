@@ -2,17 +2,20 @@
 
 The README's "Known limits" in full.
 
-- **No audit, and no review by a third party.** Three independent reviews were made within
-  the project, by one reviewer who wrote none of the crate; this version answers them
+- **No audit, and no review by a person outside the project.** Three independent reviews
+  were made within the project, by one reviewer who wrote none of the crate, and a fourth,
+  outside review re-examined the product's timing findings; this version answers them
   ([HISTORY.md](HISTORY.md)).
 - **Two timing tests are open.** The carry-less product's step tests showed a difference of
-  about 60 to 90 ns of 1.03 ms in one session and none on the rerun the rule required; a
-  diagnostic in a third session showed it at that size, then about 15 ns, then none, from
-  one phase to the next. By the rule they stay open; no cause is recorded
-  ([TIMING.md](TIMING.md#the-carry-less-product-open)). Decapsulation of a ciphertext with
-  u = 0 or one nonzero word of u (which a sender can supply) passed its four tests, but in
-  a phase where the product's difference was absent; in a session where it is present,
-  that case is untested.
+  about 60 to 90 ns of 1.03 ms in one session and no difference was detected on the rerun the
+  rule required; a diagnostic in a third session showed it at that size, then about 15 ns,
+  then no difference detected, from one phase to the next. By the rule they stay open; no
+  cause is recorded ([TIMING.md](TIMING.md#the-carry-less-product-open)). Decapsulation of a
+  ciphertext with u = 0 or one nonzero word of u (which a sender can supply) passed its four
+  tests, but in a phase where the product's difference was absent; in a session where it is
+  present, that case is untested. Two experiments are planned, not run: one against two
+  products per timed interval in a session that shows the shift, and the expanded-key
+  chosen-u rows beside a product baseline that shows it at the same time.
 - **The timing harness, its input archives and the raw results are not yet published**, nor
   is the independent implementation the differential compared against. The timing and
   differential results can be read in the repository's `validation/` directory, and compared

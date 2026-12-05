@@ -16,7 +16,7 @@ The crate's README is short. The detail it summarises is here, in the package.
 | [SPEC-NOTES.md](SPEC-NOTES.md) | the points of the v5.1 text that needed a decision, and what confirms each |
 | [PROVENANCE.md](PROVENANCE.md) | where every shipped file and constant comes from |
 | [LIMITS.md](LIMITS.md) | what is not done |
-| [HISTORY.md](HISTORY.md) | how the crate came to be, and the three reviews |
+| [HISTORY.md](HISTORY.md) | how the crate came to be, and the four reviews |
 
 The per-run timing reports, with the rules written before each run and the commands to
 reproduce them, are in the repository's `validation/` directory, which is not in the

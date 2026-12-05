@@ -28,16 +28,20 @@ the timing harness and the raw results, which are not yet published (`validation
     p50 0.3 to 0.45 d for the whole operations and 0.24 to 0.6 d for the product.
   - "Would flag" is the slowdown of one class, throughout its distribution, that would have
     reached the threshold (the third review's recomputation, two methods; the larger is
-    given). The p50 figure the records call "resolution" (4.5 standard errors of the
-    statistic at p50) is smaller by a factor of 1.1 to 2 and is not a bound on a slowdown.
+    given). It is a sensitivity scale, about 4.5 standard errors over processes, for a
+    persistent shift with comparable variance, not a guaranteed detection threshold. The
+    p50 figure the records call "resolution" (4.5 standard errors of the statistic at p50)
+    is smaller by a factor of 1.1 to 2 and is not a bound on a slowdown.
   - A difference smaller than "would flag" is not excluded. These are measurements in one
     process on one processor model; they are not a proof of constant-time behaviour.
 
 ## Whole operations: no difference (node-13, this version's code)
 
-21 tests, one session, 2,000 measurements per class in each of 276 processes (552,000 per
-test; 16,000 per process in the longest). The classes vary the seed, the key (drawn per
-process from 32), the encapsulation coins, the ciphertext (valid, altered, random,
+21 tests, one session, 276 processes. Each process takes 2,000 measurements of a test
+(16,000 in one, expanded-key decapsulation with the repeated ciphertext drawn per process),
+the class of each drawn at random, so about half in each class: 552,000 measurements per
+test, 4,416,000 in that one. The classes vary the seed, the key (drawn per process from 32),
+the encapsulation coins, the ciphertext (valid, altered, random,
 constructed with 0, 1, 29 or 90 wrong Reed-Solomon symbols or 159 Reed-Muller errors), and
 the repeated ciphertext (drawn per process from the harness's eight stored ones).
 `generate_key_pair_with` and `encapsulate_with` are among them.
@@ -59,11 +63,13 @@ near-zero operand, the condition of the open rows below. Decapsulation multiplie
 ciphertext's u, which a sender chooses, by the secret y before any check, so a sender can
 make one (u = 0, or a u with one nonzero word). Four rows test it (node-14, phase E: u = 0
 and one nonzero word, each against a random ciphertext, from the seed and with the expanded
-key, 276 processes): **all four pass**, by the rule and against their A/A runs. A class slower
-throughout by about 55 to 60 ns (from the seed, 4.95 ms) or 28 to 30 ns (expanded key,
-3.63 ms) would have been flagged. **But they ran in a phase where the product's own tests
-also showed nothing**, so they do not show what decapsulation does in a session where the
-product's difference is present (below).
+key, 276 processes): **all four pass**, by the rule and against their A/A runs. Their
+sensitivity scale is about 55 to 60 ns (from the seed, 4.95 ms) or 28 to 30 ns (expanded
+key, 3.63 ms): about 4.5 standard errors over processes at p99.9, the size of a persistent
+shift with comparable variance that would be expected to flag, not a guaranteed detection
+threshold. **But they ran in a phase where the product's own tests also showed nothing**,
+so they do not show what decapsulation does in a session where the product's difference is
+present (below).
 
 ## One repeated stored ciphertext
 
@@ -106,8 +112,9 @@ difference as its control.
 The product in R (`poly::mul`, 1.03 ms per product on this machine), with one operand
 varied: **all-zero against random**, and **a support of the secret's weight inside three
 words (clustered) against one spread over all 901 words**. No key has a zero y, and a real y
-is always spread: these tests show whether the product's time depends on the content of its
-operand at all, not how much two real keys differ.
+has a fixed weight with its positions sampled at random, so it is overwhelmingly likely to be
+spread: these tests show whether the product's time depends on the content of its operand at
+all, not how much two real keys differ.
 
 | Session | Per process | All-zero against random | Clustered against spread | Control |
 |---|---|---|---|---|
@@ -122,15 +129,20 @@ operand at all, not how much two real keys differ.
 | node-14 D and B: later in that session | 3 x 10^4 | shown, small: +16.5, +16.2 | shown, small: +14.2, +17.1 | 52 steps, seen |
 | node-14 C and E: later still | 3 x 10^4 | none (+1.6, +2.3) | none (+1.1, −0.6) | 52 steps, seen |
 
-(Differences of the cropped means at p99.9, fixed class slower = +. Node-10, node-11 and
-node-13 ran the same instructions for the product and the tests, compared in their
-binaries.)
+(Differences of the cropped means at p99.9, fixed class slower = +; "none" means no
+difference detected. Node-10, node-11 and node-13 ran the same instructions for the product
+and the tests, compared in their binaries; node-14's first four phases ran node-13's
+binary.)
 
 - **Node-13.** In both tests the fixed class (all-zero; clustered) was slower, **by about 60
-  to 90 ns of 1.03 ms across its whole distribution**, the median included (about 200
-  cycles). Estimated from the counts below each threshold: +88 ± 3.4 ns and +72 ± 3.5 ns at
-  the median. The cropped means read +82.5 and +65.9 ns at p99.9, and +22.8 and +20.1 ns at
-  p50, as the same statistic reads a constant 70 ns plant as 17 to 42 ns at p50. It was in
+  to 90 ns of 1.03 ms across several thresholds, including near the median** (about 200
+  cycles): the cropped means differ by +82.5 and +65.9 ns at p99.9, and the displacement
+  estimated from the counts below the warm-up's p50 cutoff is +88 ± 3.4 and +72 ± 3.5 ns.
+  That estimate is taken at a threshold fixed by the warm-up, not at the median of the
+  measured distribution, and its error (one standard error over processes, within this run)
+  leaves out that of the local-density approximation; it supports a broad shift, not an
+  equal shift at every quantile. The cropped means read +22.8 and +20.1 ns at p50, as the
+  same statistic reads a constant 70 ns plant as 17 to 42 ns at p50. It was in
   every round, on every group of cores and in most processes on their own; the A/A runs
   pass. The controls were seen; for the all-zero test only by 4.73 against 4.5, because the
   difference cancels most of the plant.
@@ -144,19 +156,24 @@ binaries.)
   +2.3 ns at p99.9 in node-10, node-11, the rerun and node-11's binary again: +2.6 ± 0.65 ns
   together, below the threshold, the sign of node-13. The all-zero test differs between
   sessions by more than its errors.
-- **Node-14, a diagnostic in one new session** (five phases, each a fresh build of the same
-  binary in new containers). The rows run alone and first showed the difference again at
-  node-13's size: **+81 ± 3.4 and +76 ± 3.2 ns at the median**, the fixed class later, in
-  97 % of processes. Later phases of the same session (node-13's names and inputs; node-13's
-  whole campaign) showed about +14 to +19 ns, and the last two none. Within each phase the
-  size was flat, round after round; it changed only between phases. The rerun of round 15,
-  also a new session with the rows first and the same inputs as node-14's first phase,
-  showed none, so neither the time since boot nor the inputs decide it.
-- **What is known.** The instructions of the product and of the tests were the same in every
-  session (compared in the binaries of three). The same binary, on the same inputs, showed
-  the difference in some runs and not in others, at sizes from about 15 to 90 ns, always
-  with the same sign, and constant while a run lasted. The records name no cause: the
-  processor state, physical memory placement and the binary's file pages were not
+- **Node-14, a diagnostic in one new session** (five phases, each a fresh build in new
+  containers: node-13's binary, `386f9dd9…`, in the first four; in the fifth a binary whose
+  harness differs, `8a027668…`). The rows run alone and first showed the difference again at
+  node-13's size: **+74.0 and +63.6 ns at p99.9; displacements at the warm-up's p50 cutoff
+  +81 ± 3.4 and +76 ± 3.2 ns**, the fixed class later, positive at p99.9 in 97 and 98 % of
+  processes. Later phases of the same session (node-13's names and inputs; node-13's whole
+  campaign) showed about +14 to +19 ns, and the last two no difference detected. No phase's
+  three rounds show a consistent decline (the clustered test in the first phase: +77, +64,
+  +86 ns); with three rounds per phase, gaps between them and a fixed order of phases, the
+  records give distinct phase averages, not when or how the size changed. The rerun of round
+  15, also a new session with the rows first and the same inputs as node-14's first phase,
+  detected none, so neither the time since boot nor the inputs alone decide it.
+- **What is known.** The instructions of the product and of the tests were the same in the
+  sessions whose binaries were compared (three; node-14's first four phases ran one of those
+  binaries). The same binary, on the same inputs, showed the difference in some runs and not
+  in others, at sizes from about 15 to 90 ns, always with the same sign, and with no
+  consistent change within a run at the records' resolution (three rounds). The records
+  name no cause: the processor state, physical memory placement and the binary's file pages were not
   recorded; faults, context switches and frequency did not vary with it.
 - **For a secret.** The product's instructions have no operand-dependent branch, address or
   shift (the assembly check, code K); its multiplications take secret operands, and their
@@ -165,6 +182,13 @@ binaries.)
   excluded. A sender chooses the u that decapsulation multiplies by the secret y, so a
   product whose time depends on its operands' content could be a chosen-ciphertext timing
   channel on the key. Whether node-13's difference is of that kind is not known.
+- **Next steps, planned, not run** (the fourth review's proposals). (1) In a session that
+  shows the shift, one against two products per timed interval on the same prepared
+  buffers, with a concurrent one-product baseline: a shift that doubles points to every
+  product, one that stays the same to the first call or its preparation (the second call
+  runs on warmer buffers, so neither result separates the multiplier from the memory
+  system). (2) The expanded-key chosen-u decapsulation rows, read only where the product's
+  tests show the shift at the same time; a further pass in a quiet phase adds no evidence.
 
 ### Reed-Solomon decoding: no difference with this decoder
 
