@@ -78,6 +78,18 @@ jobs:
       - run: cargo fetch
       - run: python3 -I tools/asm-check.py --self-test
       - run: python3 -I tools/asm-check.py
+      # TEMPORARY diagnostic: the listings of os and oz and the tools' versions.
+      - if: always()
+        run: |
+          mkdir -p diag
+          { objdump --version; ld --version; cc --version; ldd --version; } > diag/versions.txt 2>&1 || true
+          python3 -I tools/asm-check.py --levels os,oz --no-verify --keep-listings diag > diag/check.txt 2>&1 || true
+          cp target/asm-check/x86_64-linux-oz/release/examples/asm_probe diag/asm_probe-oz || true
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: asm-diag
+          path: diag
 
   package:
     runs-on: ubuntu-latest
