@@ -121,7 +121,11 @@ way (codegen units, LTO, `target-cpu`), at any level. The first CI run of the st
 repository found this: its toolchain step set `CARGO_INCREMENTAL=0` for every build, the
 tool inherited it, and the `x86_64-linux` `dev` build differed from the list, while the five
 release levels gave the same counts as the list's native record. With the tool setting the
-variable itself, the CI's check passes at all six levels.
+variable itself, the `dev` level matched too; 27 entries at `os` and `oz` then differed only
+in their slice hashes, because the runner's GNU objdump (binutils 2.46) spells the string
+instructions without their implied segments (the canonical spelling above, since then).
+The CI's check now passes at all six levels, as the native check in a Debian bookworm
+container (binutils 2.40) does.
 
 Opt-level 0 of `sad-hqc` is refused by the build
 ("[Warnings](../README.md#warnings-what-the-caller-must-do)"); opt-level 0 of `sha3` or

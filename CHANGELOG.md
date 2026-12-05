@@ -20,6 +20,7 @@ The first release.
 - The assembly check (`tools/asm-check.py`) and its reviewed list for rustc 1.100.0. It
   builds each optimisation level as cargo's profile builds it by default, whatever the
   environment sets (the `dev` level incrementally); other profile settings are not covered.
+  GNU objdump's listings from binutils 2.40 and 2.46 read the same.
 - A stack probe (`tests/stack_residue.rs`) and an 8 KB stack overwrite at the end of every
   public operation.
 - A build-time guard that refuses opt-level 0.
