@@ -129,8 +129,11 @@ Opt-level 0 of `sad-hqc` is refused by the build
 
 Before anything is compared, instruction text is put in one spelling: lower case, symbol
 names and layout-dependent displacements removed, addresses inside the binary masked (and on
-AArch64 the page parts above), other constants kept. This makes the LLVM and GNU listings,
-and builds that differ only in layout, compare equal (`--self-test`).
+AArch64 the page parts above), the string instructions' implied `es:` and `ds:` segments
+dropped (GNU objdump prints them up to binutils 2.40 and not in 2.46; x86-64 ignores those
+bases), other constants kept. This makes the LLVM and GNU listings, GNU listings of
+different binutils versions, and builds that differ only in layout, compare equal
+(`--self-test`).
 
 ## The reason codes
 

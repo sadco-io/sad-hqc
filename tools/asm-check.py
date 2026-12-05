@@ -344,6 +344,11 @@ def canon_insn(ins):
     ins = strip_symbols(ins)
     ins = re.sub(r'\s#\s.*$', '', ins)
     ins = ins.lower()
+    # the string instructions' implied segments: GNU objdump printed them up to binutils 2.40
+    # ("rep movs byte ptr es:[rdi],byte ptr ds:[rsi]") and not in 2.46 ("rep movs byte ptr
+    # [rdi],byte ptr [rsi]"); x86-64 ignores the es and ds bases. One spelling, without them.
+    # (An explicit cs: prefix, as in the padding "nop word ptr cs:[rax+rax]", is kept.)
+    ins = re.sub(r'(?<![0-9a-z_])(es|ds):(?=\[)', '', ins)
     ins = re.sub(r'\s*([,\[\]+\-*:])\s*', r'\1', ins)
     ins = re.sub(r'\s+', ' ', ins).strip()
     # GNU spells a memory operand without a displacement "[rax+rax*1+0x0]"
@@ -1410,6 +1415,11 @@ SELF_TEST = [
      'nop    WORD PTR cs:[rax+rax*1+0x0] ; mov    r12d,0xffff ; shl    r12,cl'),
     ('mov w1, #0x8 ; =8 ; bl 0x1000014d0 <__rustc::__rust_alloc> ; cbz x0, 0x10000420c <sad_hqc::f+0xb00>',
      'mov w1, #0x8 ; bl 0x1000014d0 <__rust_alloc> ; cbz x0, 0x10000420c <sad_hqc::f+0xb00>'),
+    # GNU binutils 2.40 and 2.46: the string instructions' implied segments; LLVM likewise
+    ('xor eax,eax ; rep stos BYTE PTR es:[rdi],al ; rep movs QWORD PTR es:[rdi],QWORD PTR ds:[rsi]',
+     'xor eax,eax ; rep stos BYTE PTR [rdi],al ; rep movs QWORD PTR [rdi],QWORD PTR [rsi]'),
+    ('rep movsb byte ptr es:[rdi], byte ptr [rsi] ; mov rax, rbx ; jb 0x10 <f>',
+     'rep movsb byte ptr [rdi], byte ptr [rsi] ; mov rax, rbx ; jb 0x10 <f>'),
     ('movabs rax, 0x3fffffffffffffff ; lea rcx, [rip + 0x1234] # 0x21f000 ; call 0x21cc00 <sad_hqc::rs::encode>',
      'movabs rax,0x3fffffffffffffff ; lea    rcx,[rip+0x1234]        # 21f000 <x> ; call   21cc00 <sad_hqc::rs::encode>'),
     # layout: the same code at another place in the binary
