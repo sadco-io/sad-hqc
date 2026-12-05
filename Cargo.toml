@@ -50,7 +50,7 @@ zeroize = { version = "1.7", default-features = false }
 # switches keccak 0.1 to its ARMv8 assembly for every crate of the build that uses it.
 # `zeroize` makes the Keccak state wipe itself when dropped. 0.10.9 is the release the
 # checks ran with, and the only one built here.
-sha3 = { version = "0.10.9", default-features = false, features = ["zeroize"] }
+sha3 = { version = "0.12.0", default-features = false, features = ["zeroize"] }
 
 [features]
 # Exposes internal steps (the product in R, the samplers, the decoders) for the examples
