@@ -262,17 +262,34 @@ def cross_rustflags(stubs):
     return {'CARGO_ENCODED_RUSTFLAGS': '\x1f'.join(flags)}
 
 
+def cargo_env(level, base):
+    """The environment of a level's build: what it inherits that changes the compiled code is
+    removed (rustc flags, and cargo's profile and incremental settings given as variables),
+    then each level is built as its profile builds by default. Incremental compilation splits
+    a crate into codegen units differently, and so changes the code that is inlined where: the
+    dev profile compiles incrementally unless told otherwise (CARGO_INCREMENTAL=1 here), the
+    release profile does not (0). A CI that sets CARGO_INCREMENTAL=0 for every build made the
+    dev level differ from the reviewed list (docs/ASSEMBLY.md, "The builds")."""
+    env = {k: v for k, v in base.items()
+           if k not in ('RUSTFLAGS', 'CARGO_ENCODED_RUSTFLAGS', 'CARGO_INCREMENTAL',
+                        'CARGO_BUILD_RUSTFLAGS', 'CARGO_BUILD_INCREMENTAL')
+           and not k.startswith('CARGO_PROFILE_')}
+    if LEVELS[level] is not None:
+        env['CARGO_PROFILE_RELEASE_OPT_LEVEL'] = LEVELS[level]
+        env['CARGO_INCREMENTAL'] = '0'
+    else:
+        env['CARGO_INCREMENTAL'] = '1'
+    return env
+
+
 def build(arch, level):
-    env = dict(os.environ)
+    env = cargo_env(level, os.environ)
     tdir = os.path.join(target_dir(), f'{arch}-{level}')
     env['CARGO_TARGET_DIR'] = tdir
-    env.pop('RUSTFLAGS', None)
-    env.pop('CARGO_ENCODED_RUSTFLAGS', None)
     cmd = ['cargo', 'build', '--offline', '-q', '-p', 'sad-hqc', '--example', 'asm_probe',
            '--features', feature_name()]
     if LEVELS[level] is not None:
         cmd.append('--release')
-        env['CARGO_PROFILE_RELEASE_OPT_LEVEL'] = LEVELS[level]
         profile = 'release'
     else:
         cmd += DEV_CONFIG
@@ -1793,6 +1810,16 @@ def self_test():
     report(len(DEV_CONFIG) == 6 and lines == [f'profile.dev.package.{p}.opt-level=3'
                                               for p in ('sad-hqc', 'sha3', 'keccak')],
            'J-1: the dev level sets sad-hqc, sha3 and keccak at opt-level 3, nothing else:', lines)
+    # Each level builds as its profile does by default, whatever the environment says: the
+    # dev level incrementally, the release levels not; no inherited flags or profile settings
+    inherited = {'CARGO_INCREMENTAL': '0', 'CARGO_PROFILE_DEV_CODEGEN_UNITS': '1',
+                 'CARGO_PROFILE_RELEASE_LTO': 'fat', 'RUSTFLAGS': '-C target-cpu=native',
+                 'CARGO_BUILD_RUSTFLAGS': '-g', 'PATH': '/bin'}
+    dev, o3 = cargo_env('dev', inherited), cargo_env('o3', dict(inherited, CARGO_INCREMENTAL='1'))
+    report(dev == {'PATH': '/bin', 'CARGO_INCREMENTAL': '1'}
+           and o3 == {'PATH': '/bin', 'CARGO_INCREMENTAL': '0', 'CARGO_PROFILE_RELEASE_OPT_LEVEL': '3'},
+           'the build environment: dev incremental, release not, nothing inherited that changes '
+           'the code:', dev, o3)
     # The cross build's flags keep a stub directory with spaces in its path as one argument
     stubs = '/a dir with spaces/target/asm-check/stubs'
     env = cross_rustflags(stubs)

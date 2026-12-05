@@ -48,7 +48,8 @@ assert_eq!(ss_sender.as_bytes(), ss_receiver.as_bytes());
 HQC was selected by NIST in March 2025; there is no FIPS 207, not even a draft. This crate
 implements the team's v5.1 text. If FIPS 207 differs, this crate will not interoperate with
 it, and a new version will follow the standard. One reviewer, who wrote none of the crate,
-reviewed it three times within the project; no third party has reviewed it, and there is no
+reviewed it three times within the project, and a fourth, outside review re-examined the
+product's timing findings; no person outside the project has reviewed it, and there is no
 audit. Not for production use without your own review.
 
 | Evidence | Result | Where |
@@ -59,8 +60,8 @@ audit. Not for production use without your own review.
 | Assembly check: every branch, select, indexed access, register shift and multiply reached from the operations has a checked reason | 15,266 entries, 0 problems: AArch64 macOS, x86-64 cross build, x86-64 Linux (also natively, 5,553 items, on this package), six optimisation levels, rustc 1.100.0; one secret-dependent branch (probability 2^-341.71) | [ASSEMBLY.md](docs/ASSEMBLY.md) |
 | Stack probe after every operation (17 paths) | no secret run of 8 bytes or more below the caller, in release (five levels) and the prescribed debug profile, AArch64 macOS and x86-64 Linux, natively on this package | [WIPING.md](docs/WIPING.md) |
 | Whole-operation timing, 21 tests, AMD EPYC 9R45, 276 processes | no difference; a class slower throughout by about 40 ns (key generation, 1.33 ms), 55 ns (encapsulation, 2.44 ms), 60 to 95 ns (decapsulation, 3.6 to 5.0 ms) would have been flagged | [TIMING.md](docs/TIMING.md) |
-| Step timing: Reed-Solomon and Reed-Muller decoding, vector from a support, samplers | no difference, each with its planted control seen | [TIMING.md](docs/TIMING.md) |
-| **Step timing: the carry-less product** | **open**: a difference of about 60 to 90 ns of 1.03 ms in one session, none on the rerun the rule required | [TIMING.md](docs/TIMING.md#the-carry-less-product-open) |
+| Step timing: Reed-Solomon and Reed-Muller decoding, vector from a support, samplers | no difference detected; each decoding and vector test with its planted control seen (the samplers had no planted control) | [TIMING.md](docs/TIMING.md) |
+| **Step timing: the carry-less product** | **open**: the fixed inputs about 60 to 90 ns slower (of 1.03 ms) in two sessions, about 15 ns slower in two later phases of the second, no difference detected in the other runs and phases | [TIMING.md](docs/TIMING.md#the-carry-less-product-open) |
 
 The timing figures are measurements inside one process on one processor model. A difference
 below those stated is not excluded, and none of this is a proof of constant-time behaviour.
@@ -101,7 +102,11 @@ generation, `DecapsulationKey::expand`, encapsulation, decapsulation):
 - **Other architectures** (32-bit Arm, RISC-V and others) have not been examined. Some cores
   multiply in a data-dependent time (Cortex-M3, for one).
 - **Another compiler, or other dependency versions than those under "Dependencies":** rerun
-  `cargo test -p sad-hqc` and the assembly check (`tools/asm-check.py`).
+  `cargo test -p sad-hqc` and the assembly check (`tools/asm-check.py`). The check covers
+  each profile as cargo builds it by default; other profile settings (codegen units, LTO,
+  `target-cpu`, or a debug build with incremental compilation off, `CARGO_INCREMENTAL=0`,
+  as some CI setups set it) compile other code, which nobody has reviewed
+  ([ASSEMBLY.md](docs/ASSEMBLY.md#the-builds)).
   `core::hint::black_box`, which keeps masks from becoming branches, is a hint, not a
   guarantee.
 
@@ -111,12 +116,12 @@ in your application is described in [DIT.md](docs/DIT.md#setting-dit).
 ## Known limits
 
 - **The carry-less product's two step tests are open.** In the release-candidate session the
-  product took about 60 to 90 ns longer (of 1.03 ms, across the whole distribution) for an
-  all-zero operand than for a random one, and for a clustered support than for a spread one.
-  The rerun in a new session with the same binary found nothing, where about 10 ns would
-  have been flagged; so did the two earlier sessions whose control was seen. A diagnostic
-  in a further new session found it again at the same size in its first phase, then about
-  15 ns, then none, constant within each phase. The rule written before the runs keeps the
+  product took about 60 to 90 ns longer (of 1.03 ms, across several thresholds, including
+  near the median) for an all-zero operand than for a random one, and for a clustered support
+  than for a spread one. The rerun in a new session with the same binary detected no
+  difference, nor did the two earlier sessions whose control was seen. A diagnostic in a
+  further new session found it again at the same size in its first phase, then about 15 ns
+  in the next two, then no difference detected. The rule written before the runs keeps the
   tests open until the difference is explained. Its cause is not identified. The product
   has no operand-dependent branch, address or shift, but it is not excluded that its time
   depends on the positions of a secret support. Decapsulation of a ciphertext with u = 0 or

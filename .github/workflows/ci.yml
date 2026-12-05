@@ -65,7 +65,9 @@ jobs:
     # and reads the `x86_64-linux` build (GNU objdump) at six levels.
     runs-on: ubuntu-latest
     env:
-      # The check sets its own flags; nothing else may change the compiled code.
+      # The check builds each level as its profile builds by default: it removes inherited
+      # rustc flags and profile settings, and sets CARGO_INCREMENTAL itself (the toolchain
+      # step exports CARGO_INCREMENTAL=0, which would change the dev level's code).
       RUSTFLAGS: ""
     steps:
       - uses: actions/checkout@v7

@@ -109,6 +109,20 @@ Each build is made at six levels:
   checked by `--self-test`), so a workspace, a published crate and an unpacked package build
   the same. A `dev` profile with fewer of the three lines is not what was checked.
 
+Each level is built as its profile builds by default, whatever the caller's environment
+says: the tool removes `RUSTFLAGS`, `CARGO_ENCODED_RUSTFLAGS`, `CARGO_BUILD_RUSTFLAGS`,
+`CARGO_INCREMENTAL`, `CARGO_BUILD_INCREMENTAL` and every `CARGO_PROFILE_*` variable, then
+sets `CARGO_INCREMENTAL=1` for `dev` (cargo's default for the dev profile) and `0` for the
+release levels (checked by `--self-test`). Incremental compilation splits the crate into
+codegen units differently and so changes what is inlined where: the `dev` build with it off
+is a different build (here 113 entries not in the list on `aarch64` and 84 on `x86_64`, and
+others gone), and **is not covered by the list**. Neither is a profile changed in any other
+way (codegen units, LTO, `target-cpu`), at any level. The first CI run of the standalone
+repository found this: its toolchain step set `CARGO_INCREMENTAL=0` for every build, the
+tool inherited it, and the `x86_64-linux` `dev` build differed from the list, while the five
+release levels gave the same counts as the list's native record. With the tool setting the
+variable itself, the CI's check passes at all six levels.
+
 Opt-level 0 of `sad-hqc` is refused by the build
 ("[Warnings](../README.md#warnings-what-the-caller-must-do)"); opt-level 0 of `sha3` or
 `keccak` is not checked.
